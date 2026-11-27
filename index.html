@@ -95,7 +95,7 @@
 </style>
 </head>
 <body>
-<div class="demo" id="demo" data-i18n="demo_banner">⚠️ Preview outside Telegram — open via the button in the @VeinMinerBot bot so actions (claim/tap/check-in) are actually saved.</div>
+<div class="demo" id="demo" data-i18n="demo_banner">⚠️ Preview outside Telegram — open via the button in the @VeinMinerBot bot so actions (claim/tap) are actually saved.</div>
 
 <header>
   <div class="brand"><img class="brand-logo" src="https://raw.githubusercontent.com/yasmeera/vein/main/vein-logo-256.png" alt="VEIN" onerror="this.style.display='none'"> VEIN Miner <span class="badge">OFFICIAL</span></div>
@@ -177,11 +177,8 @@
 <section class="tab" id="tab-menu">
   <div class="card">
     <h2>☰ Menu</h2>
-    <div class="row"><span data-i18n="menu_checkin">✅ Daily Check-in</span><b id="checkinState">+50 VEIN</b></div>
-    <div class="row"><span data-i18n="menu_streak">🔥 Check-in streak</span><b id="streak">0 days</b></div>
     <div class="row"><span data-i18n="menu_mission">📋 Mission: Invite 3 friends</span><b id="missionState">—</b></div>
   </div>
-  <button class="btn btn-gold" id="btnCheckin" data-i18n="checkin_btn">✅ Daily Check-in</button>
   <button class="btn btn-dark" id="btnMission" data-i18n="mission_btn">🎁 Claim Mission: Invite 3 Friends (+300 VEIN)</button>
   <div class="card">
     <h2 data-i18n="rules_heading">📜 Mining Rules</h2>
@@ -337,8 +334,6 @@
     totalClaimed: num("total_claimed", 0),
     referrals: Math.round(num("referrals", 0)),
     commission: num("commission", 0),
-    checkinDone: q.get("checkin") === "1",
-    streak: Math.round(num("streak", 0)),
     refLink: str("ref_link", ""),
     poolUrl: str("pool_url", "https://app.ston.fi/pools/EQA5Q54Xr72pukRG3xQLNw0d49mTj-h8pn2-gZLXscQeDLwV"),
     swapUrl: str("swap_url", "https://app.ston.fi/swap?ft=TON&tt=EQD4GE2ob4gJp02_Z29Vi5Qnx0B1pMvYAi-IyJteCl_98y9I"),
@@ -354,7 +349,7 @@
   var LOCALES = { en: "en-US", id: "id-ID", ru: "ru-RU", ar: "ar-u-nu-latn" };
   var I18N = {
     en: {
-      demo_banner: "⚠️ Preview outside Telegram — open via the button in the @VeinMinerBot bot so actions (claim/tap/check-in) are actually saved.",
+      demo_banner: "⚠️ Preview outside Telegram — open via the button in the @VeinMinerBot bot so actions (claim/tap) are actually saved.",
       balance_label: "App Balance",
       balance_note: "in-app VEIN — claim to turn into real tokens in the Wallet tab",
       active_mining: "⛏️ Active Mining",
@@ -385,16 +380,10 @@
       shop_desc1: "Plan: buy Rate Boost & Energy with VEIN.",
       shop_desc2: "Real VEIN can be bought on STON.fi:",
       shop_buy: "🔗 Buy VEIN on STON.fi",
-      menu_checkin: "✅ Daily Check-in",
-      menu_streak: "🔥 Check-in streak",
       menu_mission: "📋 Mission: Invite 3 friends",
-      checkin_done: "✅ Checked in today",
-      checkin_btn: "✅ Daily Check-in",
-      checkin_done_btn: "✅ Checked In Today",
       mission_btn: "🎁 Claim Mission: Invite 3 Friends (+300 VEIN)",
       mission_ready: "🎁 Claimable (3/3 friends)",
       mission_wait: "⏳ {n}/3 friends",
-      days: "days",
       rules_heading: "📜 Mining Rules",
       rules_text: "18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (balance) — 10 levels: Lvl 1 starts at 0 VEIN held (15/hr); Lvl 10 needs 15,000 VEIN (104.125/hr). Passive mining runs only while your wallet is connected — connect your wallet to start mining. Withdrawing lowers your balance — your level can drop. Your balance in the bot is VEIN. Real VEIN withdrawals are available now (min 7,500 VEIN, 5% fee). Every request needs owner approval before payout.",
       rules_modal_text: "18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (10 levels, Lvl 1 from 0 VEIN, 15/hr; Lvl 10 needs 15,000 VEIN, 104.125/hr). Withdrawing lowers your balance — your level can drop. Your balance in the bot is VEIN. Real VEIN withdrawals are available now (min 7,500 VEIN, 5% fee). Every request needs owner approval before payout.",
@@ -468,13 +457,12 @@
       toast_claimed: "✅ Collected! Check the bot chat for details.",
       toast_no_energy: "⚡ Out of energy — wait for regen (1/min).",
       toast_sync: "Requesting fresh data — check the bot chat.",
-      toast_checkin_sent: "✅ Check-in sent!",
       toast_need_friends: "You need 3 friends first.",
       toast_mission_sent: "🎁 Mission claim sent!",
       toast_ref_copied: "📤 Referral link copied."
     },
     id: {
-      demo_banner: "⚠️ Pratinjau di luar Telegram — buka lewat tombol di bot @VeinMinerBot supaya aksi (klaim/tap/check-in) benar-benar tersimpan.",
+      demo_banner: "⚠️ Pratinjau di luar Telegram — buka lewat tombol di bot @VeinMinerBot supaya aksi (klaim/tap) benar-benar tersimpan.",
       balance_label: "Saldo Aplikasi",
       balance_note: "VEIN in-app — klaim jadi token asli di menu Wallet",
       active_mining: "⛏️ Mining Aktif",
@@ -505,16 +493,10 @@
       shop_desc1: "Rencana: beli Boost Rate & Energi pakai VEIN.",
       shop_desc2: "VEIN asli bisa dibeli di STON.fi:",
       shop_buy: "🔗 Beli VEIN di STON.fi",
-      menu_checkin: "✅ Check-in Harian",
-      menu_streak: "🔥 Streak check-in",
       menu_mission: "📋 Misi: Undang 3 teman",
-      checkin_done: "✅ Sudah check-in hari ini",
-      checkin_btn: "✅ Check-in Harian",
-      checkin_done_btn: "✅ Sudah Check-in Hari Ini",
       mission_btn: "🎁 Klaim Misi: Undang 3 Teman (+300 VEIN)",
       mission_ready: "🎁 Bisa diklaim (3/3 teman)",
       mission_wait: "⏳ {n}/3 teman",
-      days: "hari",
       rules_heading: "📜 Aturan Mining",
       rules_text: "18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (saldo) — 10 level: Lvl 1 mulai dari 0 VEIN ditahan (15/jam); Lvl 10 butuh 15.000 VEIN (104,125/jam). Mining pasif hanya jalan saat dompet terhubung — hubungkan dompet untuk mulai mining. Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah VEIN. Withdraw VEIN asli sudah tersedia (min 7.500 VEIN, fee 5%). Setiap permintaan butuh approve owner sebelum dibayar.",
       rules_modal_text: "18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (10 level, Lvl 1 dari 0 VEIN, 15/jam; Lvl 10 butuh 15.000 VEIN, 104,125/jam). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah VEIN. Withdraw VEIN asli sudah tersedia (min 7.500 VEIN, fee 5%). Setiap permintaan butuh approve owner sebelum dibayar.",
@@ -588,13 +570,12 @@
       toast_claimed: "✅ Terkumpul! Cek chat bot untuk rinciannya.",
       toast_no_energy: "⚡ Energi habis — tunggu pulih 1/menit.",
       toast_sync: "Meminta data terbaru — cek chat bot.",
-      toast_checkin_sent: "✅ Check-in terkirim!",
       toast_need_friends: "Butuh 3 teman dulu.",
       toast_mission_sent: "🎁 Klaim misi terkirim!",
       toast_ref_copied: "📤 Link referral disalin."
     },
     ru: {
-      demo_banner: "⚠️ Предпросмотр вне Telegram — откройте через кнопку в боте @VeinMinerBot, чтобы действия (клейм/тап/чек-ин) действительно сохранялись.",
+      demo_banner: "⚠️ Предпросмотр вне Telegram — откройте через кнопку в боте @VeinMinerBot, чтобы действия (клейм/тап) действительно сохранялись.",
       balance_label: "Баланс приложения",
       balance_note: "VEIN в приложении — заберите, чтобы получить настоящие токены во вкладке «Кошелёк»",
       active_mining: "⛏️ Активный майнинг",
@@ -625,16 +606,10 @@
       shop_desc1: "План: покупка буста скорости и энергии за VEIN.",
       shop_desc2: "Настоящий VEIN можно купить на STON.fi:",
       shop_buy: "🔗 Купить VEIN на STON.fi",
-      menu_checkin: "✅ Ежедневный чек-ин",
-      menu_streak: "🔥 Серия чек-инов",
       menu_mission: "📋 Задание: пригласите 3 друзей",
-      checkin_done: "✅ Чек-ин сегодня выполнен",
-      checkin_btn: "✅ Ежедневный чек-ин",
-      checkin_done_btn: "✅ Чек-ин сегодня выполнен",
       mission_btn: "🎁 Забрать задание: пригласите 3 друзей (+300 VEIN)",
       mission_ready: "🎁 Можно забрать (3/3 друга)",
       mission_wait: "⏳ {n}/3 друга",
-      days: "дн.",
       rules_heading: "📜 Правила майнинга",
       rules_text: "18+, честная игра, 1 аккаунт = 1 человек. Пассивный майнинг идёт сам — забирайте до 8 часов, чтобы он не останавливался. Тап +1 VEIN, энергия 100, +1/мин. Уровень зависит от удерживаемых VEIN (баланс) — 10 уровней: ур. 1 начинается с 0 VEIN (15/ч); ур. 10 требует 15 000 VEIN (104,125/ч). Пассивный майнинг идёт только при подключённом кошельке — подключите кошелёк, чтобы начать майнинг. Вывод снижает баланс — уровень может упасть. Баланс в боте — это VEIN. Вывод настоящего VEIN уже доступен (мин. 7 500 VEIN, комиссия 5%). Каждый запрос требует одобрения владельца перед выплатой.",
       rules_modal_text: "18+, честная игра, 1 аккаунт = 1 человек. Пассивный майнинг идёт сам — забирайте до 8 часов, чтобы он не останавливался. Тап +1 VEIN, энергия 100, +1/мин. Уровень зависит от удерживаемых VEIN (10 уровней: ур. 1 от 0 VEIN, 15/ч; ур. 10 требует 15 000 VEIN, 104,125/ч). Вывод снижает баланс — уровень может упасть. Баланс в боте — это VEIN. Вывод настоящего VEIN уже доступен (мин. 7 500 VEIN, комиссия 5%). Каждый запрос требует одобрения владельца перед выплатой.",
@@ -708,13 +683,12 @@
       toast_claimed: "✅ Получено! Подробности — в чате бота.",
       toast_no_energy: "⚡ Нет энергии — подождите восстановления (1/мин).",
       toast_sync: "Запрашиваю свежие данные — проверьте чат бота.",
-      toast_checkin_sent: "✅ Чек-ин отправлен!",
       toast_need_friends: "Сначала нужны 3 друга.",
       toast_mission_sent: "🎁 Клейм задания отправлен!",
       toast_ref_copied: "📤 Реферальная ссылка скопирована."
     },
     ar: {
-      demo_banner: "⚠️ معاينة خارج تيليجرام — افتح عبر الزر في بوت @VeinMinerBot حتى تُحفظ الإجراءات (المطالبة/النقر/تسجيل الدخول) فعلياً.",
+      demo_banner: "⚠️ معاينة خارج تيليجرام — افتح عبر الزر في بوت @VeinMinerBot حتى تُحفظ الإجراءات (المطالبة/النقر) فعلياً.",
       balance_label: "رصيد التطبيق",
       balance_note: "VEIN داخل التطبيق — اطلبها لتحويلها إلى رموز حقيقية في تبويب المحفظة",
       active_mining: "⛏️ التعدين النشط",
@@ -745,16 +719,10 @@
       shop_desc1: "الخطة: شراء تعزيز السرعة والطاقة بـ VEIN.",
       shop_desc2: "يمكن شراء VEIN الحقيقي على STON.fi:",
       shop_buy: "🔗 اشترِ VEIN على STON.fi",
-      menu_checkin: "✅ تسجيل الدخول اليومي",
-      menu_streak: "🔥 سلسلة تسجيل الدخول",
       menu_mission: "📋 المهمة: ادعُ 3 أصدقاء",
-      checkin_done: "✅ تم تسجيل الدخول اليوم",
-      checkin_btn: "✅ تسجيل الدخول اليومي",
-      checkin_done_btn: "✅ تم تسجيل الدخول اليوم",
       mission_btn: "🎁 اطلب المهمة: ادعُ 3 أصدقاء (+300 VEIN)",
       mission_ready: "🎁 قابل للمطالبة (3/3 أصدقاء)",
       mission_wait: "⏳ {n}/3 أصدقاء",
-      days: "يوم",
       rules_heading: "📜 قواعد التعدين",
       rules_text: "18+، لعب عادل، حساب واحد = شخص واحد. التعدين السلبي يعمل تلقائياً — اطلب قبل 8 ساعات حتى يستمر في التراكم. النقر +1 VEIN، الطاقة 100، تجدد 1/دقيقة. يعتمد المستوى على VEIN المحتفظ به (الرصيد) — 10 مستوى: المستوى 1 يبدأ من 0 VEIN (15/س)؛ المستوى 10 يحتاج 15,000 VEIN (104.125/س). التعدين السلبي يعمل فقط أثناء اتصال المحفظة — اربط محفظتك لبدء التعدين. السحب يخفض رصيدك — قد ينخفض مستواك. رصيدك في البوت VEIN. سحب VEIN الحقيقي متاح الآن (الحد الأدنى 7,500 VEIN، رسوم 5%). كل طلب يحتاج موافقة المالك قبل الدفع.",
       rules_modal_text: "18+، لعب عادل، حساب واحد = شخص واحد. التعدين السلبي يعمل تلقائياً — اطلب قبل 8 ساعات حتى يستمر في التراكم. النقر +1 VEIN، الطاقة 100، تجدد 1/دقيقة. يعتمد المستوى على VEIN المحتفظ به (10 مستوى، المستوى 1 من 0 VEIN، 15/س؛ المستوى 10 يحتاج 15,000 VEIN، 104.125/س). السحب يخفض رصيدك — قد ينخفض مستواك. رصيدك في البوت VEIN. سحب VEIN الحقيقي متاح الآن (الحد الأدنى 7,500 VEIN، رسوم 5%). كل طلب يحتاج موافقة المالك قبل الدفع.",
@@ -828,7 +796,6 @@
       toast_claimed: "✅ تم الجمع! تحقق من محادثة البوت للتفاصيل.",
       toast_no_energy: "⚡ نفدت الطاقة — انتظر التجدد (1/دقيقة).",
       toast_sync: "جارٍ طلب بيانات جديدة — تحقق من محادثة البوت.",
-      toast_checkin_sent: "✅ تم إرسال تسجيل الدخول!",
       toast_need_friends: "تحتاج إلى 3 أصدقاء أولاً.",
       toast_mission_sent: "🎁 تم إرسال مطالبة المهمة!",
       toast_ref_copied: "📤 تم نسخ رابط الإحالة."
@@ -946,10 +913,6 @@
     el("refLink").textContent = S.refLink || ("https://t.me/" + S.bot);
     el("refCount").textContent = S.referrals;
     el("refCommission").textContent = fmt4(S.commission) + " VEIN";
-    el("streak").textContent = S.streak + " " + t("days");
-    el("checkinState").textContent = S.checkinDone ? t("checkin_done") : "+50 VEIN";
-    el("btnCheckin").disabled = S.checkinDone;
-    el("btnCheckin").textContent = S.checkinDone ? t("checkin_done_btn") : t("checkin_btn");
     el("missionState").textContent = S.referrals >= 3 ? t("mission_ready") : t("mission_wait").replace("{n}", S.referrals);
     el("btnMission").disabled = S.referrals < 3;
     renderWallet();
@@ -1189,16 +1152,7 @@
     if (sendAction("sync")) toast(t("toast_sync"));
   });
 
-  // ---------- check-in & misi ----------
-  el("btnCheckin").addEventListener("click", function () {
-    if (S.checkinDone) return;
-    if (sendAction("checkin")) {
-      S.checkinDone = true;
-      render();
-      toast(t("toast_checkin_sent"));
-      setTimeout(function () { try { tg.close(); } catch (e) {} }, 1200);
-    }
-  });
+  // ---------- misi ----------
   el("btnMission").addEventListener("click", function () {
     if (S.referrals < 3) { toast(t("toast_need_friends")); return; }
     if (sendAction("mission_invite3")) {
