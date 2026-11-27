@@ -109,7 +109,7 @@
     <div class="balance-row">
       <div>
         <div class="big"><span id="balance">0,0000</span> <span class="unit">VEIN</span></div>
-        <div class="note" data-i18n="balance_note">in-app points — claim to turn into real tokens in the Wallet tab</div>
+        <div class="note" data-i18n="balance_note">in-app VEIN — claim to turn into real tokens in the Wallet tab</div>
       </div>
       <img class="coin-img" src="https://raw.githubusercontent.com/yasmeera/vein/main/vein-logo-256.png" alt="VEIN" onerror="this.style.display='none'">
     </div>
@@ -168,7 +168,7 @@
   <div class="card">
     <h2>🛒 Shop</h2>
     <div style="font-size:16px;font-weight:800;margin-bottom:6px" data-i18n="shop_buy_title">💎 Buy VEIN</div>
-    <p class="small" data-i18n="shop_desc1">Plan: buy Rate Boost &amp; Energy with VEIN points.</p><p class="small" data-i18n="shop_desc2">Real VEIN can be bought on STON.fi:</p>
+    <p class="small" data-i18n="shop_desc1">Plan: buy Rate Boost &amp; Energy with VEIN.</p><p class="small" data-i18n="shop_desc2">Real VEIN can be bought on STON.fi:</p>
   </div>
   <button class="btn btn-gold" id="btnBuyStonfi" data-i18n="shop_buy">🔗 Buy VEIN on STON.fi</button>
 </section>
@@ -185,7 +185,7 @@
   <button class="btn btn-dark" id="btnMission" data-i18n="mission_btn">🎁 Claim Mission: Invite 3 Friends (+300 VEIN)</button>
   <div class="card">
     <h2 data-i18n="rules_heading">📜 Mining Rules</h2>
-    <p class="small" data-i18n="rules_text">18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (balance) — 10 levels: Lvl 1 starts at 0 VEIN held (15/hr); Lvl 10 needs 15,000 VEIN (104.125/hr). Passive mining runs only while your wallet is connected — connect your wallet to start mining. Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals are available now (min 7,500 VEIN, 5% fee). Every request needs owner approval before payout.</p>
+    <p class="small" data-i18n="rules_text">18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (balance) — 10 levels: Lvl 1 starts at 0 VEIN held (15/hr); Lvl 10 needs 15,000 VEIN (104.125/hr). Passive mining runs only while your wallet is connected — connect your wallet to start mining. Withdrawing lowers your balance — your level can drop. Your balance in the bot is VEIN. Real VEIN withdrawals are available now (min 7,500 VEIN, 5% fee). Every request needs owner approval before payout.</p>
   </div>
 </section>
 
@@ -213,7 +213,7 @@
   </div>
   <div class="card">
     <h2 data-i18n="wallet_heading">👛 Wallet</h2>
-    <div class="row"><span data-i18n="wallet_balance_label">💰 Point balance</span><b><span id="walletBalance">0,0000</span> VEIN</b></div>
+    <div class="row"><span data-i18n="wallet_balance_label">💰 VEIN balance</span><b><span id="walletBalance">0,0000</span> VEIN</b></div>
     <div class="row"><span data-i18n="wallet_withdrawn">💎 Total withdrawn</span><b>0 VEIN</b></div>
     <div class="row"><span data-i18n="wallet_withdraw_label">💳 Withdraw real VEIN</span><b data-i18n="coming_soon">✅ Available</b></div>
     <p class="small" style="margin-top:8px" data-i18n="withdraw_note">Minimum 7,500 VEIN · 5% fee · processed in 1–24 hours</p>
@@ -272,7 +272,7 @@
 <div class="modal" id="rulesModal">
   <div class="sheet">
     <h3 data-i18n="rules_heading">📜 Mining Rules</h3>
-    <p class="small" data-i18n="rules_modal_text">18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (10 levels, Lvl 1 from 0 VEIN, 15/hr; Lvl 10 needs 15,000 VEIN, 104.125/hr). Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals are available now (min 7,500 VEIN, 5% fee). Every request needs owner approval before payout.</p>
+    <p class="small" data-i18n="rules_modal_text">18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (10 levels, Lvl 1 from 0 VEIN, 15/hr; Lvl 10 needs 15,000 VEIN, 104.125/hr). Withdrawing lowers your balance — your level can drop. Your balance in the bot is VEIN. Real VEIN withdrawals are available now (min 7,500 VEIN, 5% fee). Every request needs owner approval before payout.</p>
     <button class="btn btn-dark" id="btnRulesClose" style="margin-top:12px" data-i18n="close_btn">Close</button>
   </div>
 </div>
@@ -356,7 +356,7 @@
     en: {
       demo_banner: "⚠️ Preview outside Telegram — open via the button in the @VeinMinerBot bot so actions (claim/tap/check-in) are actually saved.",
       balance_label: "App Balance",
-      balance_note: "in-app points — claim to turn into real tokens in the Wallet tab",
+      balance_note: "in-app VEIN — claim to turn into real tokens in the Wallet tab",
       active_mining: "⛏️ Active Mining",
       rising: "rising +{x} VEIN/s",
       per_hour: "/hr",
@@ -382,7 +382,7 @@
       paused_status: "⏸️ Paused — connect your wallet to start mining",
       running: "Running",
       shop_buy_title: "💎 Buy VEIN",
-      shop_desc1: "Plan: buy Rate Boost & Energy with VEIN points.",
+      shop_desc1: "Plan: buy Rate Boost & Energy with VEIN.",
       shop_desc2: "Real VEIN can be bought on STON.fi:",
       shop_buy: "🔗 Buy VEIN on STON.fi",
       menu_checkin: "✅ Daily Check-in",
@@ -396,8 +396,8 @@
       mission_wait: "⏳ {n}/3 friends",
       days: "days",
       rules_heading: "📜 Mining Rules",
-      rules_text: "18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (balance) — 10 levels: Lvl 1 starts at 0 VEIN held (15/hr); Lvl 10 needs 15,000 VEIN (104.125/hr). Passive mining runs only while your wallet is connected — connect your wallet to start mining. Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals are available now (min 7,500 VEIN, 5% fee). Every request needs owner approval before payout.",
-      rules_modal_text: "18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (10 levels, Lvl 1 from 0 VEIN, 15/hr; Lvl 10 needs 15,000 VEIN, 104.125/hr). Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals are available now (min 7,500 VEIN, 5% fee). Every request needs owner approval before payout.",
+      rules_text: "18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (balance) — 10 levels: Lvl 1 starts at 0 VEIN held (15/hr); Lvl 10 needs 15,000 VEIN (104.125/hr). Passive mining runs only while your wallet is connected — connect your wallet to start mining. Withdrawing lowers your balance — your level can drop. Your balance in the bot is VEIN. Real VEIN withdrawals are available now (min 7,500 VEIN, 5% fee). Every request needs owner approval before payout.",
+      rules_modal_text: "18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (10 levels, Lvl 1 from 0 VEIN, 15/hr; Lvl 10 needs 15,000 VEIN, 104.125/hr). Withdrawing lowers your balance — your level can drop. Your balance in the bot is VEIN. Real VEIN withdrawals are available now (min 7,500 VEIN, 5% fee). Every request needs owner approval before payout.",
       friends_heading: "👥 Friends",
       friends_link_label: "🔗 Your link:",
       friends_active: "👥 Active friends",
@@ -415,7 +415,7 @@
       wallet_address_label: "Address",
       wallet_not_connected: "Not connected",
       wallet_unavailable: "Wallet connect is unavailable right now — reopen the app to try again.",
-      wallet_balance_label: "💰 Point balance",
+      wallet_balance_label: "💰 VEIN balance",
       wallet_withdrawn: "💎 Total withdrawn",
       wallet_withdraw_label: "💳 Withdraw real VEIN",
       coming_soon: "✅ Available",
@@ -476,7 +476,7 @@
     id: {
       demo_banner: "⚠️ Pratinjau di luar Telegram — buka lewat tombol di bot @VeinMinerBot supaya aksi (klaim/tap/check-in) benar-benar tersimpan.",
       balance_label: "Saldo Aplikasi",
-      balance_note: "poin in-app — klaim jadi token asli di menu Wallet",
+      balance_note: "VEIN in-app — klaim jadi token asli di menu Wallet",
       active_mining: "⛏️ Mining Aktif",
       rising: "naik +{x} VEIN/detik",
       per_hour: "/jam",
@@ -502,7 +502,7 @@
       paused_status: "⏸️ Jeda — hubungkan dompet untuk mulai mining",
       running: "Berjalan",
       shop_buy_title: "💎 Beli VEIN",
-      shop_desc1: "Rencana: beli Boost Rate & Energi pakai VEIN poin.",
+      shop_desc1: "Rencana: beli Boost Rate & Energi pakai VEIN.",
       shop_desc2: "VEIN asli bisa dibeli di STON.fi:",
       shop_buy: "🔗 Beli VEIN di STON.fi",
       menu_checkin: "✅ Check-in Harian",
@@ -516,8 +516,8 @@
       mission_wait: "⏳ {n}/3 teman",
       days: "hari",
       rules_heading: "📜 Aturan Mining",
-      rules_text: "18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (saldo) — 10 level: Lvl 1 mulai dari 0 VEIN ditahan (15/jam); Lvl 10 butuh 15.000 VEIN (104,125/jam). Mining pasif hanya jalan saat dompet terhubung — hubungkan dompet untuk mulai mining. Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli sudah tersedia (min 7.500 VEIN, fee 5%). Setiap permintaan butuh approve owner sebelum dibayar.",
-      rules_modal_text: "18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (10 level, Lvl 1 dari 0 VEIN, 15/jam; Lvl 10 butuh 15.000 VEIN, 104,125/jam). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli sudah tersedia (min 7.500 VEIN, fee 5%). Setiap permintaan butuh approve owner sebelum dibayar.",
+      rules_text: "18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (saldo) — 10 level: Lvl 1 mulai dari 0 VEIN ditahan (15/jam); Lvl 10 butuh 15.000 VEIN (104,125/jam). Mining pasif hanya jalan saat dompet terhubung — hubungkan dompet untuk mulai mining. Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah VEIN. Withdraw VEIN asli sudah tersedia (min 7.500 VEIN, fee 5%). Setiap permintaan butuh approve owner sebelum dibayar.",
+      rules_modal_text: "18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (10 level, Lvl 1 dari 0 VEIN, 15/jam; Lvl 10 butuh 15.000 VEIN, 104,125/jam). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah VEIN. Withdraw VEIN asli sudah tersedia (min 7.500 VEIN, fee 5%). Setiap permintaan butuh approve owner sebelum dibayar.",
       friends_heading: "👥 Teman",
       friends_link_label: "🔗 Link kamu:",
       friends_active: "👥 Teman aktif",
@@ -535,7 +535,7 @@
       wallet_address_label: "Alamat",
       wallet_not_connected: "Belum terhubung",
       wallet_unavailable: "Hubungkan dompet sedang tidak tersedia — buka lagi aplikasinya untuk mencoba.",
-      wallet_balance_label: "💰 Saldo poin",
+      wallet_balance_label: "💰 Saldo VEIN",
       wallet_withdrawn: "💎 Total ditarik",
       wallet_withdraw_label: "💳 Withdraw VEIN asli",
       coming_soon: "✅ Tersedia",
@@ -596,7 +596,7 @@
     ru: {
       demo_banner: "⚠️ Предпросмотр вне Telegram — откройте через кнопку в боте @VeinMinerBot, чтобы действия (клейм/тап/чек-ин) действительно сохранялись.",
       balance_label: "Баланс приложения",
-      balance_note: "очки в приложении — заберите, чтобы получить настоящие токены во вкладке «Кошелёк»",
+      balance_note: "VEIN в приложении — заберите, чтобы получить настоящие токены во вкладке «Кошелёк»",
       active_mining: "⛏️ Активный майнинг",
       rising: "растёт +{x} VEIN/сек",
       per_hour: "/ч",
@@ -622,7 +622,7 @@
       paused_status: "⏸️ Пауза — подключите кошелёк, чтобы начать майнинг",
       running: "Работает",
       shop_buy_title: "💎 Купить VEIN",
-      shop_desc1: "План: покупка буста скорости и энергии за очки VEIN.",
+      shop_desc1: "План: покупка буста скорости и энергии за VEIN.",
       shop_desc2: "Настоящий VEIN можно купить на STON.fi:",
       shop_buy: "🔗 Купить VEIN на STON.fi",
       menu_checkin: "✅ Ежедневный чек-ин",
@@ -636,8 +636,8 @@
       mission_wait: "⏳ {n}/3 друга",
       days: "дн.",
       rules_heading: "📜 Правила майнинга",
-      rules_text: "18+, честная игра, 1 аккаунт = 1 человек. Пассивный майнинг идёт сам — забирайте до 8 часов, чтобы он не останавливался. Тап +1 VEIN, энергия 100, +1/мин. Уровень зависит от удерживаемых VEIN (баланс) — 10 уровней: ур. 1 начинается с 0 VEIN (15/ч); ур. 10 требует 15 000 VEIN (104,125/ч). Пассивный майнинг идёт только при подключённом кошельке — подключите кошелёк, чтобы начать майнинг. Вывод снижает баланс — уровень может упасть. Баланс в боте — это очки в приложении. Вывод настоящего VEIN уже доступен (мин. 7 500 VEIN, комиссия 5%). Каждый запрос требует одобрения владельца перед выплатой.",
-      rules_modal_text: "18+, честная игра, 1 аккаунт = 1 человек. Пассивный майнинг идёт сам — забирайте до 8 часов, чтобы он не останавливался. Тап +1 VEIN, энергия 100, +1/мин. Уровень зависит от удерживаемых VEIN (10 уровней: ур. 1 от 0 VEIN, 15/ч; ур. 10 требует 15 000 VEIN, 104,125/ч). Вывод снижает баланс — уровень может упасть. Баланс в боте — это очки в приложении. Вывод настоящего VEIN уже доступен (мин. 7 500 VEIN, комиссия 5%). Каждый запрос требует одобрения владельца перед выплатой.",
+      rules_text: "18+, честная игра, 1 аккаунт = 1 человек. Пассивный майнинг идёт сам — забирайте до 8 часов, чтобы он не останавливался. Тап +1 VEIN, энергия 100, +1/мин. Уровень зависит от удерживаемых VEIN (баланс) — 10 уровней: ур. 1 начинается с 0 VEIN (15/ч); ур. 10 требует 15 000 VEIN (104,125/ч). Пассивный майнинг идёт только при подключённом кошельке — подключите кошелёк, чтобы начать майнинг. Вывод снижает баланс — уровень может упасть. Баланс в боте — это VEIN. Вывод настоящего VEIN уже доступен (мин. 7 500 VEIN, комиссия 5%). Каждый запрос требует одобрения владельца перед выплатой.",
+      rules_modal_text: "18+, честная игра, 1 аккаунт = 1 человек. Пассивный майнинг идёт сам — забирайте до 8 часов, чтобы он не останавливался. Тап +1 VEIN, энергия 100, +1/мин. Уровень зависит от удерживаемых VEIN (10 уровней: ур. 1 от 0 VEIN, 15/ч; ур. 10 требует 15 000 VEIN, 104,125/ч). Вывод снижает баланс — уровень может упасть. Баланс в боте — это VEIN. Вывод настоящего VEIN уже доступен (мин. 7 500 VEIN, комиссия 5%). Каждый запрос требует одобрения владельца перед выплатой.",
       friends_heading: "👥 Друзья",
       friends_link_label: "🔗 Ваша ссылка:",
       friends_active: "👥 Активные друзья",
@@ -655,7 +655,7 @@
       wallet_address_label: "Адрес",
       wallet_not_connected: "Не подключён",
       wallet_unavailable: "Подключение кошелька сейчас недоступно — откройте приложение ещё раз.",
-      wallet_balance_label: "💰 Баланс очков",
+      wallet_balance_label: "💰 Баланс VEIN",
       wallet_withdrawn: "💎 Всего выведено",
       wallet_withdraw_label: "💳 Вывод настоящего VEIN",
       coming_soon: "✅ Доступно",
@@ -716,7 +716,7 @@
     ar: {
       demo_banner: "⚠️ معاينة خارج تيليجرام — افتح عبر الزر في بوت @VeinMinerBot حتى تُحفظ الإجراءات (المطالبة/النقر/تسجيل الدخول) فعلياً.",
       balance_label: "رصيد التطبيق",
-      balance_note: "نقاط داخل التطبيق — اطلبها لتحويلها إلى رموز حقيقية في تبويب المحفظة",
+      balance_note: "VEIN داخل التطبيق — اطلبها لتحويلها إلى رموز حقيقية في تبويب المحفظة",
       active_mining: "⛏️ التعدين النشط",
       rising: "يرتفع +{x} VEIN/ث",
       per_hour: "/س",
@@ -742,7 +742,7 @@
       paused_status: "⏸️ متوقف — اربط محفظتك لبدء التعدين",
       running: "يعمل",
       shop_buy_title: "💎 اشترِ VEIN",
-      shop_desc1: "الخطة: شراء تعزيز السرعة والطاقة بنقاط VEIN.",
+      shop_desc1: "الخطة: شراء تعزيز السرعة والطاقة بـ VEIN.",
       shop_desc2: "يمكن شراء VEIN الحقيقي على STON.fi:",
       shop_buy: "🔗 اشترِ VEIN على STON.fi",
       menu_checkin: "✅ تسجيل الدخول اليومي",
@@ -756,8 +756,8 @@
       mission_wait: "⏳ {n}/3 أصدقاء",
       days: "يوم",
       rules_heading: "📜 قواعد التعدين",
-      rules_text: "18+، لعب عادل، حساب واحد = شخص واحد. التعدين السلبي يعمل تلقائياً — اطلب قبل 8 ساعات حتى يستمر في التراكم. النقر +1 VEIN، الطاقة 100، تجدد 1/دقيقة. يعتمد المستوى على VEIN المحتفظ به (الرصيد) — 10 مستوى: المستوى 1 يبدأ من 0 VEIN (15/س)؛ المستوى 10 يحتاج 15,000 VEIN (104.125/س). التعدين السلبي يعمل فقط أثناء اتصال المحفظة — اربط محفظتك لبدء التعدين. السحب يخفض رصيدك — قد ينخفض مستواك. رصيدك في البوت نقاط داخل التطبيق. سحب VEIN الحقيقي متاح الآن (الحد الأدنى 7,500 VEIN، رسوم 5%). كل طلب يحتاج موافقة المالك قبل الدفع.",
-      rules_modal_text: "18+، لعب عادل، حساب واحد = شخص واحد. التعدين السلبي يعمل تلقائياً — اطلب قبل 8 ساعات حتى يستمر في التراكم. النقر +1 VEIN، الطاقة 100، تجدد 1/دقيقة. يعتمد المستوى على VEIN المحتفظ به (10 مستوى، المستوى 1 من 0 VEIN، 15/س؛ المستوى 10 يحتاج 15,000 VEIN، 104.125/س). السحب يخفض رصيدك — قد ينخفض مستواك. رصيدك في البوت نقاط داخل التطبيق. سحب VEIN الحقيقي متاح الآن (الحد الأدنى 7,500 VEIN، رسوم 5%). كل طلب يحتاج موافقة المالك قبل الدفع.",
+      rules_text: "18+، لعب عادل، حساب واحد = شخص واحد. التعدين السلبي يعمل تلقائياً — اطلب قبل 8 ساعات حتى يستمر في التراكم. النقر +1 VEIN، الطاقة 100، تجدد 1/دقيقة. يعتمد المستوى على VEIN المحتفظ به (الرصيد) — 10 مستوى: المستوى 1 يبدأ من 0 VEIN (15/س)؛ المستوى 10 يحتاج 15,000 VEIN (104.125/س). التعدين السلبي يعمل فقط أثناء اتصال المحفظة — اربط محفظتك لبدء التعدين. السحب يخفض رصيدك — قد ينخفض مستواك. رصيدك في البوت VEIN. سحب VEIN الحقيقي متاح الآن (الحد الأدنى 7,500 VEIN، رسوم 5%). كل طلب يحتاج موافقة المالك قبل الدفع.",
+      rules_modal_text: "18+، لعب عادل، حساب واحد = شخص واحد. التعدين السلبي يعمل تلقائياً — اطلب قبل 8 ساعات حتى يستمر في التراكم. النقر +1 VEIN، الطاقة 100، تجدد 1/دقيقة. يعتمد المستوى على VEIN المحتفظ به (10 مستوى، المستوى 1 من 0 VEIN، 15/س؛ المستوى 10 يحتاج 15,000 VEIN، 104.125/س). السحب يخفض رصيدك — قد ينخفض مستواك. رصيدك في البوت VEIN. سحب VEIN الحقيقي متاح الآن (الحد الأدنى 7,500 VEIN، رسوم 5%). كل طلب يحتاج موافقة المالك قبل الدفع.",
       friends_heading: "👥 الأصدقاء",
       friends_link_label: "🔗 رابطك:",
       friends_active: "👥 الأصدقاء النشطون",
@@ -775,7 +775,7 @@
       wallet_address_label: "العنوان",
       wallet_not_connected: "غير متصلة",
       wallet_unavailable: "ربط المحفظة غير متاح الآن — أعد فتح التطبيق وحاول مجدداً.",
-      wallet_balance_label: "💰 رصيد النقاط",
+      wallet_balance_label: "💰 رصيد VEIN",
       wallet_withdrawn: "💎 إجمالي المسحوب",
       wallet_withdraw_label: "💳 سحب VEIN الحقيقي",
       coming_soon: "✅ متاح",
