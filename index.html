@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>VEIN Miner — OFFICIAL</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://unpkg.com/@tonconnect/ui@2/dist/tonconnect-ui.min.js"></script>
 <style>
   /* VEIN Miner Mini App — meniru tampilan LOOT/LootVault (riset §3):
      tema gelap, angka hijau yang terus naik, aksen emas, saldo 4 desimal,
@@ -86,7 +87,7 @@
 
 <header>
   <div class="brand"><img class="brand-logo" src="https://raw.githubusercontent.com/yasmeera/vein/main/vein-logo-256.png" alt="VEIN" onerror="this.style.display='none'"> VEIN Miner <span class="badge">OFFICIAL</span></div>
-  <div class="hdr-right"><button class="icon-btn" id="btnLang" title="Language">🌐 EN</button><button class="icon-btn" id="btnRules" title="Rules">📜</button><div class="lvl" id="hdrLvl">Lvl 0</div></div>
+  <div class="hdr-right"><button class="icon-btn" id="btnLang" title="Language">🌐 EN</button><button class="icon-btn" id="btnRules" title="Rules">📜</button><div class="lvl" id="hdrLvl">Lvl 1</div></div>
 </header>
 
 <!-- ============ TAB: MINING ============ -->
@@ -100,6 +101,16 @@
       </div>
       <img class="coin-img" src="https://raw.githubusercontent.com/yasmeera/vein/main/vein-logo-256.png" alt="VEIN" onerror="this.style.display='none'">
     </div>
+  </div>
+
+  <div class="card" id="walletBanner" style="border-color:#f59e0b">
+    <h2 data-i18n="wallet_connect_heading">🔗 Connect Wallet</h2>
+    <p class="small" data-i18n="wallet_connect_prompt">Connect your wallet to start mining — passive mining runs only while your wallet is connected.</p>
+    <button class="btn btn-gold" id="btnConnect" style="margin-top:10px;margin-bottom:0" data-i18n="connect_wallet_btn">🔗 Connect Wallet</button>
+  </div>
+  <div class="card" id="walletChip" style="display:none">
+    <div class="row" style="border-bottom:none"><span data-i18n="wallet_connected_label">🔗 Wallet connected</span><b id="walletAddrDash">—</b></div>
+    <button class="btn btn-dark" id="btnDisconnect" style="margin-bottom:0" data-i18n="disconnect_wallet_btn">Disconnect</button>
   </div>
 
   <div class="card">
@@ -184,6 +195,13 @@
 
 <!-- ============ TAB: WALLET ============ -->
 <section class="tab" id="tab-wallet">
+  <div class="card">
+    <h2 data-i18n="wallet_connect_heading">🔗 Connect Wallet</h2>
+    <div class="row"><span data-i18n="wallet_status_label">Status</span><b id="walletStatusTab">—</b></div>
+    <div class="row"><span data-i18n="wallet_address_label">Address</span><b id="walletAddrTab">—</b></div>
+    <button class="btn btn-gold" id="btnConnectTab" style="margin-top:10px;margin-bottom:0" data-i18n="connect_wallet_btn">🔗 Connect Wallet</button>
+    <button class="btn btn-dark" id="btnDisconnectTab" style="margin-top:10px;margin-bottom:0;display:none" data-i18n="disconnect_wallet_btn">Disconnect</button>
+  </div>
   <div class="card">
     <h2 data-i18n="wallet_heading">👛 Wallet</h2>
     <div class="row"><span data-i18n="wallet_balance_label">💰 Point balance</span><b><span id="walletBalance">0,0000</span> VEIN</b></div>
@@ -292,6 +310,8 @@
     nextLevel: num("next_level", 2),
     nextThreshold: num("next_threshold", 116),
     walletConnected: q.get("wallet_connected") === "1",
+    wallet: str("wallet", ""),
+    walletShort: str("wallet_short", ""),
     energy: Math.round(num("energy", 100)),
     maxEnergy: Math.round(num("max_energy", 100)),
     energyTs: Math.round(num("energy_ts", Date.now() / 1000)),
@@ -372,6 +392,15 @@
       friends_new_bonus: "+100 VEIN on first claim",
       friends_copy: "📤 Copy Referral Link",
       wallet_heading: "👛 Wallet",
+      wallet_connect_heading: "🔗 Connect Wallet",
+      wallet_connect_prompt: "Connect your wallet to start mining — passive mining runs only while your wallet is connected.",
+      connect_wallet_btn: "🔗 Connect Wallet",
+      disconnect_wallet_btn: "Disconnect",
+      wallet_connected_label: "🔗 Wallet connected",
+      wallet_status_label: "Status",
+      wallet_address_label: "Address",
+      wallet_not_connected: "Not connected",
+      wallet_unavailable: "Wallet connect is unavailable right now — reopen the app to try again.",
       wallet_balance_label: "💰 Point balance",
       wallet_withdrawn: "💎 Total withdrawn",
       wallet_withdraw_label: "💳 Withdraw real VEIN",
@@ -487,6 +516,15 @@
       friends_new_bonus: "+100 VEIN di klaim pertama",
       friends_copy: "📤 Salin Link Referral",
       wallet_heading: "👛 Dompet",
+      wallet_connect_heading: "🔗 Hubungkan Dompet",
+      wallet_connect_prompt: "Hubungkan dompet untuk mulai mining — mining pasif hanya jalan saat dompet terhubung.",
+      connect_wallet_btn: "🔗 Hubungkan Dompet",
+      disconnect_wallet_btn: "Putuskan",
+      wallet_connected_label: "🔗 Dompet terhubung",
+      wallet_status_label: "Status",
+      wallet_address_label: "Alamat",
+      wallet_not_connected: "Belum terhubung",
+      wallet_unavailable: "Hubungkan dompet sedang tidak tersedia — buka lagi aplikasinya untuk mencoba.",
       wallet_balance_label: "💰 Saldo poin",
       wallet_withdrawn: "💎 Total ditarik",
       wallet_withdraw_label: "💳 Withdraw VEIN asli",
@@ -602,6 +640,15 @@
       friends_new_bonus: "+100 VEIN за первый клейм",
       friends_copy: "📤 Скопировать реферальную ссылку",
       wallet_heading: "👛 Кошелёк",
+      wallet_connect_heading: "🔗 Подключить кошелёк",
+      wallet_connect_prompt: "Подключите кошелёк, чтобы начать майнинг — пассивный майнинг идёт только при подключённом кошельке.",
+      connect_wallet_btn: "🔗 Подключить кошелёк",
+      disconnect_wallet_btn: "Отключить",
+      wallet_connected_label: "🔗 Кошелёк подключён",
+      wallet_status_label: "Статус",
+      wallet_address_label: "Адрес",
+      wallet_not_connected: "Не подключён",
+      wallet_unavailable: "Подключение кошелька сейчас недоступно — откройте приложение ещё раз.",
       wallet_balance_label: "💰 Баланс очков",
       wallet_withdrawn: "💎 Всего выведено",
       wallet_withdraw_label: "💳 Вывод настоящего VEIN",
@@ -717,6 +764,15 @@
       friends_new_bonus: "+100 VEIN عند أول مطالبة",
       friends_copy: "📤 نسخ رابط الإحالة",
       wallet_heading: "👛 المحفظة",
+      wallet_connect_heading: "🔗 اربط المحفظة",
+      wallet_connect_prompt: "اربط محفظتك لبدء التعدين — التعدين السلبي يعمل فقط أثناء اتصال المحفظة.",
+      connect_wallet_btn: "🔗 اربط المحفظة",
+      disconnect_wallet_btn: "قطع الاتصال",
+      wallet_connected_label: "🔗 المحفظة متصلة",
+      wallet_status_label: "الحالة",
+      wallet_address_label: "العنوان",
+      wallet_not_connected: "غير متصلة",
+      wallet_unavailable: "ربط المحفظة غير متاح الآن — أعد فتح التطبيق وحاول مجدداً.",
       wallet_balance_label: "💰 رصيد النقاط",
       wallet_withdrawn: "💎 إجمالي المسحوب",
       wallet_withdraw_label: "💳 سحب VEIN الحقيقي",
@@ -898,7 +954,78 @@
     el("btnCheckin").textContent = S.checkinDone ? t("checkin_done_btn") : t("checkin_btn");
     el("missionState").textContent = S.referrals >= 3 ? t("mission_ready") : t("mission_wait").replace("{n}", S.referrals);
     el("btnMission").disabled = S.referrals < 3;
+    renderWallet();
   }
+
+  // ---------- dompet TON (TON Connect) ----------
+  // Server adalah sumber kebenaran: S.walletConnected dari URL param.
+  // TON Connect di sini hanya mengambil alamat dari dompet user lalu
+  // mengirimnya ke bot lewat sendData (bot yang menyimpan + mengaktifkan
+  // mining). sendData menutup Mini App — konsisten dengan klaim/tap.
+  var tonConnectUI = null;
+  var tcWallet = null;      // alamat dari sesi TON Connect yang pulih
+  var awaitingConnect = false;
+  function shortAddr(a) {
+    a = (a || "").trim();
+    return a.length > 10 ? a.slice(0, 4) + "..." + a.slice(-4) : a;
+  }
+  function renderWallet() {
+    var connected = !!S.walletConnected;
+    el("walletBanner").style.display = connected ? "none" : "block";
+    el("walletChip").style.display = connected ? "block" : "none";
+    el("walletAddrDash").textContent = S.walletShort || shortAddr(S.wallet) || "—";
+    el("walletStatusTab").textContent = connected ? t("wallet_connected_label") : t("wallet_not_connected");
+    el("walletAddrTab").textContent = S.walletShort || shortAddr(S.wallet) || "—";
+    el("btnConnectTab").style.display = connected ? "none" : "block";
+    el("btnDisconnectTab").style.display = connected ? "block" : "none";
+  }
+  function sendWalletAction(action, address) {
+    if (!inTelegram) { toast(t("toast_open_bot")); return; }
+    var payload = { action: action };
+    if (address) payload.address = address;
+    try { tg.sendData(JSON.stringify(payload)); }
+    catch (e) { toast(t("toast_send_fail")); }
+  }
+  function initTonConnect() {
+    if (typeof TonConnectUI === "undefined") return; // CDN gagal — tombol tetap ada, beri toast saat diklik
+    try {
+      tonConnectUI = new TonConnectUI({
+        manifestUrl: "https://yasmeera.github.io/vein-miner-app/tonconnect-manifest.json"
+      });
+      var cur = null;
+      try { cur = tonConnectUI.wallet; } catch (e) {}
+      if (cur && cur.account && cur.account.address) tcWallet = cur.account.address;
+      tonConnectUI.onStatusChange(function (w) {
+        if (w && w.account && w.account.address) {
+          tcWallet = w.account.address;
+          if (awaitingConnect) {
+            awaitingConnect = false;
+            sendWalletAction("connect_wallet", tcWallet);
+          }
+        } else {
+          tcWallet = null;
+        }
+      });
+    } catch (e) { tonConnectUI = null; }
+  }
+  function connectWallet() {
+    if (!tonConnectUI) { toast(t("wallet_unavailable")); return; }
+    if (tcWallet) { sendWalletAction("connect_wallet", tcWallet); return; }
+    awaitingConnect = true;
+    try {
+      var p = tonConnectUI.connectWallet();
+      if (p && p.catch) p.catch(function () { awaitingConnect = false; });
+    } catch (e) { awaitingConnect = false; }
+  }
+  function disconnectWallet() {
+    if (tonConnectUI) { try { tonConnectUI.disconnect(); } catch (e) {} }
+    tcWallet = null;
+    sendWalletAction("disconnect_wallet");
+  }
+  el("btnConnect").addEventListener("click", connectWallet);
+  el("btnConnectTab").addEventListener("click", connectWallet);
+  el("btnDisconnect").addEventListener("click", disconnectWallet);
+  el("btnDisconnectTab").addEventListener("click", disconnectWallet);
 
   // ---------- live tick (saldo mining naik tiap detik, ala LOOT) ----------
   setInterval(function () {
@@ -1155,6 +1282,7 @@
   } else {
     el("demo").style.display = "block";
   }
+  initTonConnect();
   applyLang();
 })();
 </script>
