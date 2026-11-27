@@ -68,11 +68,7 @@
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.7); align-items: flex-end; justify-content: center; z-index: 50; }
   .modal.open { display: flex; }
   .sheet { background: #151a1f; border: 1px solid #232a31; border-radius: 18px 18px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-  .chip { background: #232a31; border: 1px solid #2e3841; color: #f2f2f2; font-size: 12px; font-weight: 700; border-radius: 99px; padding: 7px 11px; cursor: pointer; }
-  .chip.active { background: #f5c518; color: #111; border-color: #f5c518; }
-  .calc-input { width: 100%; background: #0b0e11; border: 1px solid #2e3841; color: #f2f2f2; font-size: 18px; font-weight: 800; border-radius: 10px; padding: 10px 12px; margin: 6px 0 10px; }
-  .lvl-list { max-height: 260px; overflow-y: auto; margin-top: 6px; }
+  .lvl-list { max-height: 320px; overflow-y: auto; margin-top: 6px; }
   .lvl-row { display: flex; justify-content: space-between; gap: 6px; font-size: 13px; padding: 7px 2px; border-bottom: 1px solid #232a31; font-variant-numeric: tabular-nums; }
   .lvl-row:last-child { border-bottom: none; }
   .lvl-row b { color: #ffd75e; }
@@ -278,10 +274,8 @@
     </div>
     <div class="card" style="margin-bottom:10px">
       <h2 data-i18n="levels_list">Level List</h2>
-      <div class="chips" id="leagueChips"></div>
       <div class="lvl-list" id="lvlList"></div>
     </div>
-    <p class="small" data-i18n="levels_formula">Exact table (user-provided, 27 Nov 2026): L1 hold 0, 360/day; L2 hold 116, 450/day; L3 hold 533, 614/day; L4 hold 1,300, 826/day; L5 hold 2,477, 1,077/day; L6 hold 3,300, 1,270/day; L7 hold 5,000, 1,500/day; L8 hold 7,499, 1,970/day; L9 hold 9,900, 2,250/day; L10 hold 15,000, 2,499/day. Boost = speed ÷ 15 (L1 speed).</p>
     <button class="btn btn-dark" id="btnLevelsClose" style="margin-top:12px" data-i18n="close_btn">Close</button>
   </div>
 </div>
@@ -444,7 +438,6 @@
       levels_calc: "🧮 Calculate Level",
       hold_label: "Hold required",
       levels_list: "Level List",
-      levels_formula: "Exact table (user-provided, 27 Nov 2026): L1 hold 0, 360/day; L2 hold 116, 450/day; L3 hold 533, 614/day; L4 hold 1,300, 826/day; L5 hold 2,477, 1,077/day; L6 hold 3,300, 1,270/day; L7 hold 5,000, 1,500/day; L8 hold 7,499, 1,970/day; L9 hold 9,900, 2,250/day; L10 hold 15,000, 2,499/day. Boost = speed ÷ 15 (L1 speed).",
       hours: "h",
       minutes: "m",
       less_min: "less than 1 minute",
@@ -568,7 +561,6 @@
       levels_calc: "🧮 Hitung Level",
       hold_label: "Hold yang dibutuhkan",
       levels_list: "Daftar Level",
-      levels_formula: "Tabel pasti (dari pengguna, 27 Nov 2026): L1 hold 0, 360/hari; L2 hold 116, 450/hari; L3 hold 533, 614/hari; L4 hold 1.300, 826/hari; L5 hold 2.477, 1.077/hari; L6 hold 3.300, 1.270/hari; L7 hold 5.000, 1.500/hari; L8 hold 7.499, 1.970/hari; L9 hold 9.900, 2.250/hari; L10 hold 15.000, 2.499/hari. Boost = kecepatan ÷ 15 (kecepatan L1).",
       hours: "jam",
       minutes: "menit",
       less_min: "kurang dari 1 menit",
@@ -692,7 +684,6 @@
       levels_calc: "🧮 Рассчитать уровень",
       hold_label: "Требуемый холд",
       levels_list: "Список уровней",
-      levels_formula: "Точная таблица (от пользователя, 27 ноя 2026): ур. 1 — холд 0, 360/день; ур. 2 — холд 116, 450/день; ур. 3 — холд 533, 614/день; ур. 4 — холд 1 300, 826/день; ур. 5 — холд 2 477, 1 077/день; ур. 6 — холд 3 300, 1 270/день; ур. 7 — холд 5 000, 1 500/день; ур. 8 — холд 7 499, 1 970/день; ур. 9 — холд 9 900, 2 250/день; ур. 10 — холд 15 000, 2 499/день. Буст = скорость ÷ 15 (скорость ур. 1).",
       hours: "ч",
       minutes: "мин",
       less_min: "меньше 1 минуты",
@@ -816,7 +807,6 @@
       levels_calc: "🧮 حساب المستوى",
       hold_label: "الاحتفاظ المطلوب",
       levels_list: "قائمة المستويات",
-      levels_formula: "جدول دقيق (من المستخدم، 27 نوفمبر 2026): المستوى 1 — الاحتفاظ 0، 360/يوم؛ المستوى 2 — الاحتفاظ 116، 450/يوم؛ المستوى 3 — الاحتفاظ 533، 614/يوم؛ المستوى 4 — الاحتفاظ 1,300، 826/يوم؛ المستوى 5 — الاحتفاظ 2,477، 1,077/يوم؛ المستوى 6 — الاحتفاظ 3,300، 1,270/يوم؛ المستوى 7 — الاحتفاظ 5,000، 1,500/يوم؛ المستوى 8 — الاحتفاظ 7,499، 1,970/يوم؛ المستوى 9 — الاحتفاظ 9,900، 2,250/يوم؛ المستوى 10 — الاحتفاظ 15,000، 2,499/يوم. التعزيز = السرعة ÷ 15 (سرعة المستوى 1).",
       hours: "س",
       minutes: "د",
       less_min: "أقل من دقيقة",
@@ -1072,7 +1062,7 @@
   });
 
   // ---------- modal Sistem Level (mengikuti screenshot LOOT) ----------
-  // Tabel pasti dari pengguna (27 Nov 2026) — SAMA dengan server
+  // Angka level (27 Nov 2026) — SAMA dengan server
   // (config.py LEVELS): [hold, per hari]; per jam = per hari / 24;
   // boost = kecepatan / 15 (kecepatan L1).
   var LEVELS = [
@@ -1088,13 +1078,6 @@
     { hold: 15000, daily: 2499 }   // L10: 104,125/jam, x6,94
   ];
   var LEVEL_MAX = 10;
-  var LEAGUES = [
-    { name: "🥉 Bronze", lo: 1, hi: 2 },
-    { name: "🥈 Silver", lo: 3, hi: 4 },
-    { name: "🥇 Gold", lo: 5, hi: 6 },
-    { name: "💎 Diamond", lo: 7, hi: 8 },
-    { name: "9–10", lo: 9, hi: 10 }
-  ];
   function lvlRow(l) { l = Math.max(1, Math.min(LEVEL_MAX, l)); return LEVELS[l - 1]; }
   function lvlHold(l) { return lvlRow(l).hold; }
   function lvlDaily(l) { return lvlRow(l).daily; }
@@ -1114,34 +1097,20 @@
     el("calcBoost").textContent = fmtBoost(lvlBoost(cl));
     el("calcDaily").textContent = fmtInt(lvlDaily(cl)) + t("per_day");
   }
-  function renderLvlList(leagueIdx) {
-    var lg = LEAGUES[leagueIdx];
+  // Daftar polos 1–10 (tanpa liga/filter — perintah pengguna 27 Nov 21:03)
+  function renderLvlList() {
     var html = "";
-    for (var l = lg.lo; l <= lg.hi; l++) {
+    for (var l = 1; l <= LEVEL_MAX; l++) {
       html += '<div class="lvl-row"><span>Lvl ' + l + '</span><span>' + fmtInt(lvlHold(l)) + ' VEIN</span><span>' + fmtRate(lvlRate(l)) + '</span><span>+' + fmtInt(lvlDaily(l)) + t("per_day") + '</span></div>';
     }
     el("lvlList").innerHTML = html;
-    var chips = el("leagueChips").querySelectorAll(".chip");
-    chips.forEach(function (c, i) { c.classList.toggle("active", i === leagueIdx); });
   }
   (function initLevelsModal() {
-    var chipsHtml = "";
-    LEAGUES.forEach(function (lg, i) {
-      chipsHtml += '<button class="chip' + (i === 0 ? " active" : "") + '" data-i="' + i + '">' + lg.name + ' ' + lg.lo + '–' + lg.hi + '</button>';
-    });
-    el("leagueChips").innerHTML = chipsHtml;
-    el("leagueChips").querySelectorAll(".chip").forEach(function (c) {
-      c.addEventListener("click", function () { renderLvlList(parseInt(c.getAttribute("data-i"), 10)); });
-    });
     el("calcLevel").addEventListener("input", renderLevels);
     el("btnLevels").addEventListener("click", function () {
       el("calcLevel").value = S.nextLevel > 0 ? S.nextLevel : 1;
       renderLevels();
-      var idx = 0;
-      for (var i = 0; i < LEAGUES.length; i++) {
-        if (S.level >= LEAGUES[i].lo && S.level <= LEAGUES[i].hi) { idx = i; break; }
-      }
-      renderLvlList(idx);
+      renderLvlList();
       el("levelsModal").classList.add("open");
     });
     el("btnLevelsClose").addEventListener("click", function () {
