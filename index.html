@@ -347,6 +347,75 @@
     bot: str("bot", "VeinMinerBot")
   };
   var lastTapAt = 0;
+  // ---------- backend API (pengganti pengiriman bawaan WebApp) ----------
+  // Pengiriman bawaan WebApp hanya jalan bila Mini App dibuka lewat
+  // tombol keyboard balasan — keyboard sudah dihapus, jadi dari tombol
+  // inline/menu "Main" pengiriman diam-diam gagal. Mini App kini
+  // memanggil API lewat fetch dengan initData Telegram; aksi jalan
+  // dari cara buka apa pun DAN Mini App TIDAK menutup sendiri sesudah
+  // aksi (tidak ada lagi penutupan otomatis di handler mana pun).
+  // API_URL dibake oleh run-tunnel.sh (URL tunnel cloudflared).
+  var API_URL = "https://api.trycloudflare.com";
+  function apiInitData() {
+    return (tg && tg.initData) ? tg.initData : "";
+  }
+  function apiPost(action, extra) {
+    if (!inTelegram || !apiInitData()) { toast(t("toast_open_bot")); return Promise.resolve(null); }
+    if (!API_URL) { toast(t("toast_api_down")); return Promise.resolve(null); }
+    var body = { initData: apiInitData(), action: action };
+    if (extra) for (var k in extra) body[k] = extra[k];
+    return fetch(API_URL + "/api/action", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json(); }).catch(function () { toast(t("toast_send_fail")); return null; });
+  }
+  function apiState() {
+    if (!inTelegram || !apiInitData() || !API_URL) return Promise.resolve(null);
+    return fetch(API_URL + "/api/state?initData=" + encodeURIComponent(apiInitData()))
+      .then(function (r) { return r.json(); }).catch(function () { return null; });
+  }
+  function applyState(st) {
+    if (!st || typeof st !== "object") return;
+    function fnum(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+    if (st.balance !== undefined) S.balance = fnum(st.balance, S.balance);
+    if (st.claimable !== undefined) S.claimable = fnum(st.claimable, S.claimable);
+    if (st.rate !== undefined) S.rate = fnum(st.rate, S.rate);
+    if (st.daily !== undefined) S.daily = fnum(st.daily, S.daily);
+    if (st.boost !== undefined) S.boost = fnum(st.boost, S.boost);
+    if (st.level !== undefined) S.level = Math.max(1, Math.round(fnum(st.level, S.level)));
+    if (st.progress !== undefined) S.progress = Math.max(0, Math.min(1, fnum(st.progress, S.progress)));
+    if (st.next_level !== undefined) S.nextLevel = fnum(st.next_level, S.nextLevel);
+    if (st.next_threshold !== undefined) S.nextThreshold = fnum(st.next_threshold, S.nextThreshold);
+    if (st.wallet_connected !== undefined) S.walletConnected = !!st.wallet_connected;
+    if (st.wallet !== undefined) S.wallet = String(st.wallet || "");
+    if (st.wallet_short !== undefined) S.walletShort = String(st.wallet_short || "");
+    if (st.energy !== undefined) S.energy = Math.round(fnum(st.energy, S.energy));
+    if (st.max_energy !== undefined) S.maxEnergy = Math.round(fnum(st.max_energy, S.maxEnergy));
+    if (st.energy_ts !== undefined) S.energyTs = Math.round(fnum(st.energy_ts, S.energyTs));
+    if (st.acc_hours !== undefined) S.accHours = Math.min(MAX_HOURS, Math.max(0, fnum(st.acc_hours, S.accHours)));
+    if (st.total_claimed !== undefined) S.totalClaimed = fnum(st.total_claimed, S.totalClaimed);
+    if (st.referrals !== undefined) S.referrals = Math.round(fnum(st.referrals, S.referrals));
+    if (st.commission !== undefined) S.commission = fnum(st.commission, S.commission);
+    if (st.checkin !== undefined) S.checkinDone = st.checkin === 1;
+    if (st.streak !== undefined) S.streak = Math.round(fnum(st.streak, S.streak));
+    if (st.ref_link !== undefined) S.refLink = String(st.ref_link || "");
+    if (st.pool_url !== undefined) S.poolUrl = String(st.pool_url || "");
+    if (st.swap_url !== undefined) S.swapUrl = String(st.swap_url || "");
+    if (st.wd_pending !== undefined) S.wdPending = Math.round(fnum(st.wd_pending, S.wdPending));
+    if (st.wd_pending_amount !== undefined) S.wdPendingAmount = fnum(st.wd_pending_amount, S.wdPendingAmount);
+    render();
+  }
+  // Muat state segar dari API saat dibuka; bila API tidak terjangkau,
+  // pakai param URL (fallback) + toast yang jelas. Mengembalikan
+  // Promise<boolean> (true bila state segar diterapkan).
+  function loadState(quiet) {
+    return apiState().then(function (resp) {
+      if (resp && resp.ok && resp.state) { applyState(resp.state); return true; }
+      if (!quiet && inTelegram && apiInitData()) toast(t("toast_api_down"));
+      return false;
+    });
+  }
   // ---------- bahasa (EN default, ID/RU/AR) ----------
   // Pilihan: param URL ?lang= -> localStorage "vein_lang" -> "en".
   // Arab memakai layout RTL (dir="rtl" pada <html>).
@@ -432,7 +501,7 @@
       withdraw_submit: "💸 Request Withdrawal",
       withdraw_note3: "Every request needs owner approval before payout — no automatic payouts. Processed in 1–24 hours after approval.",
       wd_pending_line: "⏳ Withdrawal #{id} ({x} VEIN) — waiting for owner approval.",
-      toast_withdraw_sent: "✅ Withdrawal request sent — waiting for owner approval.",
+      toast_withdraw_sent: "✅ Withdrawal request #{id} sent — waiting for owner approval.",
       toast_withdraw_min: "Minimum withdrawal is 7,500 VEIN.",
       tab_mine: "Mining",
       tab_shop: "Shop",
@@ -465,13 +534,18 @@
       toast_open_bot: "Open via the Telegram bot to save it.",
       toast_send_fail: "Failed to send — try again.",
       toast_nothing: "Nothing to claim yet.",
-      toast_claimed: "✅ Collected! Check the bot chat for details.",
+      toast_claimed: "✅ Collected +{x} VEIN!",
       toast_no_energy: "⚡ Out of energy — wait for regen (1/min).",
-      toast_sync: "Requesting fresh data — check the bot chat.",
-      toast_checkin_sent: "✅ Check-in sent!",
+      toast_sync: "✅ Fresh data loaded.",
+      toast_checkin_done: "✅ Check-in done! +{x} VEIN (streak {n} days)",
       toast_need_friends: "You need 3 friends first.",
-      toast_mission_sent: "🎁 Mission claim sent!",
-      toast_ref_copied: "📤 Referral link copied."
+      toast_mission_done: "🎁 Mission complete! +{x} VEIN",
+      toast_ref_copied: "📤 Referral link copied.",
+      toast_withdraw_balance: "Insufficient balance for that withdrawal.",
+      toast_wallet_connected: "🔗 Wallet connected — passive mining is now active!",
+      toast_wallet_disconnected: "🔌 Wallet disconnected — passive mining paused.",
+      toast_need_wallet: "🔒 Connect your wallet first to start mining.",
+      toast_api_down: "⚠️ Live server unreachable — showing saved data; actions may not save."
     },
     id: {
       demo_banner: "⚠️ Pratinjau di luar Telegram — buka lewat tombol di bot @VeinMinerBot supaya aksi (klaim/tap/check-in) benar-benar tersimpan.",
@@ -552,7 +626,7 @@
       withdraw_submit: "💸 Minta Withdraw",
       withdraw_note3: "Setiap permintaan butuh approve owner sebelum dibayar — tidak ada payout otomatis. Diproses 1–24 jam setelah disetujui.",
       wd_pending_line: "⏳ Withdraw #{id} ({x} VEIN) — menunggu approve owner.",
-      toast_withdraw_sent: "✅ Permintaan withdraw terkirim — menunggu approve owner.",
+      toast_withdraw_sent: "✅ Permintaan withdraw #{id} terkirim — menunggu approve owner.",
       toast_withdraw_min: "Minimal withdraw 7.500 VEIN.",
       tab_mine: "Mining",
       tab_shop: "Shop",
@@ -585,13 +659,18 @@
       toast_open_bot: "Buka lewat bot Telegram supaya tersimpan.",
       toast_send_fail: "Gagal mengirim — coba lagi.",
       toast_nothing: "Belum ada yang bisa diklaim.",
-      toast_claimed: "✅ Terkumpul! Cek chat bot untuk rinciannya.",
+      toast_claimed: "✅ Terkumpul +{x} VEIN!",
       toast_no_energy: "⚡ Energi habis — tunggu pulih 1/menit.",
-      toast_sync: "Meminta data terbaru — cek chat bot.",
-      toast_checkin_sent: "✅ Check-in terkirim!",
+      toast_sync: "✅ Data terbaru dimuat.",
+      toast_checkin_done: "✅ Check-in selesai! +{x} VEIN (streak {n} hari)",
       toast_need_friends: "Butuh 3 teman dulu.",
-      toast_mission_sent: "🎁 Klaim misi terkirim!",
-      toast_ref_copied: "📤 Link referral disalin."
+      toast_mission_done: "🎁 Misi selesai! +{x} VEIN",
+      toast_ref_copied: "📤 Link referral disalin.",
+      toast_withdraw_balance: "Saldo tidak cukup untuk penarikan itu.",
+      toast_wallet_connected: "🔗 Dompet terhubung — mining pasif sekarang aktif!",
+      toast_wallet_disconnected: "🔌 Dompet diputuskan — mining pasif dijeda.",
+      toast_need_wallet: "🔒 Hubungkan dompet dulu untuk mulai mining.",
+      toast_api_down: "⚠️ Server live tidak terjangkau — menampilkan data tersimpan; aksi mungkin tidak tersimpan."
     },
     ru: {
       demo_banner: "⚠️ Предпросмотр вне Telegram — откройте через кнопку в боте @VeinMinerBot, чтобы действия (клейм/тап/чек-ин) действительно сохранялись.",
@@ -672,7 +751,7 @@
       withdraw_submit: "💸 Запросить вывод",
       withdraw_note3: "Каждый запрос требует одобрения владельца перед выплатой — автоматических выплат нет. Обработка 1–24 часа после одобрения.",
       wd_pending_line: "⏳ Вывод #{id} ({x} VEIN) — ждёт одобрения владельца.",
-      toast_withdraw_sent: "✅ Запрос на вывод отправлен — ждёт одобрения владельца.",
+      toast_withdraw_sent: "✅ Запрос на вывод #{id} отправлен — ждёт одобрения владельца.",
       toast_withdraw_min: "Минимальный вывод — 7 500 VEIN.",
       tab_mine: "Майнинг",
       tab_shop: "Магазин",
@@ -705,13 +784,18 @@
       toast_open_bot: "Откройте через Telegram-бота, чтобы сохранить.",
       toast_send_fail: "Не удалось отправить — попробуйте снова.",
       toast_nothing: "Пока нечего забирать.",
-      toast_claimed: "✅ Получено! Подробности — в чате бота.",
+      toast_claimed: "✅ Собрано +{x} VEIN!",
       toast_no_energy: "⚡ Нет энергии — подождите восстановления (1/мин).",
-      toast_sync: "Запрашиваю свежие данные — проверьте чат бота.",
-      toast_checkin_sent: "✅ Чек-ин отправлен!",
+      toast_sync: "✅ Свежие данные загружены.",
+      toast_checkin_done: "✅ Отмечено! +{x} VEIN (серия {n} дн.)",
       toast_need_friends: "Сначала нужны 3 друга.",
-      toast_mission_sent: "🎁 Клейм задания отправлен!",
-      toast_ref_copied: "📤 Реферальная ссылка скопирована."
+      toast_mission_done: "🎁 Миссия выполнена! +{x} VEIN",
+      toast_ref_copied: "📤 Реферальная ссылка скопирована.",
+      toast_withdraw_balance: "Недостаточно средств для этого вывода.",
+      toast_wallet_connected: "🔗 Кошелёк подключён — пассивный майнинг активен!",
+      toast_wallet_disconnected: "🔌 Кошелёк отключён — пассивный майнинг на паузе.",
+      toast_need_wallet: "🔒 Сначала подключите кошелёк, чтобы начать майнинг.",
+      toast_api_down: "⚠️ Сервер недоступен — показаны сохранённые данные; действия могут не сохраниться."
     },
     ar: {
       demo_banner: "⚠️ معاينة خارج تيليجرام — افتح عبر الزر في بوت @VeinMinerBot حتى تُحفظ الإجراءات (المطالبة/النقر/تسجيل الدخول) فعلياً.",
@@ -792,7 +876,7 @@
       withdraw_submit: "💸 طلب السحب",
       withdraw_note3: "كل طلب يحتاج إلى موافقة المالك قبل الدفع — لا توجد مدفوعات تلقائية. تتم المعالجة خلال 1–24 ساعة بعد الموافقة.",
       wd_pending_line: "⏳ السحب #{id} ({x} VEIN) — بانتظار موافقة المالك.",
-      toast_withdraw_sent: "✅ تم إرسال طلب السحب — بانتظار موافقة المالك.",
+      toast_withdraw_sent: "✅ تم إرسال طلب السحب #{id} — بانتظار موافقة المالك.",
       toast_withdraw_min: "الحد الأدنى للسحب 7,500 VEIN.",
       tab_mine: "التعدين",
       tab_shop: "المتجر",
@@ -825,13 +909,18 @@
       toast_open_bot: "افتح عبر بوت تيليجرام لحفظه.",
       toast_send_fail: "فشل الإرسال — حاول مرة أخرى.",
       toast_nothing: "لا يوجد شيء للمطالبة به بعد.",
-      toast_claimed: "✅ تم الجمع! تحقق من محادثة البوت للتفاصيل.",
+      toast_claimed: "✅ تم الجمع +{x} VEIN!",
       toast_no_energy: "⚡ نفدت الطاقة — انتظر التجدد (1/دقيقة).",
-      toast_sync: "جارٍ طلب بيانات جديدة — تحقق من محادثة البوت.",
-      toast_checkin_sent: "✅ تم إرسال تسجيل الدخول!",
+      toast_sync: "✅ تم تحميل أحدث البيانات.",
+      toast_checkin_done: "✅ تم تسجيل الحضور! +{x} VEIN (سلسلة {n} أيام)",
       toast_need_friends: "تحتاج إلى 3 أصدقاء أولاً.",
-      toast_mission_sent: "🎁 تم إرسال مطالبة المهمة!",
-      toast_ref_copied: "📤 تم نسخ رابط الإحالة."
+      toast_mission_done: "🎁 اكتملت المهمة! +{x} VEIN",
+      toast_ref_copied: "📤 تم نسخ رابط الإحالة.",
+      toast_withdraw_balance: "الرصيد غير كافٍ لهذا السحب.",
+      toast_wallet_connected: "🔗 تم ربط المحفظة — التعدين السلبي نشط الآن!",
+      toast_wallet_disconnected: "🔌 تم فصل المحفظة — التعدين السلبي متوقف.",
+      toast_need_wallet: "🔒 اربط محفظتك أولاً لبدء التعدين.",
+      toast_api_down: "⚠️ تعذّر الوصول إلى الخادم — يتم عرض البيانات المحفوظة؛ قد لا تُحفظ الإجراءات."
     }
   };
   var LANG = (function () {
@@ -956,10 +1045,10 @@
   }
 
   // ---------- dompet TON (TON Connect) ----------
-  // Server adalah sumber kebenaran: S.walletConnected dari URL param.
+  // Server adalah sumber kebenaran: S.walletConnected dari state API.
   // TON Connect di sini hanya mengambil alamat dari dompet user lalu
-  // mengirimnya ke bot lewat sendData (bot yang menyimpan + mengaktifkan
-  // mining). sendData menutup Mini App — konsisten dengan klaim/tap.
+  // mengirimnya ke API (server menyimpan + mengaktifkan mining).
+  // Mini App TIDAK menutup sendiri sesudah connect/disconnect.
   var tonConnectUI = null;
   var tcWallet = null;      // alamat dari sesi TON Connect yang pulih
   var awaitingConnect = false;
@@ -985,11 +1074,17 @@
     el("wdNeedWallet").style.display = connected ? "none" : "block";
   }
   function sendWalletAction(action, address) {
-    if (!inTelegram) { toast(t("toast_open_bot")); return; }
-    var payload = { action: action };
-    if (address) payload.address = address;
-    try { tg.sendData(JSON.stringify(payload)); }
-    catch (e) { toast(t("toast_send_fail")); }
+    var extra = {};
+    if (address) extra.address = address;
+    apiPost(action, extra).then(function (r) {
+      if (!r) return;
+      if (r.ok) {
+        applyState(r.state);
+        toast(t(action === "connect_wallet" ? "toast_wallet_connected" : "toast_wallet_disconnected"));
+      } else {
+        toast(t("toast_send_fail"));
+      }
+    });
   }
   function initTonConnect() {
     if (typeof TonConnectUI === "undefined") return; // CDN gagal — tombol tetap ada, beri toast saat diklik
@@ -1044,19 +1139,13 @@
     } catch (e) { /* jangan matikan tick bila satu render gagal */ }
   }, 1000);
 
-  // ---------- kirim aksi ke bot ----------
-  function sendAction(action) {
-    if (!inTelegram) {
-      toast(t("toast_open_bot"));
-      return false;
-    }
-    try {
-      tg.sendData(JSON.stringify({ action: action }));
-      return true;
-    } catch (e) {
-      toast(t("toast_send_fail"));
-      return false;
-    }
+  // ---------- kirim aksi ke API (pengganti pengiriman bawaan) ----------
+  // Pengiriman bawaan hanya jalan dari tombol keyboard balasan; Mini App
+  // kini dibuka dari tombol inline/menu, jadi semua aksi lewat fetch
+  // ke API. TIDAK ADA penutupan otomatis di sini — Mini App tetap
+  // terbuka sesudah aksi, state diperbarui di tempat.
+  function sendAction(action, extra) {
+    return apiPost(action, extra);
   }
   function haptic(kind) {
     try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(kind || "light"); } catch (e) {}
@@ -1158,15 +1247,19 @@
   });
   el("btnClaimConfirm").addEventListener("click", function () {
     el("claimModal").classList.remove("open");
-    if (sendAction("claim")) {
-      S.balance += S.claimable;
-      S.totalClaimed += S.claimable;
-      S.claimable = 0;
-      S.accHours = 0;
-      render();
-      toast(t("toast_claimed"));
-      setTimeout(function () { try { tg.close(); } catch (e) {} }, 1200);
-    }
+    sendAction("claim").then(function (r) {
+      if (!r) return;
+      if (r.ok) {
+        applyState(r.state);
+        toast(t("toast_claimed").replace("{x}", fmt4(r.amount || 0)));
+      } else if (r.error === "nothing") {
+        toast(t("toast_nothing"));
+      } else if (r.error === "wallet") {
+        toast(t("toast_need_wallet"));
+      } else {
+        toast(t("toast_send_fail"));
+      }
+    });
   });
 
   // ---------- tap (optimistis lokal; server yang berwenang — lihat README) ----------
@@ -1181,39 +1274,57 @@
     S.balance += 1;
     S.totalClaimed += 1;
     render();
-    sendAction("tap");
+    sendAction("tap").then(function (r) {
+      if (r && r.ok) { applyState(r.state); return; }
+      if (r && r.error === "energy") toast(t("toast_no_energy"));
+      loadState(true); // samakan dengan server bila tap tidak tersimpan
+    });
   });
 
   // ---------- refresh: minta state baru lewat bot ----------
   el("btnRefresh").addEventListener("click", function () {
-    if (sendAction("sync")) toast(t("toast_sync"));
+    loadState().then(function (ok) { if (ok) toast(t("toast_sync")); });
   });
 
   // ---------- check-in & misi ----------
   el("btnCheckin").addEventListener("click", function () {
     if (S.checkinDone) return;
-    if (sendAction("checkin")) {
-      S.checkinDone = true;
-      render();
-      toast(t("toast_checkin_sent"));
-      setTimeout(function () { try { tg.close(); } catch (e) {} }, 1200);
-    }
+    sendAction("checkin").then(function (r) {
+      if (!r) return;
+      if (r.ok) {
+        applyState(r.state);
+        toast(t("toast_checkin_done").replace("{x}", fmt4(r.reward || 0)).replace("{n}", r.streak || 0));
+      } else if (r.error === "already") {
+        S.checkinDone = true;
+        render();
+        toast(t("checkin_done"));
+      } else {
+        toast(t("toast_send_fail"));
+      }
+    });
   });
   el("btnMission").addEventListener("click", function () {
     if (S.referrals < 3) { toast(t("toast_need_friends")); return; }
-    if (sendAction("mission_invite3")) {
-      toast(t("toast_mission_sent"));
-      setTimeout(function () { try { tg.close(); } catch (e) {} }, 1200);
-    }
+    sendAction("mission_invite3").then(function (r) {
+      if (!r) return;
+      if (r.ok) {
+        applyState(r.state);
+        toast(t("toast_mission_done").replace("{x}", fmt4(r.reward || 0)));
+      } else if (r.error === "not_eligible") {
+        toast(t("toast_need_friends"));
+      } else {
+        toast(t("toast_send_fail"));
+      }
+    });
   });
 
   // ---------- withdraw (form di tab Wallet, gaya LOOT) ----------
-  // Kirim {action:"withdraw", amount} ke bot. Alamat tujuan TIDAK
-  // dikirim — bot memakai dompet TON yang terhubung (wallet_address
-  // di DB). Bot memvalidasi ulang (min 7.500, saldo, dompet
+  // Kirim {action:"withdraw", amount} ke API. Alamat tujuan TIDAK
+  // dikirim — server memakai dompet TON yang terhubung (wallet_address
+  // di DB). Server memvalidasi ulang (min 7.500, saldo, dompet
   // terhubung) lalu mencatat sebagai PENDING — payout HANYA setelah
   // owner approve (/approve atau tombol di notifikasi owner).
-  // Tidak ada pengurangan saldo di sini.
+  // Tidak ada pengurangan saldo di sini; Mini App tetap terbuka.
   function wdRefreshQuote() {
     var amt = parseFloat(el("wdAmount").value) || 0;
     var fee = Math.round(amt * 0.05 * 10000) / 10000;
@@ -1249,14 +1360,21 @@
     if (!S.walletConnected) { toast(t("withdraw_need_wallet")); return; }
     var amt = parseFloat(el("wdAmount").value) || 0;
     if (amt < 7500) { toast(t("toast_withdraw_min")); return; }
-    if (!inTelegram) { toast(t("toast_open_bot")); return; }
-    try {
-      tg.sendData(JSON.stringify({ action: "withdraw", amount: amt }));
-      toast(t("toast_withdraw_sent"));
-      setTimeout(function () { try { tg.close(); } catch (e) {} }, 1200);
-    } catch (e) {
-      toast(t("toast_send_fail"));
-    }
+    sendAction("withdraw", { amount: amt }).then(function (r) {
+      if (!r) return;
+      if (r.ok) {
+        applyState(r.state);
+        toast(t("toast_withdraw_sent").replace("{id}", r.wd ? r.wd.id : "?"));
+      } else if (r.error === "min") {
+        toast(t("toast_withdraw_min"));
+      } else if (r.error === "balance") {
+        toast(t("toast_withdraw_balance"));
+      } else if (r.error === "wallet") {
+        toast(t("withdraw_need_wallet"));
+      } else {
+        toast(t("toast_send_fail"));
+      }
+    });
   });
   wdRefreshQuote();
 
@@ -1290,6 +1408,7 @@
   }
   initTonConnect();
   applyLang();
+  loadState();
 })();
 </script>
 </body>
