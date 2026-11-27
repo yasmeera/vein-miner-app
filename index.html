@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>VEIN Miner — OFFICIAL</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  /* VEIN Miner Mini App — meniru tampilan LOOT/LootVault (riset §3):
+     tema gelap, angka hijau yang terus naik, aksen emas, saldo 4 desimal,
+     bottom nav 5 tab. Satu file statis, tanpa backend, tanpa rahasia. */
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { background: #0b0e11; color: #f2f2f2; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { padding: 12px 12px 76px; max-width: 480px; margin: 0 auto; }
+  .demo { display: none; background: #3a2b00; border: 1px solid #f5c518; color: #ffd75e; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px 12px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; }
+  .brand .logo { font-size: 22px; }
+  .badge { background: #f5c518; color: #111; font-size: 10px; font-weight: 800; border-radius: 4px; padding: 2px 5px; letter-spacing: .5px; }
+  .lvl { font-size: 13px; color: #ffd75e; font-weight: 700; }
+  .card { background: #151a1f; border: 1px solid #232a31; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .card h2 { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #9aa5b1; margin-bottom: 6px; }
+  .big { font-size: 32px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .big .unit { font-size: 15px; color: #9aa5b1; font-weight: 700; }
+  .note { font-size: 12px; color: #9aa5b1; margin-top: 4px; }
+  .mining-num { color: #22c55e; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .status { color: #22c55e; font-weight: 700; font-size: 13px; }
+  .bar { height: 8px; background: #232a31; border-radius: 99px; overflow: hidden; margin: 10px 0 6px; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, #f5c518, #ffd75e); border-radius: 99px; transition: width .5s; }
+  .progress-text { font-size: 12px; color: #c8d0d8; }
+  .metrics { display: flex; gap: 8px; margin-bottom: 12px; }
+  .metric { flex: 1; background: #151a1f; border: 1px solid #232a31; border-radius: 12px; padding: 10px 6px; text-align: center; }
+  .metric .label { font-size: 11px; color: #9aa5b1; text-transform: uppercase; letter-spacing: .5px; }
+  .metric .val { font-size: 16px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .btn { display: block; width: 100%; border: none; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 800; cursor: pointer; margin-bottom: 10px; }
+  .btn-gold { background: linear-gradient(90deg, #f5c518, #ffd75e); color: #111; }
+  .btn-green { background: #16a34a; color: #fff; }
+  .btn-dark { background: #232a31; color: #f2f2f2; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { flex: 1; }
+  .energy { text-align: center; font-size: 13px; color: #c8d0d8; margin-bottom: 12px; }
+  .cap-warn { display: none; text-align: center; color: #f59e0b; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; background: #10141a; border-top: 1px solid #232a31; display: flex; max-width: 480px; margin: 0 auto; }
+  nav button { flex: 1; background: none; border: none; color: #9aa5b1; font-size: 11px; padding: 10px 0 12px; cursor: pointer; }
+  nav button .ico { font-size: 20px; display: block; margin-bottom: 2px; }
+  nav button.active { color: #f5c518; font-weight: 700; }
+  .tab { display: none; }
+  .tab.active { display: block; }
+  .row { display: flex; justify-content: space-between; font-size: 14px; padding: 8px 0; border-bottom: 1px solid #232a31; }
+  .row:last-child { border-bottom: none; }
+  .row b { font-variant-numeric: tabular-nums; }
+  .link { color: #ffd75e; word-break: break-all; font-size: 13px; }
+  .small { font-size: 13px; color: #9aa5b1; line-height: 1.5; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.7); align-items: flex-end; justify-content: center; z-index: 50; }
+  .modal.open { display: flex; }
+  .sheet { background: #151a1f; border: 1px solid #232a31; border-radius: 18px 18px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); width: 100%; max-width: 480px; }
+  .sheet h3 { font-size: 17px; margin-bottom: 10px; }
+  .toast { display: none; position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: #16a34a; color: #fff; font-weight: 700; padding: 10px 18px; border-radius: 99px; font-size: 14px; z-index: 60; }
+  .toast.show { display: block; }
+  .center { text-align: center; }
+</style>
+</head>
+<body>
+<div class="demo" id="demo">⚠️ Pratinjau di luar Telegram — buka lewat tombol di bot @VeinMinerBot supaya aksi (klaim/tap/check-in) benar-benar tersimpan.</div>
+
+<header>
+  <div class="brand"><span class="logo">⛏️</span> VEIN Miner <span class="badge">OFFICIAL</span></div>
+  <div class="lvl" id="hdrLvl">Lvl 1</div>
+</header>
+
+<!-- ============ TAB: MINING ============ -->
+<section class="tab active" id="tab-mining">
+  <div class="card">
+    <h2>App Balance</h2>
+    <div class="big"><span id="balance">0,0000</span> <span class="unit">VEIN</span></div>
+    <div class="note">poin in-app — klaim jadi token asli di menu Wallet</div>
+  </div>
+
+  <div class="card">
+    <h2>⛏️ Active Mining</h2>
+    <div><span class="status">● Berjalan</span></div>
+    <div class="mining-num">+<span id="claimable">0,0000</span> VEIN</div>
+    <div class="bar"><div id="barFill" style="width:0%"></div></div>
+    <div class="progress-text" id="progressText">0% ke Lvl 2</div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="label">Per jam</div><div class="val" id="mRate">10</div></div>
+    <div class="metric"><div class="label">Per hari</div><div class="val" id="mDaily">~240</div></div>
+    <div class="metric"><div class="label">Boost</div><div class="val" id="mBoost">x1,0</div></div>
+  </div>
+
+  <div class="card">
+    <h2>🏆 League</h2>
+    <div style="font-weight:700" id="league">Bronze League Lvl 1</div>
+    <div class="note">Wallet Hold: belum terhubung (Fase 2) — level dari total klaim</div>
+  </div>
+
+  <div class="cap-warn" id="capWarn">⏸️ Cap 8 jam tercapai — klaim dulu biar mining jalan lagi.</div>
+  <button class="btn btn-gold" id="btnClaim">💰 Collect Mined VEIN</button>
+  <div class="btn-row">
+    <button class="btn btn-green" id="btnTap">⛏️ Nambang +1</button>
+    <button class="btn btn-dark" id="btnRefresh">🔄 Refresh</button>
+  </div>
+  <div class="energy">⚡ Energi: <b id="energy">100/100</b> · pulih 1/menit</div>
+</section>
+
+<!-- ============ TAB: SHOP ============ -->
+<section class="tab" id="tab-shop">
+  <div class="card">
+    <h2>🛒 Shop</h2>
+    <div style="font-size:16px;font-weight:800;margin-bottom:6px">SEGERA HADIR (Fase 2)</div>
+    <p class="small">Rencana: beli Boost Rate &amp; Energi pakai VEIN poin.<br>Sementara itu, VEIN asli bisa dibeli di STON.fi:</p>
+  </div>
+  <button class="btn btn-gold" id="btnBuyStonfi">🔗 Beli VEIN di STON.fi</button>
+</section>
+
+<!-- ============ TAB: MENU ============ -->
+<section class="tab" id="tab-menu">
+  <div class="card">
+    <h2>☰ Menu</h2>
+    <div class="row"><span>✅ Check-in Harian</span><b id="checkinState">+50 VEIN</b></div>
+    <div class="row"><span>🔥 Streak check-in</span><b id="streak">0 hari</b></div>
+    <div class="row"><span>📋 Misi: Undang 3 teman</span><b id="missionState">—</b></div>
+  </div>
+  <button class="btn btn-gold" id="btnCheckin">✅ Check-in Harian</button>
+  <button class="btn btn-dark" id="btnMission">🎁 Klaim Misi: Undang 3 Teman (+300 VEIN)</button>
+  <div class="card">
+    <h2>📜 Aturan Mining</h2>
+    <p class="small">18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level naik dari total klaim. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 5.000 VEIN, fee 5%).</p>
+  </div>
+</section>
+
+<!-- ============ TAB: FRIENDS ============ -->
+<section class="tab" id="tab-friends">
+  <div class="card">
+    <h2>👥 Teman</h2>
+    <div class="small" style="margin-bottom:6px">🔗 Link kamu:</div>
+    <div class="link" id="refLink">—</div>
+    <div class="row" style="margin-top:8px"><span>👥 Teman aktif</span><b id="refCount">0</b></div>
+    <div class="row"><span>💸 Total komisi kamu (5%)</span><b id="refCommission">0,0000 VEIN</b></div>
+    <div class="row"><span>🎁 Teman baru</span><b>+100 VEIN di klaim pertama</b></div>
+  </div>
+  <button class="btn btn-gold" id="btnCopyRef">📤 Salin Link Referral</button>
+</section>
+
+<!-- ============ TAB: WALLET ============ -->
+<section class="tab" id="tab-wallet">
+  <div class="card">
+    <h2>👛 Wallet</h2>
+    <div class="row"><span>💰 Saldo poin</span><b><span id="walletBalance">0,0000</span> VEIN</b></div>
+    <div class="row"><span>💎 Total ditarik</span><b>0 VEIN</b></div>
+    <div class="row"><span>💳 Withdraw VEIN asli</span><b>SEGERA HADIR (Fase 2)</b></div>
+    <p class="small" style="margin-top:8px">Minimal 5.000 VEIN · Fee 5% · Proses 1–24 jam<br>(tanpa syarat hold — beda dari LOOT yang mewajibkan hold 25%)</p>
+  </div>
+  <button class="btn btn-gold" id="btnPoolStonfi">🔗 Lihat VEIN di STON.fi</button>
+</section>
+
+<nav>
+  <button data-tab="mining" class="active"><span class="ico">⛏️</span>Mining</button>
+  <button data-tab="shop"><span class="ico">🛒</span>Shop</button>
+  <button data-tab="menu"><span class="ico">☰</span>Menu</button>
+  <button data-tab="friends"><span class="ico">👥</span>Friends</button>
+  <button data-tab="wallet"><span class="ico">👛</span>Wallet</button>
+</nav>
+
+<!-- Modal audit klaim 2 langkah (pengganti "slide to collect" LOOT) -->
+<div class="modal" id="claimModal">
+  <div class="sheet">
+    <h3>🔍 Audit Hasil Mining</h3>
+    <div class="row"><span>Yang terkumpul</span><b>+<span id="auditAmount">0,0000</span> VEIN</b></div>
+    <div class="row"><span>Durasi mining</span><b id="auditDuration">—</b></div>
+    <div class="row"><span>Saldo baru</span><b><span id="auditNewBalance">0,0000</span> VEIN</b></div>
+    <p class="small" style="margin:10px 0">✔️ Tercatat — mining mulai lagi dari 0 setelah klaim.</p>
+    <button class="btn btn-gold" id="btnClaimConfirm">✅ Klaim Sekarang</button>
+    <button class="btn btn-dark" id="btnClaimCancel">❌ Batal</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  "use strict";
+  var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+  var inTelegram = !!tg;
+
+  // ---------- state awal dari query param URL (diisi bot) ----------
+  var q = new URLSearchParams(location.search);
+  function num(name, def) { var v = parseFloat(q.get(name)); return isFinite(v) ? v : def; }
+  function str(name, def) { var v = q.get(name); return (v === null || v === "") ? def : v; }
+
+  var MAX_HOURS = 8;
+  var S = {
+    balance: num("balance", 0),
+    claimable: num("claimable", 0),
+    rate: num("rate", 10),
+    daily: num("daily", 240),
+    boost: num("boost", 1),
+    level: Math.max(1, Math.round(num("level", 1))),
+    league: str("league", "Bronze"),
+    progress: Math.max(0, Math.min(1, num("progress", 0))),
+    nextLevel: num("next_level", 0),
+    nextThreshold: num("next_threshold", 0),
+    energy: Math.round(num("energy", 100)),
+    maxEnergy: Math.round(num("max_energy", 100)),
+    energyTs: Math.round(num("energy_ts", Date.now() / 1000)),
+    accHours: Math.min(MAX_HOURS, Math.max(0, num("acc_hours", 0))),
+    totalClaimed: num("total_claimed", 0),
+    referrals: Math.round(num("referrals", 0)),
+    commission: num("commission", 0),
+    checkinDone: q.get("checkin") === "1",
+    streak: Math.round(num("streak", 0)),
+    refLink: str("ref_link", ""),
+    poolUrl: str("pool_url", "https://app.ston.fi/pools/EQA5Q54Xr72pukRG3xQLNw0d49mTj-h8pn2-gZLXscQeDLwV"),
+    bot: str("bot", "VeinMinerBot")
+  };
+  var lastTapAt = 0;
+
+  // ---------- format angka gaya Indonesia ----------
+  function fmt4(n) {
+    return n.toLocaleString("id-ID", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  }
+  function fmtInt(n) {
+    return Math.round(n).toLocaleString("id-ID");
+  }
+  function fmtDuration(hours) {
+    var h = Math.floor(hours), m = Math.floor((hours - h) * 60);
+    if (h > 0) return h + " jam " + m + " menit";
+    if (m > 0) return m + " menit";
+    return "kurang dari 1 menit";
+  }
+
+  // ---------- elemen ----------
+  function el(id) { return document.getElementById(id); }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = el("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+
+  // ---------- render ----------
+  function displayedEnergy() {
+    var regen = Math.floor((Date.now() / 1000 - S.energyTs) / 60);
+    return Math.min(S.maxEnergy, S.energy + Math.max(0, regen));
+  }
+  function render() {
+    el("hdrLvl").textContent = "Lvl " + S.level;
+    el("balance").textContent = fmt4(S.balance);
+    el("claimable").textContent = fmt4(S.claimable);
+    el("barFill").style.width = (S.progress * 100).toFixed(0) + "%";
+    el("progressText").textContent = S.nextLevel > 0
+      ? Math.round(S.progress * 100) + "% ke Lvl " + S.nextLevel + " (butuh " + fmtInt(S.nextThreshold) + " total klaim)"
+      : "100% — Level maks (Lvl " + S.level + ")";
+    el("mRate").textContent = S.rate.toLocaleString("id-ID");
+    el("mDaily").textContent = "~" + fmtInt(S.daily);
+    el("mBoost").textContent = "x" + S.boost.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    el("league").textContent = S.league + " League Lvl " + S.level;
+    el("energy").textContent = displayedEnergy() + "/" + S.maxEnergy;
+    el("capWarn").style.display = S.accHours >= MAX_HOURS ? "block" : "none";
+    el("btnClaim").disabled = S.claimable < 0.01;
+    el("walletBalance").textContent = fmt4(S.balance);
+    el("refLink").textContent = S.refLink || ("https://t.me/" + S.bot);
+    el("refCount").textContent = S.referrals;
+    el("refCommission").textContent = fmt4(S.commission) + " VEIN";
+    el("streak").textContent = S.streak + " hari";
+    el("checkinState").textContent = S.checkinDone ? "✅ Sudah check-in hari ini" : "+50 VEIN";
+    el("btnCheckin").disabled = S.checkinDone;
+    el("btnCheckin").textContent = S.checkinDone ? "✅ Sudah Check-in Hari Ini" : "✅ Check-in Harian";
+    el("missionState").textContent = S.referrals >= 3 ? "🎁 Bisa diklaim (3/3 teman)" : "⏳ " + S.referrals + "/3 teman";
+    el("btnMission").disabled = S.referrals < 3;
+  }
+
+  // ---------- live tick (saldo mining naik tiap detik, ala LOOT) ----------
+  setInterval(function () {
+    if (S.accHours < MAX_HOURS) {
+      S.claimable += S.rate / 3600;
+      S.accHours += 1 / 3600;
+      if (S.accHours >= MAX_HOURS) { S.accHours = MAX_HOURS; }
+    }
+    render();
+  }, 1000);
+
+  // ---------- kirim aksi ke bot ----------
+  function sendAction(action) {
+    if (!inTelegram) {
+      toast("Buka lewat bot Telegram supaya tersimpan.");
+      return false;
+    }
+    try {
+      tg.sendData(JSON.stringify({ action: action }));
+      return true;
+    } catch (e) {
+      toast("Gagal mengirim — coba lagi.");
+      return false;
+    }
+  }
+  function haptic(kind) {
+    try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(kind || "light"); } catch (e) {}
+  }
+
+  // ---------- tab bawah ----------
+  var navBtns = document.querySelectorAll("nav button");
+  navBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      navBtns.forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      document.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("active"); });
+      el("tab-" + b.getAttribute("data-tab")).classList.add("active");
+      window.scrollTo(0, 0);
+    });
+  });
+
+  // ---------- klaim 2 langkah ----------
+  el("btnClaim").addEventListener("click", function () {
+    if (S.claimable < 0.01) { toast("Belum ada yang bisa diklaim."); return; }
+    el("auditAmount").textContent = fmt4(S.claimable);
+    el("auditDuration").textContent = fmtDuration(S.accHours);
+    el("auditNewBalance").textContent = fmt4(S.balance + S.claimable);
+    el("claimModal").classList.add("open");
+  });
+  el("btnClaimCancel").addEventListener("click", function () {
+    el("claimModal").classList.remove("open");
+  });
+  el("btnClaimConfirm").addEventListener("click", function () {
+    el("claimModal").classList.remove("open");
+    if (sendAction("claim")) {
+      S.balance += S.claimable;
+      S.totalClaimed += S.claimable;
+      S.claimable = 0;
+      S.accHours = 0;
+      render();
+      toast("✅ Terkumpul! Cek chat bot untuk rinciannya.");
+      setTimeout(function () { try { tg.close(); } catch (e) {} }, 1200);
+    }
+  });
+
+  // ---------- tap (optimistis lokal; server yang berwenang — lihat README) ----------
+  el("btnTap").addEventListener("click", function () {
+    var now = Date.now();
+    if (now - lastTapAt < 1000) return;
+    lastTapAt = now;
+    if (displayedEnergy() <= 0) { toast("Energi habis! Tunggu regen 1/menit."); return; }
+    haptic("light");
+    S.energy = displayedEnergy() - 1;
+    S.energyTs = Math.floor(Date.now() / 1000);
+    S.balance += 1;
+    S.totalClaimed += 1;
+    render();
+    sendAction("tap");
+  });
+
+  // ---------- refresh: minta state baru lewat bot ----------
+  el("btnRefresh").addEventListener("click", function () {
+    if (sendAction("sync")) toast("Meminta data terbaru — cek chat bot.");
+  });
+
+  // ---------- check-in & misi ----------
+  el("btnCheckin").addEventListener("click", function () {
+    if (S.checkinDone) return;
+    if (sendAction("checkin")) {
+      S.checkinDone = true;
+      render();
+      toast("✅ Check-in terkirim!");
+      setTimeout(function () { try { tg.close(); } catch (e) {} }, 1200);
+    }
+  });
+  el("btnMission").addEventListener("click", function () {
+    if (S.referrals < 3) { toast("Butuh 3 teman dulu."); return; }
+    if (sendAction("mission_invite3")) {
+      toast("🎁 Klaim misi terkirim!");
+      setTimeout(function () { try { tg.close(); } catch (e) {} }, 1200);
+    }
+  });
+
+  // ---------- referral & link luar ----------
+  el("btnCopyRef").addEventListener("click", function () {
+    var link = S.refLink || ("https://t.me/" + S.bot);
+    function done() { toast("📤 Link referral disalin."); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done, function () { toast(link); });
+    } else {
+      toast(link);
+    }
+  });
+  function openLink(url) {
+    if (tg && tg.openLink) { try { tg.openLink(url); return; } catch (e) {} }
+    window.open(url, "_blank");
+  }
+  el("btnBuyStonfi").addEventListener("click", function () { openLink(S.poolUrl); });
+  el("btnPoolStonfi").addEventListener("click", function () { openLink(S.poolUrl); });
+
+  // ---------- init Telegram ----------
+  if (tg) {
+    try {
+      tg.ready();
+      tg.expand();
+      tg.setHeaderColor("#0b0e11");
+      tg.setBackgroundColor("#0b0e11");
+    } catch (e) {}
+  } else {
+    el("demo").style.display = "block";
+  }
+  render();
+})();
+</script>
+</body>
+</html>
