@@ -119,9 +119,9 @@
 
   <div class="card">
     <h2 data-i18n="league_heading">🏆 League</h2>
-    <div style="font-weight:700" id="league">🔒 Inactive (Paused) · Level 0/500</div>
-    <div class="note" data-i18n="league_note">Level comes from VEIN held (balance) — 500 levels, 5 leagues. On-chain hold from your TON wallet arrives in Phase 2</div>
-    <button class="btn btn-dark" id="btnLevels" style="margin-top:10px" data-i18n="levels_btn">📊 500-Level System</button>
+    <div style="font-weight:700" id="league">🔒 Inactive (Paused) · Level 0/10</div>
+    <div class="note" data-i18n="league_note">Level comes from VEIN held (balance) — 10 levels, 5 leagues. On-chain hold from your TON wallet arrives in Phase 2</div>
+    <button class="btn btn-dark" id="btnLevels" style="margin-top:10px" data-i18n="levels_btn">📊 10-Level System</button>
   </div>
 
   <div class="cap-warn" id="capWarn" data-i18n="cap_warn">⏸️ 8-hour cap reached — claim first so mining runs again.</div>
@@ -165,7 +165,7 @@
   <button class="btn btn-dark" id="btnMission" data-i18n="mission_btn">🎁 Claim Mission: Invite 3 Friends (+300 VEIN)</button>
   <div class="card">
     <h2 data-i18n="rules_heading">📜 Mining Rules</h2>
-    <p class="small" data-i18n="rules_text">18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (balance) — 500 levels like LOOT: Lvl 1 needs 58 VEIN (5/hr). Balance &lt; 58 = Level 0, passive mining paused (tap/check-in still work). Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals arrive in Phase 2 (min 7,500 VEIN, 5% fee).</p>
+    <p class="small" data-i18n="rules_text">18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (balance) — 10 levels like LOOT: Lvl 1 needs 58 VEIN (5/hr). Balance &lt; 58 = Level 0, passive mining paused (tap/check-in still work). Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals arrive in Phase 2 (min 7,500 VEIN, 5% fee).</p>
   </div>
 </section>
 
@@ -233,18 +233,18 @@
 <div class="modal" id="rulesModal">
   <div class="sheet">
     <h3 data-i18n="rules_heading">📜 Mining Rules</h3>
-    <p class="small" data-i18n="rules_modal_text">18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (500 levels, Lvl 1 needs 58 VEIN, 5/hr; Lvl 500 needs 29,000 VEIN, 1,901.2/hr). Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals arrive in Phase 2 (min 7,500 VEIN, 5% fee).</p>
+    <p class="small" data-i18n="rules_modal_text">18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (10 levels, Lvl 1 needs 58 VEIN, 5/hr; Lvl 10 needs 580 VEIN, 39.2/hr). Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals arrive in Phase 2 (min 7,500 VEIN, 5% fee).</p>
     <button class="btn btn-dark" id="btnRulesClose" style="margin-top:12px" data-i18n="close_btn">Close</button>
   </div>
 </div>
 
-<!-- Modal Sistem 500 Level (mengikuti screenshot LOOT) -->
+<!-- Modal Sistem 10 Level (mengikuti screenshot LOOT) -->
 <div class="modal" id="levelsModal">
   <div class="sheet">
-    <h3 data-i18n="levels_title">📊 500-Level System</h3>
+    <h3 data-i18n="levels_title">📊 10-Level System</h3>
     <div class="card" style="margin-bottom:10px">
       <h2 data-i18n="levels_status">Your Current Status</h2>
-      <div class="row"><span data-i18n="status_level">Level</span><b id="myLevel">Level 0/500</b></div>
+      <div class="row"><span data-i18n="status_level">Level</span><b id="myLevel">Level 0/10</b></div>
       <div class="row"><span data-i18n="speed_label">Speed</span><b id="myRate">0.0/hr</b></div>
       <div class="row"><span data-i18n="boost_label">Boost</span><b id="myBoost">×0</b></div>
       <div class="row"><span data-i18n="daily_label">Daily earnings</span><b id="myDaily">0/day</b></div>
@@ -252,7 +252,7 @@
     </div>
     <div class="card" style="margin-bottom:10px">
       <h2 data-i18n="levels_calc">🧮 Calculate Level</h2>
-      <input class="calc-input" type="number" id="calcLevel" min="1" max="500" value="1">
+      <input class="calc-input" type="number" id="calcLevel" min="1" max="10" value="1">
       <div class="row"><span data-i18n="hold_label">Hold required</span><b id="calcHold">58 VEIN</b></div>
       <div class="row"><span data-i18n="speed_label">Speed</span><b id="calcRate">5.0/hr</b></div>
       <div class="row"><span data-i18n="boost_label">Boost</span><b id="calcBoost">×1.0</b></div>
@@ -325,8 +325,8 @@
       per_hour_label: "Per Hour",
       per_day_label: "Per Day",
       league_heading: "🏆 League",
-      league_note: "Level comes from VEIN held (balance) — 500 levels, 5 leagues. On-chain hold from your TON wallet arrives in Phase 2",
-      levels_btn: "📊 500-Level System",
+      league_note: "Level comes from VEIN held (balance) — 10 levels, 5 leagues. On-chain hold from your TON wallet arrives in Phase 2",
+      levels_btn: "📊 10-Level System",
       cap_warn: "⏸️ 8-hour cap reached — claim first so mining runs again.",
       claim_btn: "💰 Collect Mined VEIN",
       tap_btn: "⛏️ Tap +1",
@@ -343,7 +343,7 @@
       progress_to: "{pct} to Lvl {n} (need {x} VEIN held)",
       progress_max: "100% — Max level (Lvl {n})",
       league_active: "{league} League · Lvl {n}",
-      inactive: "🔒 Inactive (Paused) · Level 0/500",
+      inactive: "🔒 Inactive (Paused) · Level 0/10",
       paused_status: "⏸️ Paused — hold 58 VEIN to activate",
       running: "Running",
       shop_soon_title: "COMING SOON (Phase 2)",
@@ -361,8 +361,8 @@
       mission_wait: "⏳ {n}/3 friends",
       days: "days",
       rules_heading: "📜 Mining Rules",
-      rules_text: "18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (balance) — 500 levels like LOOT: Lvl 1 needs 58 VEIN (5/hr). Balance < 58 = Level 0, passive mining paused (tap/check-in still work). Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals arrive in Phase 2 (min 7,500 VEIN, 5% fee).",
-      rules_modal_text: "18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (500 levels, Lvl 1 needs 58 VEIN, 5/hr; Lvl 500 needs 29,000 VEIN, 1,901.2/hr). Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals arrive in Phase 2 (min 7,500 VEIN, 5% fee).",
+      rules_text: "18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (balance) — 10 levels like LOOT: Lvl 1 needs 58 VEIN (5/hr). Balance < 58 = Level 0, passive mining paused (tap/check-in still work). Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals arrive in Phase 2 (min 7,500 VEIN, 5% fee).",
+      rules_modal_text: "18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (10 levels, Lvl 1 needs 58 VEIN, 5/hr; Lvl 10 needs 580 VEIN, 39.2/hr). Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals arrive in Phase 2 (min 7,500 VEIN, 5% fee).",
       friends_heading: "👥 Friends",
       friends_link_label: "🔗 Your link:",
       friends_active: "👥 Active friends",
@@ -402,7 +402,7 @@
       audit_confirm: "✅ Claim Now",
       audit_cancel: "❌ Cancel",
       close_btn: "Close",
-      levels_title: "📊 500-Level System",
+      levels_title: "📊 10-Level System",
       levels_status: "Your Current Status",
       status_level: "Level",
       speed_label: "Speed",
@@ -440,8 +440,8 @@
       per_hour_label: "Per jam",
       per_day_label: "Per hari",
       league_heading: "🏆 Liga",
-      league_note: "Level dari VEIN yang ditahan (saldo) — 500 level, 5 liga. Hold on-chain dari dompet TON hadir di Fase 2",
-      levels_btn: "📊 Sistem 500 Level",
+      league_note: "Level dari VEIN yang ditahan (saldo) — 10 level, 5 liga. Hold on-chain dari dompet TON hadir di Fase 2",
+      levels_btn: "📊 Sistem 10 Level",
       cap_warn: "⏸️ Cap 8 jam tercapai — klaim dulu biar mining jalan lagi.",
       claim_btn: "💰 Klaim VEIN Hasil Mining",
       tap_btn: "⛏️ Nambang +1",
@@ -458,7 +458,7 @@
       progress_to: "{pct} ke Lvl {n} (butuh {x} VEIN ditahan)",
       progress_max: "100% — Level maks (Lvl {n})",
       league_active: "{league} League · Lvl {n}",
-      inactive: "🔒 Tidak Aktif (Jeda) · Level 0/500",
+      inactive: "🔒 Tidak Aktif (Jeda) · Level 0/10",
       paused_status: "⏸️ Jeda — tahan 58 VEIN untuk aktif",
       running: "Berjalan",
       shop_soon_title: "SEGERA HADIR (Fase 2)",
@@ -476,8 +476,8 @@
       mission_wait: "⏳ {n}/3 teman",
       days: "hari",
       rules_heading: "📜 Aturan Mining",
-      rules_text: "18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (saldo) — 500 level ala LOOT: Lvl 1 butuh 58 VEIN (5/jam). Saldo < 58 = Level 0, mining pasif jeda (tap/check-in tetap jalan). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).",
-      rules_modal_text: "18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (500 level, Lvl 1 butuh 58 VEIN, 5/jam; Lvl 500 butuh 29.000 VEIN, 1.901,2/jam). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).",
+      rules_text: "18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (saldo) — 10 level ala LOOT: Lvl 1 butuh 58 VEIN (5/jam). Saldo < 58 = Level 0, mining pasif jeda (tap/check-in tetap jalan). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).",
+      rules_modal_text: "18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (10 level, Lvl 1 butuh 58 VEIN, 5/jam; Lvl 10 butuh 580 VEIN, 39,2/jam). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).",
       friends_heading: "👥 Teman",
       friends_link_label: "🔗 Link kamu:",
       friends_active: "👥 Teman aktif",
@@ -517,7 +517,7 @@
       audit_confirm: "✅ Klaim Sekarang",
       audit_cancel: "❌ Batal",
       close_btn: "Tutup",
-      levels_title: "📊 Sistem 500 Level",
+      levels_title: "📊 Sistem 10 Level",
       levels_status: "Status Anda Saat Ini",
       status_level: "Level",
       speed_label: "Kecepatan",
@@ -555,8 +555,8 @@
       per_hour_label: "В час",
       per_day_label: "В день",
       league_heading: "🏆 Лига",
-      league_note: "Уровень зависит от удерживаемых VEIN (баланс) — 500 уровней, 5 лиг. Ончейн-холд из кошелька TON появится во Фазе 2",
-      levels_btn: "📊 Система 500 уровней",
+      league_note: "Уровень зависит от удерживаемых VEIN (баланс) — 10 уровней, 5 лиг. Ончейн-холд из кошелька TON появится во Фазе 2",
+      levels_btn: "📊 Система 10 уровней",
       cap_warn: "⏸️ Достигнут лимит 8 часов — сначала заберите, чтобы майнинг продолжился.",
       claim_btn: "💰 Забрать добытые VEIN",
       tap_btn: "⛏️ Тап +1",
@@ -573,7 +573,7 @@
       progress_to: "{pct} до ур. {n} (нужно {x} VEIN)",
       progress_max: "100% — Максимальный уровень (ур. {n})",
       league_active: "{league} Лига · Ур. {n}",
-      inactive: "🔒 Неактивен (Пауза) · Уровень 0/500",
+      inactive: "🔒 Неактивен (Пауза) · Уровень 0/10",
       paused_status: "⏸️ Пауза — держите 58 VEIN для активации",
       running: "Работает",
       shop_soon_title: "СКОРО (Фаза 2)",
@@ -591,8 +591,8 @@
       mission_wait: "⏳ {n}/3 друга",
       days: "дн.",
       rules_heading: "📜 Правила майнинга",
-      rules_text: "18+, честная игра, 1 аккаунт = 1 человек. Пассивный майнинг идёт сам — забирайте до 8 часов, чтобы он не останавливался. Тап +1 VEIN, энергия 100, +1/мин. Уровень зависит от удерживаемых VEIN (баланс) — 500 уровней как в LOOT: ур. 1 требует 58 VEIN (5/ч). Баланс < 58 = уровень 0, пассивный майнинг на паузе (тап и чек-ин работают). Вывод снижает баланс — уровень может упасть. Баланс в боте — это очки в приложении. Вывод настоящего VEIN появится во Фазе 2 (мин. 7 500 VEIN, комиссия 5%).",
-      rules_modal_text: "18+, честная игра, 1 аккаунт = 1 человек. Пассивный майнинг идёт сам — забирайте до 8 часов, чтобы он не останавливался. Тап +1 VEIN, энергия 100, +1/мин. Уровень зависит от удерживаемых VEIN (500 уровней: ур. 1 требует 58 VEIN, 5/ч; ур. 500 требует 29 000 VEIN, 1 901,2/ч). Вывод снижает баланс — уровень может упасть. Баланс в боте — это очки в приложении. Вывод настоящего VEIN появится во Фазе 2 (мин. 7 500 VEIN, комиссия 5%).",
+      rules_text: "18+, честная игра, 1 аккаунт = 1 человек. Пассивный майнинг идёт сам — забирайте до 8 часов, чтобы он не останавливался. Тап +1 VEIN, энергия 100, +1/мин. Уровень зависит от удерживаемых VEIN (баланс) — 10 уровней как в LOOT: ур. 1 требует 58 VEIN (5/ч). Баланс < 58 = уровень 0, пассивный майнинг на паузе (тап и чек-ин работают). Вывод снижает баланс — уровень может упасть. Баланс в боте — это очки в приложении. Вывод настоящего VEIN появится во Фазе 2 (мин. 7 500 VEIN, комиссия 5%).",
+      rules_modal_text: "18+, честная игра, 1 аккаунт = 1 человек. Пассивный майнинг идёт сам — забирайте до 8 часов, чтобы он не останавливался. Тап +1 VEIN, энергия 100, +1/мин. Уровень зависит от удерживаемых VEIN (10 уровней: ур. 1 требует 58 VEIN, 5/ч; ур. 10 требует 580 VEIN, 39,2/ч). Вывод снижает баланс — уровень может упасть. Баланс в боте — это очки в приложении. Вывод настоящего VEIN появится во Фазе 2 (мин. 7 500 VEIN, комиссия 5%).",
       friends_heading: "👥 Друзья",
       friends_link_label: "🔗 Ваша ссылка:",
       friends_active: "👥 Активные друзья",
@@ -632,7 +632,7 @@
       audit_confirm: "✅ Забрать сейчас",
       audit_cancel: "❌ Отмена",
       close_btn: "Закрыть",
-      levels_title: "📊 Система 500 уровней",
+      levels_title: "📊 Система 10 уровней",
       levels_status: "Ваш текущий статус",
       status_level: "Уровень",
       speed_label: "Скорость",
@@ -670,8 +670,8 @@
       per_hour_label: "في الساعة",
       per_day_label: "في اليوم",
       league_heading: "🏆 الدوري",
-      league_note: "يعتمد المستوى على VEIN المحتفظ به (الرصيد) — 500 مستوى، 5 دوريات. الاحتفاظ على السلسلة من محفظة TON يأتي في المرحلة 2",
-      levels_btn: "📊 نظام 500 مستوى",
+      league_note: "يعتمد المستوى على VEIN المحتفظ به (الرصيد) — 10 مستوى، 5 دوريات. الاحتفاظ على السلسلة من محفظة TON يأتي في المرحلة 2",
+      levels_btn: "📊 نظام 10 مستوى",
       cap_warn: "⏸️ تم الوصول إلى حد 8 ساعات — اطلب أولاً ليستمر التعدين.",
       claim_btn: "💰 اجمع VEIN المُعدَّنة",
       tap_btn: "⛏️ انقر +1",
@@ -688,7 +688,7 @@
       progress_to: "{pct} إلى المستوى {n} (تحتاج {x} VEIN)",
       progress_max: "100% — أقصى مستوى (المستوى {n})",
       league_active: "{league} الدوري · المستوى {n}",
-      inactive: "🔒 غير نشط (متوقف) · المستوى 0/500",
+      inactive: "🔒 غير نشط (متوقف) · المستوى 0/10",
       paused_status: "⏸️ متوقف — احتفظ بـ 58 VEIN للتفعيل",
       running: "يعمل",
       shop_soon_title: "قريباً (المرحلة 2)",
@@ -706,8 +706,8 @@
       mission_wait: "⏳ {n}/3 أصدقاء",
       days: "يوم",
       rules_heading: "📜 قواعد التعدين",
-      rules_text: "18+، لعب عادل، حساب واحد = شخص واحد. التعدين السلبي يعمل تلقائياً — اطلب قبل 8 ساعات حتى يستمر في التراكم. النقر +1 VEIN، الطاقة 100، تجدد 1/دقيقة. يعتمد المستوى على VEIN المحتفظ به (الرصيد) — 500 مستوى مثل LOOT: المستوى 1 يحتاج 58 VEIN (5/س). الرصيد < 58 = المستوى 0، التعدين السلبي متوقف (النقر وتسجيل الدخول يعملان). السحب يخفض رصيدك — قد ينخفض مستواك. رصيدك في البوت نقاط داخل التطبيق. سحب VEIN الحقيقي يأتي في المرحلة 2 (الحد الأدنى 7,500 VEIN، رسوم 5%).",
-      rules_modal_text: "18+، لعب عادل، حساب واحد = شخص واحد. التعدين السلبي يعمل تلقائياً — اطلب قبل 8 ساعات حتى يستمر في التراكم. النقر +1 VEIN، الطاقة 100، تجدد 1/دقيقة. يعتمد المستوى على VEIN المحتفظ به (500 مستوى، المستوى 1 يحتاج 58 VEIN، 5/س؛ المستوى 500 يحتاج 29,000 VEIN، 1,901.2/س). السحب يخفض رصيدك — قد ينخفض مستواك. رصيدك في البوت نقاط داخل التطبيق. سحب VEIN الحقيقي يأتي في المرحلة 2 (الحد الأدنى 7,500 VEIN، رسوم 5%).",
+      rules_text: "18+، لعب عادل، حساب واحد = شخص واحد. التعدين السلبي يعمل تلقائياً — اطلب قبل 8 ساعات حتى يستمر في التراكم. النقر +1 VEIN، الطاقة 100، تجدد 1/دقيقة. يعتمد المستوى على VEIN المحتفظ به (الرصيد) — 10 مستوى مثل LOOT: المستوى 1 يحتاج 58 VEIN (5/س). الرصيد < 58 = المستوى 0، التعدين السلبي متوقف (النقر وتسجيل الدخول يعملان). السحب يخفض رصيدك — قد ينخفض مستواك. رصيدك في البوت نقاط داخل التطبيق. سحب VEIN الحقيقي يأتي في المرحلة 2 (الحد الأدنى 7,500 VEIN، رسوم 5%).",
+      rules_modal_text: "18+، لعب عادل، حساب واحد = شخص واحد. التعدين السلبي يعمل تلقائياً — اطلب قبل 8 ساعات حتى يستمر في التراكم. النقر +1 VEIN، الطاقة 100، تجدد 1/دقيقة. يعتمد المستوى على VEIN المحتفظ به (10 مستوى، المستوى 1 يحتاج 58 VEIN، 5/س؛ المستوى 10 يحتاج 580 VEIN، 39.2/س). السحب يخفض رصيدك — قد ينخفض مستواك. رصيدك في البوت نقاط داخل التطبيق. سحب VEIN الحقيقي يأتي في المرحلة 2 (الحد الأدنى 7,500 VEIN، رسوم 5%).",
       friends_heading: "👥 الأصدقاء",
       friends_link_label: "🔗 رابطك:",
       friends_active: "👥 الأصدقاء النشطون",
@@ -747,7 +747,7 @@
       audit_confirm: "✅ اطلب الآن",
       audit_cancel: "❌ إلغاء",
       close_btn: "إغلاق",
-      levels_title: "📊 نظام 500 مستوى",
+      levels_title: "📊 نظام 10 مستوى",
       levels_status: "حالتك الحالية",
       status_level: "المستوى",
       speed_label: "السرعة",
@@ -863,7 +863,7 @@
     el("mRate").textContent = S.rate.toLocaleString(loc());
     el("mDaily").textContent = "~" + fmtInt(S.daily);
     el("mBoost").textContent = "x" + S.boost.toLocaleString(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    var leagueName = S.league || (S.level >= 401 ? "401–500" : S.level >= 301 ? "Diamond" : S.level >= 201 ? "Gold" : S.level >= 101 ? "Silver" : S.level >= 1 ? "Bronze" : "");
+    var leagueName = S.league || (S.level >= 9 ? "9–10" : S.level >= 7 ? "Diamond" : S.level >= 5 ? "Gold" : S.level >= 3 ? "Silver" : S.level >= 1 ? "Bronze" : "");
     el("league").textContent = S.level === 0
       ? t("inactive")
       : t("league_active").replace("{league}", leagueName).replace("{n}", S.level);
@@ -943,15 +943,15 @@
     el("rulesModal").classList.remove("open");
   });
 
-  // ---------- modal Sistem 500 Level (mengikuti screenshot LOOT) ------
+  // ---------- modal Sistem 10 Level (mengikuti screenshot LOOT) ------
   // Rumus sama dengan server (mining.py): hold = 58 x level;
   // boost = 1 + 0,8 x (level-1); kecepatan = 5 + 3,8 x (level-1)/jam.
   var LEAGUES = [
-    { name: "🥉 Bronze", lo: 1, hi: 100 },
-    { name: "🥈 Silver", lo: 101, hi: 200 },
-    { name: "🥇 Gold", lo: 201, hi: 300 },
-    { name: "💎 Diamond", lo: 301, hi: 400 },
-    { name: "401–500", lo: 401, hi: 500 }
+    { name: "🥉 Bronze", lo: 1, hi: 2 },
+    { name: "🥈 Silver", lo: 3, hi: 4 },
+    { name: "🥇 Gold", lo: 5, hi: 6 },
+    { name: "💎 Diamond", lo: 7, hi: 8 },
+    { name: "9–10", lo: 9, hi: 10 }
   ];
   function lvlHold(l) { return 58 * l; }
   function lvlBoost(l) { return Math.round((1 + 0.8 * (l - 1)) * 10) / 10; }
@@ -960,12 +960,12 @@
   function fmtBoost(n) { return "×" + n.toLocaleString(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
   function fmtRate(n) { return n.toLocaleString(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + t("per_hour"); }
   function renderLevels() {
-    el("myLevel").textContent = "Level " + S.level + "/500";
+    el("myLevel").textContent = "Level " + S.level + "/10";
     el("myRate").textContent = fmtRate(S.rate);
     el("myBoost").textContent = fmtBoost(S.boost);
     el("myDaily").textContent = fmtInt(S.daily) + t("per_day");
     el("myStatus").textContent = S.level === 0 ? t("status_inactive") : t("status_active");
-    var cl = Math.max(1, Math.min(500, Math.round(parseFloat(el("calcLevel").value) || 1)));
+    var cl = Math.max(1, Math.min(10, Math.round(parseFloat(el("calcLevel").value) || 1)));
     el("calcHold").textContent = fmtInt(lvlHold(cl)) + " VEIN";
     el("calcRate").textContent = fmtRate(lvlRate(cl));
     el("calcBoost").textContent = fmtBoost(lvlBoost(cl));
