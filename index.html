@@ -66,7 +66,15 @@
   .small { font-size: 13px; color: #9aa5b1; line-height: 1.5; }
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.7); align-items: flex-end; justify-content: center; z-index: 50; }
   .modal.open { display: flex; }
-  .sheet { background: #151a1f; border: 1px solid #232a31; border-radius: 18px 18px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); width: 100%; max-width: 480px; }
+  .sheet { background: #151a1f; border: 1px solid #232a31; border-radius: 18px 18px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .chip { background: #232a31; border: 1px solid #2e3841; color: #f2f2f2; font-size: 12px; font-weight: 700; border-radius: 99px; padding: 7px 11px; cursor: pointer; }
+  .chip.active { background: #f5c518; color: #111; border-color: #f5c518; }
+  .calc-input { width: 100%; background: #0b0e11; border: 1px solid #2e3841; color: #f2f2f2; font-size: 18px; font-weight: 800; border-radius: 10px; padding: 10px 12px; margin: 6px 0 10px; }
+  .lvl-list { max-height: 260px; overflow-y: auto; margin-top: 6px; }
+  .lvl-row { display: flex; justify-content: space-between; gap: 6px; font-size: 13px; padding: 7px 2px; border-bottom: 1px solid #232a31; font-variant-numeric: tabular-nums; }
+  .lvl-row:last-child { border-bottom: none; }
+  .lvl-row b { color: #ffd75e; }
   .sheet h3 { font-size: 17px; margin-bottom: 10px; }
   .toast { display: none; position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: #16a34a; color: #fff; font-weight: 700; padding: 10px 18px; border-radius: 99px; font-size: 14px; z-index: 60; }
   .toast.show { display: block; }
@@ -78,7 +86,7 @@
 
 <header>
   <div class="brand"><img class="brand-logo" src="https://raw.githubusercontent.com/yasmeera/vein/main/vein-logo-256.png" alt="VEIN" onerror="this.style.display='none'"> VEIN Miner <span class="badge">OFFICIAL</span></div>
-  <div class="hdr-right"><button class="icon-btn" id="btnRules" title="Aturan">📜</button><div class="lvl" id="hdrLvl">Lvl 1</div></div>
+  <div class="hdr-right"><button class="icon-btn" id="btnRules" title="Aturan">📜</button><div class="lvl" id="hdrLvl">Lvl 0</div></div>
 </header>
 
 <!-- ============ TAB: MINING ============ -->
@@ -96,7 +104,7 @@
 
   <div class="card">
     <h2>⛏️ Active Mining</h2>
-    <div><span class="status"><span class="live-dot"></span>Berjalan</span></div>
+    <div><span class="status" id="miningStatus"><span class="live-dot" id="liveDot"></span><span id="miningStatusText">Berjalan</span></span></div>
     <div class="mining-num">+<span id="claimable">0,0000</span> VEIN</div>
     <div class="note" id="tickRate">naik +0,0028 VEIN/detik</div>
     <div class="bar"><div id="barFill" style="width:0%"></div></div>
@@ -111,8 +119,9 @@
 
   <div class="card">
     <h2>🏆 League</h2>
-    <div style="font-weight:700" id="league">Bronze League Lvl 1</div>
-    <div class="note">Level dari VEIN yang ditahan (saldo) — hold on-chain dari dompet TON hadir di Fase 2</div>
+    <div style="font-weight:700" id="league">🔒 Tidak Aktif (Jeda) · Level 0/500</div>
+    <div class="note">Level dari VEIN yang ditahan (saldo) — 500 level, 5 liga. Hold on-chain dari dompet TON hadir di Fase 2</div>
+    <button class="btn btn-dark" id="btnLevels" style="margin-top:10px">📊 Sistem 500 Level</button>
   </div>
 
   <div class="cap-warn" id="capWarn">⏸️ Cap 8 jam tercapai — klaim dulu biar mining jalan lagi.</div>
@@ -125,9 +134,9 @@
 
   <div class="card">
     <h2>🎯 Level Berikutnya</h2>
-    <div style="font-weight:700" id="nextLvlName">Lvl 2</div>
+    <div style="font-weight:700" id="nextLvlName">Lvl 1</div>
     <div class="bar"><div id="barFill2" style="width:0%"></div></div>
-    <div class="progress-text" id="nextRemaining">butuh 200 VEIN ditahan lagi</div>
+    <div class="progress-text" id="nextRemaining">butuh 58 VEIN ditahan lagi</div>
     <div class="row" style="margin-top:8px"><span>💰 VEIN ditahan (saldo)</span><b id="statHeld">0,0000 VEIN</b></div>
     <div class="row"><span>📊 Total klaim</span><b id="statTotal">0,0000 VEIN</b></div>
     <div class="row"><span>📅 Perkiraan hari ini</span><b id="statToday">~240 VEIN</b></div>
@@ -156,7 +165,7 @@
   <button class="btn btn-dark" id="btnMission">🎁 Klaim Misi: Undang 3 Teman (+300 VEIN)</button>
   <div class="card">
     <h2>📜 Aturan Mining</h2>
-    <p class="small">18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level naik dari VEIN yang ditahan (saldo). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).</p>
+    <p class="small">18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (saldo) — 500 level ala LOOT: Lvl 1 butuh 58 VEIN (5/jam). Saldo &lt; 58 = Level 0, mining pasif jeda (tap/check-in tetap jalan). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).</p>
   </div>
 </section>
 
@@ -212,8 +221,38 @@
 <div class="modal" id="rulesModal">
   <div class="sheet">
     <h3>📜 Aturan Mining</h3>
-    <p class="small">18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level naik dari VEIN yang ditahan (Lvl 1–10, pengali sampai x5,8). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).</p>
+    <p class="small">18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (500 level, Lvl 1 butuh 58 VEIN, 5/jam; Lvl 500 butuh 29.000 VEIN, 1.901,2/jam). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).</p>
     <button class="btn btn-dark" id="btnRulesClose" style="margin-top:12px">Tutup</button>
+  </div>
+</div>
+
+<!-- Modal Sistem 500 Level (mengikuti screenshot LOOT) -->
+<div class="modal" id="levelsModal">
+  <div class="sheet">
+    <h3>📊 Sistem 500 Level</h3>
+    <div class="card" style="margin-bottom:10px">
+      <h2>Status Anda Saat Ini</h2>
+      <div class="row"><span>Level</span><b id="myLevel">Level 0/500</b></div>
+      <div class="row"><span>Kecepatan</span><b id="myRate">0,0/jam</b></div>
+      <div class="row"><span>Boost</span><b id="myBoost">×0</b></div>
+      <div class="row"><span>Pendapatan harian</span><b id="myDaily">0/hari</b></div>
+      <div class="row"><span>Status</span><b id="myStatus">🔒 Tidak Aktif (Jeda)</b></div>
+    </div>
+    <div class="card" style="margin-bottom:10px">
+      <h2>🧮 Hitung Level</h2>
+      <input class="calc-input" type="number" id="calcLevel" min="1" max="500" value="1">
+      <div class="row"><span>Hold yang dibutuhkan</span><b id="calcHold">58 VEIN</b></div>
+      <div class="row"><span>Kecepatan</span><b id="calcRate">5,0/jam</b></div>
+      <div class="row"><span>Boost</span><b id="calcBoost">×1,0</b></div>
+      <div class="row"><span>Pendapatan harian</span><b id="calcDaily">120/hari</b></div>
+    </div>
+    <div class="card" style="margin-bottom:10px">
+      <h2>Daftar Level</h2>
+      <div class="chips" id="leagueChips"></div>
+      <div class="lvl-list" id="lvlList"></div>
+    </div>
+    <p class="small">Rumus (interpolasi 2 titik LOOT: L1 hold 58, 5/jam, x1; L2 hold 116, 8,8/jam, x1,8): hold = 58 x level; boost = 1 + 0,8 x (level-1); kecepatan = 5 + 3,8 x (level-1)/jam; harian = kecepatan x 24. Level 0 bila saldo &lt; 58 VEIN.</p>
+    <button class="btn btn-dark" id="btnLevelsClose" style="margin-top:12px">Tutup</button>
   </div>
 </div>
 
@@ -232,14 +271,14 @@
   var S = {
     balance: num("balance", 0),
     claimable: num("claimable", 0),
-    rate: num("rate", 10),
-    daily: num("daily", 240),
-    boost: num("boost", 1),
-    level: Math.max(1, Math.round(num("level", 1))),
-    league: str("league", "Bronze"),
+    rate: num("rate", 0),
+    daily: num("daily", 0),
+    boost: num("boost", 0),
+    level: Math.max(0, Math.round(num("level", 0))),
+    league: str("league", ""),
     progress: Math.max(0, Math.min(1, num("progress", 0))),
-    nextLevel: num("next_level", 2),
-    nextThreshold: num("next_threshold", 200),
+    nextLevel: num("next_level", 1),
+    nextThreshold: num("next_threshold", 58),
     energy: Math.round(num("energy", 100)),
     maxEnergy: Math.round(num("max_energy", 100)),
     energyTs: Math.round(num("energy_ts", Date.now() / 1000)),
@@ -299,7 +338,8 @@
       ? pctTxt + " ke Lvl " + S.nextLevel + " (butuh " + fmtInt(S.nextThreshold) + " VEIN ditahan)"
       : "100% — Level maks (Lvl " + S.level + ")";
     if (S.nextLevel > 0) {
-      el("nextLvlName").textContent = "Lvl " + S.nextLevel + " (rate " + S.rate.toLocaleString("id-ID") + " → naik)";
+      var nextRate = Math.round((5 + 3.8 * (S.nextLevel - 1)) * 10) / 10;
+      el("nextLvlName").textContent = "Lvl " + S.nextLevel + " (rate " + nextRate.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "/jam)";
       el("nextRemaining").textContent = "butuh " + fmtInt(Math.max(0, S.nextThreshold - S.balance)) + " VEIN ditahan lagi";
     } else {
       el("nextLvlName").textContent = "Level maks tercapai 🎉 (Lvl " + S.level + ")";
@@ -311,7 +351,20 @@
     el("mRate").textContent = S.rate.toLocaleString("id-ID");
     el("mDaily").textContent = "~" + fmtInt(S.daily);
     el("mBoost").textContent = "x" + S.boost.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    el("league").textContent = S.league + " League Lvl " + S.level;
+    var leagueName = S.league || (S.level >= 401 ? "401–500" : S.level >= 301 ? "Diamond" : S.level >= 201 ? "Gold" : S.level >= 101 ? "Silver" : S.level >= 1 ? "Bronze" : "");
+    el("league").textContent = S.level === 0
+      ? "🔒 Tidak Aktif (Jeda) · Level 0/500"
+      : leagueName + " League Lvl " + S.level;
+    var st = el("miningStatus");
+    if (S.level === 0) {
+      el("liveDot").style.display = "none";
+      el("miningStatusText").textContent = "⏸️ Jeda — tahan 58 VEIN untuk aktif";
+      st.style.color = "#f59e0b";
+    } else {
+      el("liveDot").style.display = "";
+      el("miningStatusText").textContent = "Berjalan";
+      st.style.color = "";
+    }
     el("energy").textContent = displayedEnergy() + "/" + S.maxEnergy;
     el("capWarn").style.display = S.accHours >= MAX_HOURS ? "block" : "none";
     el("btnClaim").disabled = S.claimable < 0.01;
@@ -364,6 +417,69 @@
   el("btnRulesClose").addEventListener("click", function () {
     el("rulesModal").classList.remove("open");
   });
+
+  // ---------- modal Sistem 500 Level (mengikuti screenshot LOOT) ------
+  // Rumus sama dengan server (mining.py): hold = 58 x level;
+  // boost = 1 + 0,8 x (level-1); kecepatan = 5 + 3,8 x (level-1)/jam.
+  var LEAGUES = [
+    { name: "🥉 Bronze", lo: 1, hi: 100 },
+    { name: "🥈 Silver", lo: 101, hi: 200 },
+    { name: "🥇 Gold", lo: 201, hi: 300 },
+    { name: "💎 Diamond", lo: 301, hi: 400 },
+    { name: "401–500", lo: 401, hi: 500 }
+  ];
+  function lvlHold(l) { return 58 * l; }
+  function lvlBoost(l) { return Math.round((1 + 0.8 * (l - 1)) * 10) / 10; }
+  function lvlRate(l) { return Math.round((5 + 3.8 * (l - 1)) * 10) / 10; }
+  function lvlDaily(l) { return Math.round(lvlRate(l) * 24); }
+  function fmtBoost(n) { return "×" + n.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  function fmtRate(n) { return n.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "/jam"; }
+  function renderLevels() {
+    el("myLevel").textContent = "Level " + S.level + "/500";
+    el("myRate").textContent = fmtRate(S.rate);
+    el("myBoost").textContent = fmtBoost(S.boost);
+    el("myDaily").textContent = fmtInt(S.daily) + "/hari";
+    el("myStatus").textContent = S.level === 0 ? "🔒 Tidak Aktif (Jeda)" : "✅ Aktif";
+    var cl = Math.max(1, Math.min(500, Math.round(parseFloat(el("calcLevel").value) || 1)));
+    el("calcHold").textContent = fmtInt(lvlHold(cl)) + " VEIN";
+    el("calcRate").textContent = fmtRate(lvlRate(cl));
+    el("calcBoost").textContent = fmtBoost(lvlBoost(cl));
+    el("calcDaily").textContent = fmtInt(lvlDaily(cl)) + "/hari";
+  }
+  function renderLvlList(leagueIdx) {
+    var lg = LEAGUES[leagueIdx];
+    var html = "";
+    for (var l = lg.lo; l <= lg.hi; l++) {
+      html += '<div class="lvl-row"><span>Lvl ' + l + '</span><span>' + fmtInt(lvlHold(l)) + ' VEIN</span><span>' + fmtRate(lvlRate(l)) + '</span><span>+' + fmtInt(lvlDaily(l)) + '/hari</span></div>';
+    }
+    el("lvlList").innerHTML = html;
+    var chips = el("leagueChips").querySelectorAll(".chip");
+    chips.forEach(function (c, i) { c.classList.toggle("active", i === leagueIdx); });
+  }
+  (function initLevelsModal() {
+    var chipsHtml = "";
+    LEAGUES.forEach(function (lg, i) {
+      chipsHtml += '<button class="chip' + (i === 0 ? " active" : "") + '" data-i="' + i + '">' + lg.name + ' ' + lg.lo + '–' + lg.hi + '</button>';
+    });
+    el("leagueChips").innerHTML = chipsHtml;
+    el("leagueChips").querySelectorAll(".chip").forEach(function (c) {
+      c.addEventListener("click", function () { renderLvlList(parseInt(c.getAttribute("data-i"), 10)); });
+    });
+    el("calcLevel").addEventListener("input", renderLevels);
+    el("btnLevels").addEventListener("click", function () {
+      el("calcLevel").value = S.nextLevel > 0 ? S.nextLevel : 1;
+      renderLevels();
+      var idx = 0;
+      for (var i = 0; i < LEAGUES.length; i++) {
+        if (S.level >= LEAGUES[i].lo && S.level <= LEAGUES[i].hi) { idx = i; break; }
+      }
+      renderLvlList(idx);
+      el("levelsModal").classList.add("open");
+    });
+    el("btnLevelsClose").addEventListener("click", function () {
+      el("levelsModal").classList.remove("open");
+    });
+  })();
 
   // ---------- tab bawah ----------
   var navBtns = document.querySelectorAll("nav button");
