@@ -76,6 +76,22 @@
   .toast { display: none; position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: #16a34a; color: #fff; font-weight: 700; padding: 10px 18px; border-radius: 99px; font-size: 14px; z-index: 60; }
   .toast.show { display: block; }
   .center { text-align: center; }
+  /* Form withdraw ala LOOT: kartu gelap + aksen emas, tanpa putih polos. */
+  .wd-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 8px 0 6px; }
+  .wd-label-row .small { margin: 0; }
+  .wd-min { font-size: 12px; color: #6b7280; white-space: nowrap; }
+  .wd-amount-wrap { display: flex; align-items: center; gap: 8px; background: #1a1f26; border: 1px solid #2e3841; border-radius: 14px; padding: 10px 14px; }
+  .wd-amount-wrap:focus-within { border-color: #f5c518; box-shadow: 0 0 0 1px rgba(245,197,24,.35); }
+  .wd-amount-input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #e5e7eb; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+  .wd-amount-input::-webkit-outer-spin-button, .wd-amount-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .wd-amount-input::placeholder { color: #6b7280; }
+  .wd-unit { color: #f5c518; font-weight: 800; font-size: 15px; letter-spacing: .5px; flex-shrink: 0; }
+  .wd-chips { display: flex; gap: 8px; margin: 10px 0 4px; }
+  .wd-chip { flex: 1; background: #1a1f26; border: 1px solid #2e3841; color: #c8d0d8; font-size: 13px; font-weight: 700; border-radius: 99px; padding: 8px 0; cursor: pointer; }
+  .wd-chip.selected { border-color: #f5c518; color: #ffd75e; background: rgba(245,197,24,.12); }
+  .wd-dest { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #1a1f26; border: 1px solid #2e3841; border-radius: 12px; padding: 12px 14px; margin: 4px 0 6px; font-size: 14px; }
+  .wd-dest b { color: #ffd75e; font-variant-numeric: tabular-nums; }
+  .wd-need-wallet { display: none; color: #f59e0b; font-size: 13px; font-weight: 700; text-align: center; margin: 8px 0 0; }
 </style>
 </head>
 <body>
@@ -204,14 +220,26 @@
   </div>
   <div class="card">
     <h2 data-i18n="withdraw_title">💸 Withdraw VEIN</h2>
-    <div class="small" style="margin:8px 0 4px" data-i18n="withdraw_amount_label">Amount (VEIN)</div>
-    <input class="calc-input" type="number" id="wdAmount" min="7500" step="1" placeholder="7500">
-    <div class="small" style="margin:8px 0 4px" data-i18n="withdraw_address_label">Destination TON wallet address</div>
-    <input class="calc-input" type="text" id="wdAddress" placeholder="EQ..." style="font-size:14px">
+    <div class="wd-label-row"><span class="small" data-i18n="withdraw_amount_label">Withdrawal Amount</span><span class="wd-min" data-i18n="withdraw_min_label">Min. 7,500 VEIN</span></div>
+    <div class="wd-amount-wrap">
+      <input class="wd-amount-input" type="number" id="wdAmount" min="7500" step="1" placeholder="7500">
+      <span class="wd-unit">VEIN</span>
+    </div>
+    <div class="wd-chips" id="wdChips">
+      <button type="button" class="wd-chip" data-amount="7500">7.5k</button>
+      <button type="button" class="wd-chip" data-amount="10000">10k</button>
+      <button type="button" class="wd-chip" data-amount="25000">25k</button>
+      <button type="button" class="wd-chip" data-amount="50000">50k</button>
+      <button type="button" class="wd-chip" data-amount="100000">100k</button>
+      <button type="button" class="wd-chip" data-amount="max" data-i18n="withdraw_max_chip">MAX</button>
+    </div>
+    <div class="small" style="margin:8px 0 4px" data-i18n="withdraw_dest_label">Destination</div>
+    <div class="wd-dest"><span class="small" data-i18n="wallet_connected_label">🔗 Wallet connected</span><b id="wdDest">—</b></div>
     <div class="row"><span data-i18n="withdraw_fee_label">Fee (5%)</span><b id="wdFee">0.0000 VEIN</b></div>
     <div class="row"><span data-i18n="withdraw_net_label">You receive</span><b id="wdNet">0.0000 VEIN</b></div>
     <div class="note" id="wdPending" style="display:none"></div>
     <button class="btn btn-gold" id="btnWithdraw" style="margin-top:10px" data-i18n="withdraw_submit">💸 Request Withdrawal</button>
+    <p class="wd-need-wallet" id="wdNeedWallet" data-i18n="withdraw_need_wallet">Connect your wallet first to withdraw.</p>
     <p class="small" style="margin-top:8px" data-i18n="withdraw_note3">Every request needs owner approval before payout — no automatic payouts. Processed in 1–24 hours after approval.</p>
   </div>
   <button class="btn btn-gold" id="btnPoolStonfi" data-i18n="wallet_pool">🔗 View VEIN on STON.fi</button>
@@ -394,8 +422,11 @@
       withdraw_note: "Minimum 7,500 VEIN · 5% fee · processed in 1–24 hours",
       wallet_pool: "🔗 View VEIN on STON.fi",
       withdraw_title: "💸 Withdraw VEIN",
-      withdraw_amount_label: "Amount (VEIN)",
-      withdraw_address_label: "Destination TON wallet address",
+      withdraw_amount_label: "Withdrawal Amount",
+      withdraw_min_label: "Min. 7,500 VEIN",
+      withdraw_dest_label: "Destination",
+      withdraw_max_chip: "MAX",
+      withdraw_need_wallet: "Connect your wallet first to withdraw.",
       withdraw_fee_label: "Fee (5%)",
       withdraw_net_label: "You receive",
       withdraw_submit: "💸 Request Withdrawal",
@@ -403,7 +434,6 @@
       wd_pending_line: "⏳ Withdrawal #{id} ({x} VEIN) — waiting for owner approval.",
       toast_withdraw_sent: "✅ Withdrawal request sent — waiting for owner approval.",
       toast_withdraw_min: "Minimum withdrawal is 7,500 VEIN.",
-      toast_withdraw_addr: "Enter a valid TON wallet address (EQ…/UQ…).",
       tab_mine: "Mining",
       tab_shop: "Shop",
       tab_menu: "Menu",
@@ -512,8 +542,11 @@
       withdraw_note: "Minimal 7.500 VEIN · Fee 5% · Proses 1–24 jam",
       wallet_pool: "🔗 Lihat VEIN di STON.fi",
       withdraw_title: "💸 Withdraw VEIN",
-      withdraw_amount_label: "Jumlah (VEIN)",
-      withdraw_address_label: "Alamat dompet TON tujuan",
+      withdraw_amount_label: "Jumlah Penarikan",
+      withdraw_min_label: "Min. 7.500 VEIN",
+      withdraw_dest_label: "Tujuan",
+      withdraw_max_chip: "MAKS",
+      withdraw_need_wallet: "Hubungkan dompet dulu untuk withdraw.",
       withdraw_fee_label: "Fee (5%)",
       withdraw_net_label: "Kamu terima",
       withdraw_submit: "💸 Minta Withdraw",
@@ -521,7 +554,6 @@
       wd_pending_line: "⏳ Withdraw #{id} ({x} VEIN) — menunggu approve owner.",
       toast_withdraw_sent: "✅ Permintaan withdraw terkirim — menunggu approve owner.",
       toast_withdraw_min: "Minimal withdraw 7.500 VEIN.",
-      toast_withdraw_addr: "Masukkan alamat dompet TON yang valid (EQ…/UQ…).",
       tab_mine: "Mining",
       tab_shop: "Shop",
       tab_menu: "Menu",
@@ -630,8 +662,11 @@
       withdraw_note: "Минимум 7 500 VEIN · комиссия 5% · обработка 1–24 часа",
       wallet_pool: "🔗 Смотреть VEIN на STON.fi",
       withdraw_title: "💸 Вывод VEIN",
-      withdraw_amount_label: "Сумма (VEIN)",
-      withdraw_address_label: "Адрес кошелька TON получателя",
+      withdraw_amount_label: "Сумма вывода",
+      withdraw_min_label: "Мин. 7 500 VEIN",
+      withdraw_dest_label: "Получатель",
+      withdraw_max_chip: "МАКС",
+      withdraw_need_wallet: "Сначала подключите кошелёк, чтобы вывести.",
       withdraw_fee_label: "Комиссия (5%)",
       withdraw_net_label: "Вы получите",
       withdraw_submit: "💸 Запросить вывод",
@@ -639,7 +674,6 @@
       wd_pending_line: "⏳ Вывод #{id} ({x} VEIN) — ждёт одобрения владельца.",
       toast_withdraw_sent: "✅ Запрос на вывод отправлен — ждёт одобрения владельца.",
       toast_withdraw_min: "Минимальный вывод — 7 500 VEIN.",
-      toast_withdraw_addr: "Введите корректный адрес кошелька TON (EQ…/UQ…).",
       tab_mine: "Майнинг",
       tab_shop: "Магазин",
       tab_menu: "Меню",
@@ -748,8 +782,11 @@
       withdraw_note: "الحد الأدنى 7,500 VEIN · رسوم 5% · تتم المعالجة خلال 1–24 ساعة",
       wallet_pool: "🔗 عرض VEIN على STON.fi",
       withdraw_title: "💸 سحب VEIN",
-      withdraw_amount_label: "المبلغ (VEIN)",
-      withdraw_address_label: "عنوان محفظة TON الوجهة",
+      withdraw_amount_label: "مبلغ السحب",
+      withdraw_min_label: "الحد الأدنى 7,500 VEIN",
+      withdraw_dest_label: "الوجهة",
+      withdraw_max_chip: "الأقصى",
+      withdraw_need_wallet: "اربط محفظتك أولاً للسحب.",
       withdraw_fee_label: "الرسوم (5%)",
       withdraw_net_label: "ستستلم",
       withdraw_submit: "💸 طلب السحب",
@@ -757,7 +794,6 @@
       wd_pending_line: "⏳ السحب #{id} ({x} VEIN) — بانتظار موافقة المالك.",
       toast_withdraw_sent: "✅ تم إرسال طلب السحب — بانتظار موافقة المالك.",
       toast_withdraw_min: "الحد الأدنى للسحب 7,500 VEIN.",
-      toast_withdraw_addr: "أدخل عنوان محفظة TON صالحاً (EQ…/UQ…).",
       tab_mine: "التعدين",
       tab_shop: "المتجر",
       tab_menu: "القائمة",
@@ -940,6 +976,13 @@
     el("walletAddrTab").textContent = S.walletShort || shortAddr(S.wallet) || "—";
     el("btnConnectTab").style.display = connected ? "none" : "block";
     el("btnDisconnectTab").style.display = connected ? "block" : "none";
+    // Tujuan withdraw = dompet terhubung (read-only); tanpa dompet,
+    // tombol withdraw nonaktif + tampilkan peringatan.
+    el("wdDest").textContent = connected
+      ? (S.walletShort || shortAddr(S.wallet) || "—")
+      : t("wallet_not_connected");
+    el("btnWithdraw").disabled = !connected;
+    el("wdNeedWallet").style.display = connected ? "none" : "block";
   }
   function sendWalletAction(action, address) {
     if (!inTelegram) { toast(t("toast_open_bot")); return; }
@@ -1164,29 +1207,51 @@
     }
   });
 
-  // ---------- withdraw (form di tab Wallet) ----------
-  // Kirim {action:"withdraw", amount, address} ke bot. Bot memvalidasi
-  // ulang (min 7.500, saldo, format alamat) lalu mencatat sebagai
-  // PENDING — payout HANYA setelah owner approve (/approve atau tombol
-  // di notifikasi owner). Tidak ada pengurangan saldo di sini.
-  function wdValidAddress(a) {
-    return /^(EQ|UQ)[A-Za-z0-9_-]{46}$/.test(a) || /^0:[0-9a-fA-F]{64}$/.test(a);
-  }
+  // ---------- withdraw (form di tab Wallet, gaya LOOT) ----------
+  // Kirim {action:"withdraw", amount} ke bot. Alamat tujuan TIDAK
+  // dikirim — bot memakai dompet TON yang terhubung (wallet_address
+  // di DB). Bot memvalidasi ulang (min 7.500, saldo, dompet
+  // terhubung) lalu mencatat sebagai PENDING — payout HANYA setelah
+  // owner approve (/approve atau tombol di notifikasi owner).
+  // Tidak ada pengurangan saldo di sini.
   function wdRefreshQuote() {
     var amt = parseFloat(el("wdAmount").value) || 0;
     var fee = Math.round(amt * 0.05 * 10000) / 10000;
     el("wdFee").textContent = fmt4(fee) + " VEIN";
     el("wdNet").textContent = fmt4(Math.max(0, amt - fee)) + " VEIN";
   }
-  el("wdAmount").addEventListener("input", wdRefreshQuote);
-  el("btnWithdraw").addEventListener("click", function () {
+  function wdSyncChips() {
     var amt = parseFloat(el("wdAmount").value) || 0;
-    var addr = (el("wdAddress").value || "").trim();
+    document.querySelectorAll(".wd-chip").forEach(function (chip) {
+      var v = chip.dataset.amount;
+      chip.classList.toggle("selected", v !== "max" && amt === parseFloat(v));
+    });
+  }
+  document.querySelectorAll(".wd-chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var v = chip.dataset.amount;
+      if (v === "max") {
+        el("wdAmount").value = String(Math.floor(S.balance * 10000) / 10000);
+      } else {
+        el("wdAmount").value = v;
+      }
+      document.querySelectorAll(".wd-chip").forEach(function (c) {
+        c.classList.toggle("selected", c === chip);
+      });
+      wdRefreshQuote();
+    });
+  });
+  el("wdAmount").addEventListener("input", function () {
+    wdRefreshQuote();
+    wdSyncChips();
+  });
+  el("btnWithdraw").addEventListener("click", function () {
+    if (!S.walletConnected) { toast(t("withdraw_need_wallet")); return; }
+    var amt = parseFloat(el("wdAmount").value) || 0;
     if (amt < 7500) { toast(t("toast_withdraw_min")); return; }
-    if (!wdValidAddress(addr)) { toast(t("toast_withdraw_addr")); return; }
     if (!inTelegram) { toast(t("toast_open_bot")); return; }
     try {
-      tg.sendData(JSON.stringify({ action: "withdraw", amount: amt, address: addr }));
+      tg.sendData(JSON.stringify({ action: "withdraw", amount: amt }));
       toast(t("toast_withdraw_sent"));
       setTimeout(function () { try { tg.close(); } catch (e) {} }, 1200);
     } catch (e) {
