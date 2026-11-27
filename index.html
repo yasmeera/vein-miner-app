@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -82,28 +82,28 @@
 </style>
 </head>
 <body>
-<div class="demo" id="demo">⚠️ Pratinjau di luar Telegram — buka lewat tombol di bot @VeinMinerBot supaya aksi (klaim/tap/check-in) benar-benar tersimpan.</div>
+<div class="demo" id="demo" data-i18n="demo_banner">⚠️ Preview outside Telegram — open via the button in the @VeinMinerBot bot so actions (claim/tap/check-in) are actually saved.</div>
 
 <header>
   <div class="brand"><img class="brand-logo" src="https://raw.githubusercontent.com/yasmeera/vein/main/vein-logo-256.png" alt="VEIN" onerror="this.style.display='none'"> VEIN Miner <span class="badge">OFFICIAL</span></div>
-  <div class="hdr-right"><button class="icon-btn" id="btnRules" title="Aturan">📜</button><div class="lvl" id="hdrLvl">Lvl 0</div></div>
+  <div class="hdr-right"><button class="icon-btn" id="btnLang" title="Language">🌐 EN</button><button class="icon-btn" id="btnRules" title="Rules">📜</button><div class="lvl" id="hdrLvl">Lvl 0</div></div>
 </header>
 
 <!-- ============ TAB: MINING ============ -->
 <section class="tab active" id="tab-mining">
   <div class="card">
-    <h2>App Balance</h2>
+    <h2 data-i18n="balance_label">App Balance</h2>
     <div class="balance-row">
       <div>
         <div class="big"><span id="balance">0,0000</span> <span class="unit">VEIN</span></div>
-        <div class="note">poin in-app — klaim jadi token asli di menu Wallet</div>
+        <div class="note" data-i18n="balance_note">in-app points — claim to turn into real tokens in the Wallet tab</div>
       </div>
       <img class="coin-img" src="https://raw.githubusercontent.com/yasmeera/vein/main/vein-logo-256.png" alt="VEIN" onerror="this.style.display='none'">
     </div>
   </div>
 
   <div class="card">
-    <h2>⛏️ Active Mining</h2>
+    <h2 data-i18n="active_mining">⛏️ Active Mining</h2>
     <div><span class="status" id="miningStatus"><span class="live-dot" id="liveDot"></span><span id="miningStatusText">Berjalan</span></span></div>
     <div class="mining-num">+<span id="claimable">0,0000</span> VEIN</div>
     <div class="note" id="tickRate">naik +0,0028 VEIN/detik</div>
@@ -112,34 +112,34 @@
   </div>
 
   <div class="metrics">
-    <div class="metric"><div class="label">Per jam</div><div class="val" id="mRate">10</div></div>
-    <div class="metric"><div class="label">Per hari</div><div class="val" id="mDaily">~240</div></div>
-    <div class="metric"><div class="label">Boost</div><div class="val" id="mBoost">x1,0</div></div>
+    <div class="metric"><div class="label" data-i18n="per_hour_label">Per Hour</div><div class="val" id="mRate">10</div></div>
+    <div class="metric"><div class="label" data-i18n="per_day_label">Per Day</div><div class="val" id="mDaily">~240</div></div>
+    <div class="metric"><div class="label" data-i18n="boost_label">Boost</div><div class="val" id="mBoost">x1,0</div></div>
   </div>
 
   <div class="card">
-    <h2>🏆 League</h2>
-    <div style="font-weight:700" id="league">🔒 Tidak Aktif (Jeda) · Level 0/500</div>
-    <div class="note">Level dari VEIN yang ditahan (saldo) — 500 level, 5 liga. Hold on-chain dari dompet TON hadir di Fase 2</div>
-    <button class="btn btn-dark" id="btnLevels" style="margin-top:10px">📊 Sistem 500 Level</button>
+    <h2 data-i18n="league_heading">🏆 League</h2>
+    <div style="font-weight:700" id="league">🔒 Inactive (Paused) · Level 0/500</div>
+    <div class="note" data-i18n="league_note">Level comes from VEIN held (balance) — 500 levels, 5 leagues. On-chain hold from your TON wallet arrives in Phase 2</div>
+    <button class="btn btn-dark" id="btnLevels" style="margin-top:10px" data-i18n="levels_btn">📊 500-Level System</button>
   </div>
 
-  <div class="cap-warn" id="capWarn">⏸️ Cap 8 jam tercapai — klaim dulu biar mining jalan lagi.</div>
-  <button class="btn btn-gold" id="btnClaim">💰 Collect Mined VEIN</button>
+  <div class="cap-warn" id="capWarn" data-i18n="cap_warn">⏸️ 8-hour cap reached — claim first so mining runs again.</div>
+  <button class="btn btn-gold" id="btnClaim" data-i18n="claim_btn">💰 Collect Mined VEIN</button>
   <div class="btn-row">
-    <button class="btn btn-green" id="btnTap">⛏️ Nambang +1</button>
-    <button class="btn btn-dark" id="btnRefresh">🔄 Refresh</button>
+    <button class="btn btn-green" id="btnTap" data-i18n="tap_btn">⛏️ Tap +1</button>
+    <button class="btn btn-dark" id="btnRefresh" data-i18n="refresh_btn">🔄 Refresh</button>
   </div>
-  <div class="energy">⚡ Energi: <b id="energy">100/100</b> · pulih 1/menit</div>
+  <div class="energy" id="energyLine">⚡ Energy: 100/100 · regen 1/min</div>
 
   <div class="card">
-    <h2>🎯 Level Berikutnya</h2>
+    <h2 data-i18n="next_level_heading">🎯 Next Level</h2>
     <div style="font-weight:700" id="nextLvlName">Lvl 1</div>
     <div class="bar"><div id="barFill2" style="width:0%"></div></div>
-    <div class="progress-text" id="nextRemaining">butuh 58 VEIN ditahan lagi</div>
-    <div class="row" style="margin-top:8px"><span>💰 VEIN ditahan (saldo)</span><b id="statHeld">0,0000 VEIN</b></div>
-    <div class="row"><span>📊 Total klaim</span><b id="statTotal">0,0000 VEIN</b></div>
-    <div class="row"><span>📅 Perkiraan hari ini</span><b id="statToday">~240 VEIN</b></div>
+    <div class="progress-text" id="nextRemaining">need 58 more VEIN held</div>
+    <div class="row" style="margin-top:8px"><span data-i18n="stat_held">💰 VEIN held (balance)</span><b id="statHeld">0,0000 VEIN</b></div>
+    <div class="row"><span data-i18n="stat_total">📊 Total claimed</span><b id="statTotal">0,0000 VEIN</b></div>
+    <div class="row"><span data-i18n="stat_today">📅 Estimated today</span><b id="statToday">~240 VEIN</b></div>
   </div>
 </section>
 
@@ -147,71 +147,83 @@
 <section class="tab" id="tab-shop">
   <div class="card">
     <h2>🛒 Shop</h2>
-    <div style="font-size:16px;font-weight:800;margin-bottom:6px">SEGERA HADIR (Fase 2)</div>
-    <p class="small">Rencana: beli Boost Rate &amp; Energi pakai VEIN poin.<br>Sementara itu, VEIN asli bisa dibeli di STON.fi:</p>
+    <div style="font-size:16px;font-weight:800;margin-bottom:6px" data-i18n="shop_soon_title">COMING SOON (Phase 2)</div>
+    <p class="small" data-i18n="shop_desc1">Plan: buy Rate Boost &amp; Energy with VEIN points.</p><p class="small" data-i18n="shop_desc2">Meanwhile, real VEIN can be bought on STON.fi:</p>
   </div>
-  <button class="btn btn-gold" id="btnBuyStonfi">🔗 Beli VEIN di STON.fi</button>
+  <button class="btn btn-gold" id="btnBuyStonfi" data-i18n="shop_buy">🔗 Buy VEIN on STON.fi</button>
 </section>
 
 <!-- ============ TAB: MENU ============ -->
 <section class="tab" id="tab-menu">
   <div class="card">
     <h2>☰ Menu</h2>
-    <div class="row"><span>✅ Check-in Harian</span><b id="checkinState">+50 VEIN</b></div>
-    <div class="row"><span>🔥 Streak check-in</span><b id="streak">0 hari</b></div>
-    <div class="row"><span>📋 Misi: Undang 3 teman</span><b id="missionState">—</b></div>
+    <div class="row"><span data-i18n="menu_checkin">✅ Daily Check-in</span><b id="checkinState">+50 VEIN</b></div>
+    <div class="row"><span data-i18n="menu_streak">🔥 Check-in streak</span><b id="streak">0 days</b></div>
+    <div class="row"><span data-i18n="menu_mission">📋 Mission: Invite 3 friends</span><b id="missionState">—</b></div>
   </div>
-  <button class="btn btn-gold" id="btnCheckin">✅ Check-in Harian</button>
-  <button class="btn btn-dark" id="btnMission">🎁 Klaim Misi: Undang 3 Teman (+300 VEIN)</button>
+  <button class="btn btn-gold" id="btnCheckin" data-i18n="checkin_btn">✅ Daily Check-in</button>
+  <button class="btn btn-dark" id="btnMission" data-i18n="mission_btn">🎁 Claim Mission: Invite 3 Friends (+300 VEIN)</button>
   <div class="card">
-    <h2>📜 Aturan Mining</h2>
-    <p class="small">18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (saldo) — 500 level ala LOOT: Lvl 1 butuh 58 VEIN (5/jam). Saldo &lt; 58 = Level 0, mining pasif jeda (tap/check-in tetap jalan). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).</p>
+    <h2 data-i18n="rules_heading">📜 Mining Rules</h2>
+    <p class="small" data-i18n="rules_text">18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (balance) — 500 levels like LOOT: Lvl 1 needs 58 VEIN (5/hr). Balance &lt; 58 = Level 0, passive mining paused (tap/check-in still work). Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals arrive in Phase 2 (min 7,500 VEIN, 5% fee).</p>
   </div>
 </section>
 
 <!-- ============ TAB: FRIENDS ============ -->
 <section class="tab" id="tab-friends">
   <div class="card">
-    <h2>👥 Teman</h2>
-    <div class="small" style="margin-bottom:6px">🔗 Link kamu:</div>
+    <h2 data-i18n="friends_heading">👥 Friends</h2>
+    <div class="small" style="margin-bottom:6px" data-i18n="friends_link_label">🔗 Your link:</div>
     <div class="link" id="refLink">—</div>
-    <div class="row" style="margin-top:8px"><span>👥 Teman aktif</span><b id="refCount">0</b></div>
-    <div class="row"><span>💸 Total komisi kamu (5%)</span><b id="refCommission">0,0000 VEIN</b></div>
-    <div class="row"><span>🎁 Teman baru</span><b>+100 VEIN di klaim pertama</b></div>
+    <div class="row" style="margin-top:8px"><span data-i18n="friends_active">👥 Active friends</span><b id="refCount">0</b></div>
+    <div class="row"><span data-i18n="friends_commission">💸 Your total commission (5%)</span><b id="refCommission">0,0000 VEIN</b></div>
+    <div class="row"><span data-i18n="friends_new">🎁 New friends</span><b data-i18n="friends_new_bonus">+100 VEIN on first claim</b></div>
   </div>
-  <button class="btn btn-gold" id="btnCopyRef">📤 Salin Link Referral</button>
+  <button class="btn btn-gold" id="btnCopyRef" data-i18n="friends_copy">📤 Copy Referral Link</button>
 </section>
 
 <!-- ============ TAB: WALLET ============ -->
 <section class="tab" id="tab-wallet">
   <div class="card">
-    <h2>👛 Wallet</h2>
-    <div class="row"><span>💰 Saldo poin</span><b><span id="walletBalance">0,0000</span> VEIN</b></div>
-    <div class="row"><span>💎 Total ditarik</span><b>0 VEIN</b></div>
-    <div class="row"><span>💳 Withdraw VEIN asli</span><b>SEGERA HADIR (Fase 2)</b></div>
-    <p class="small" style="margin-top:8px">Minimal 7.500 VEIN · Fee 5% · Proses 1–24 jam<br>(tanpa syarat hold — beda dari LOOT yang mewajibkan hold 25%)</p>
+    <h2 data-i18n="wallet_heading">👛 Wallet</h2>
+    <div class="row"><span data-i18n="wallet_balance_label">💰 Point balance</span><b><span id="walletBalance">0,0000</span> VEIN</b></div>
+    <div class="row"><span data-i18n="wallet_withdrawn">💎 Total withdrawn</span><b>0 VEIN</b></div>
+    <div class="row"><span data-i18n="wallet_withdraw_label">💳 Withdraw real VEIN</span><b data-i18n="coming_soon">COMING SOON (Phase 2)</b></div>
+    <p class="small" style="margin-top:8px" data-i18n="withdraw_note">Minimum 7,500 VEIN · 5% fee · processed in 1–24 hours</p><p class="small" data-i18n="withdraw_note2">(no hold requirement — unlike LOOT, which requires a 25% hold)</p>
   </div>
-  <button class="btn btn-gold" id="btnPoolStonfi">🔗 Lihat VEIN di STON.fi</button>
+  <div class="card">
+    <h2 data-i18n="withdraw_title">💸 Withdraw VEIN</h2>
+    <div class="small" style="margin:8px 0 4px" data-i18n="withdraw_amount_label">Amount (VEIN)</div>
+    <input class="calc-input" type="number" id="wdAmount" min="7500" step="1" placeholder="7500">
+    <div class="small" style="margin:8px 0 4px" data-i18n="withdraw_address_label">Destination TON wallet address</div>
+    <input class="calc-input" type="text" id="wdAddress" placeholder="EQ..." style="font-size:14px">
+    <div class="row"><span data-i18n="withdraw_fee_label">Fee (5%)</span><b id="wdFee">0.0000 VEIN</b></div>
+    <div class="row"><span data-i18n="withdraw_net_label">You receive</span><b id="wdNet">0.0000 VEIN</b></div>
+    <div class="note" id="wdPending" style="display:none"></div>
+    <button class="btn btn-gold" id="btnWithdraw" style="margin-top:10px" data-i18n="withdraw_submit">💸 Request Withdrawal</button>
+    <p class="small" style="margin-top:8px" data-i18n="withdraw_note3">Every request needs owner approval before payout — no automatic payouts. Processed in 1–24 hours after approval.</p>
+  </div>
+  <button class="btn btn-gold" id="btnPoolStonfi" data-i18n="wallet_pool">🔗 View VEIN on STON.fi</button>
 </section>
 
 <nav>
-  <button data-tab="mining" class="active"><span class="ico">⛏️</span>Mining</button>
-  <button data-tab="shop"><span class="ico">🛒</span>Shop</button>
-  <button data-tab="menu"><span class="ico">☰</span>Menu</button>
-  <button data-tab="friends"><span class="ico">👥</span>Friends</button>
-  <button data-tab="wallet"><span class="ico">👛</span>Wallet</button>
+  <button data-tab="mining" class="active"><span class="ico">⛏️</span><span data-i18n="tab_mine">Mining</span></button>
+  <button data-tab="shop"><span class="ico">🛒</span><span data-i18n="tab_shop">Shop</span></button>
+  <button data-tab="menu"><span class="ico">☰</span><span data-i18n="tab_menu">Menu</span></button>
+  <button data-tab="friends"><span class="ico">👥</span><span data-i18n="tab_friends">Friends</span></button>
+  <button data-tab="wallet"><span class="ico">👛</span><span data-i18n="tab_wallet">Wallet</span></button>
 </nav>
 
 <!-- Modal audit klaim 2 langkah (pengganti "slide to collect" LOOT) -->
 <div class="modal" id="claimModal">
   <div class="sheet">
-    <h3>🔍 Audit Hasil Mining</h3>
-    <div class="row"><span>Yang terkumpul</span><b>+<span id="auditAmount">0,0000</span> VEIN</b></div>
-    <div class="row"><span>Durasi mining</span><b id="auditDuration">—</b></div>
-    <div class="row"><span>Saldo baru</span><b><span id="auditNewBalance">0,0000</span> VEIN</b></div>
-    <p class="small" style="margin:10px 0">✔️ Tercatat — mining mulai lagi dari 0 setelah klaim.</p>
-    <button class="btn btn-gold" id="btnClaimConfirm">✅ Klaim Sekarang</button>
-    <button class="btn btn-dark" id="btnClaimCancel">❌ Batal</button>
+    <h3 data-i18n="audit_title">🔍 Mining Audit</h3>
+    <div class="row"><span data-i18n="audit_collected">Collected</span><b>+<span id="auditAmount">0,0000</span> VEIN</b></div>
+    <div class="row"><span data-i18n="audit_duration">Mining duration</span><b id="auditDuration">—</b></div>
+    <div class="row"><span data-i18n="audit_new_balance">New balance</span><b><span id="auditNewBalance">0,0000</span> VEIN</b></div>
+    <p class="small" style="margin:10px 0" data-i18n="audit_note">✔️ Recorded — mining restarts from 0 after claiming.</p>
+    <button class="btn btn-gold" id="btnClaimConfirm" data-i18n="audit_confirm">✅ Claim Now</button>
+    <button class="btn btn-dark" id="btnClaimCancel" data-i18n="audit_cancel">❌ Cancel</button>
   </div>
 </div>
 
@@ -220,39 +232,39 @@
 <!-- Modal aturan singkat (ikon buku di header, ala LOOT) -->
 <div class="modal" id="rulesModal">
   <div class="sheet">
-    <h3>📜 Aturan Mining</h3>
-    <p class="small">18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (500 level, Lvl 1 butuh 58 VEIN, 5/jam; Lvl 500 butuh 29.000 VEIN, 1.901,2/jam). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).</p>
-    <button class="btn btn-dark" id="btnRulesClose" style="margin-top:12px">Tutup</button>
+    <h3 data-i18n="rules_heading">📜 Mining Rules</h3>
+    <p class="small" data-i18n="rules_modal_text">18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (500 levels, Lvl 1 needs 58 VEIN, 5/hr; Lvl 500 needs 29,000 VEIN, 1,901.2/hr). Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals arrive in Phase 2 (min 7,500 VEIN, 5% fee).</p>
+    <button class="btn btn-dark" id="btnRulesClose" style="margin-top:12px" data-i18n="close_btn">Close</button>
   </div>
 </div>
 
 <!-- Modal Sistem 500 Level (mengikuti screenshot LOOT) -->
 <div class="modal" id="levelsModal">
   <div class="sheet">
-    <h3>📊 Sistem 500 Level</h3>
+    <h3 data-i18n="levels_title">📊 500-Level System</h3>
     <div class="card" style="margin-bottom:10px">
-      <h2>Status Anda Saat Ini</h2>
-      <div class="row"><span>Level</span><b id="myLevel">Level 0/500</b></div>
-      <div class="row"><span>Kecepatan</span><b id="myRate">0,0/jam</b></div>
-      <div class="row"><span>Boost</span><b id="myBoost">×0</b></div>
-      <div class="row"><span>Pendapatan harian</span><b id="myDaily">0/hari</b></div>
-      <div class="row"><span>Status</span><b id="myStatus">🔒 Tidak Aktif (Jeda)</b></div>
+      <h2 data-i18n="levels_status">Your Current Status</h2>
+      <div class="row"><span data-i18n="status_level">Level</span><b id="myLevel">Level 0/500</b></div>
+      <div class="row"><span data-i18n="speed_label">Speed</span><b id="myRate">0.0/hr</b></div>
+      <div class="row"><span data-i18n="boost_label">Boost</span><b id="myBoost">×0</b></div>
+      <div class="row"><span data-i18n="daily_label">Daily earnings</span><b id="myDaily">0/day</b></div>
+      <div class="row"><span data-i18n="status_label">Status</span><b id="myStatus">🔒 Inactive (Paused)</b></div>
     </div>
     <div class="card" style="margin-bottom:10px">
-      <h2>🧮 Hitung Level</h2>
+      <h2 data-i18n="levels_calc">🧮 Calculate Level</h2>
       <input class="calc-input" type="number" id="calcLevel" min="1" max="500" value="1">
-      <div class="row"><span>Hold yang dibutuhkan</span><b id="calcHold">58 VEIN</b></div>
-      <div class="row"><span>Kecepatan</span><b id="calcRate">5,0/jam</b></div>
-      <div class="row"><span>Boost</span><b id="calcBoost">×1,0</b></div>
-      <div class="row"><span>Pendapatan harian</span><b id="calcDaily">120/hari</b></div>
+      <div class="row"><span data-i18n="hold_label">Hold required</span><b id="calcHold">58 VEIN</b></div>
+      <div class="row"><span data-i18n="speed_label">Speed</span><b id="calcRate">5.0/hr</b></div>
+      <div class="row"><span data-i18n="boost_label">Boost</span><b id="calcBoost">×1.0</b></div>
+      <div class="row"><span data-i18n="daily_label">Daily earnings</span><b id="calcDaily">120/day</b></div>
     </div>
     <div class="card" style="margin-bottom:10px">
-      <h2>Daftar Level</h2>
+      <h2 data-i18n="levels_list">Level List</h2>
       <div class="chips" id="leagueChips"></div>
       <div class="lvl-list" id="lvlList"></div>
     </div>
-    <p class="small">Rumus (interpolasi 2 titik LOOT: L1 hold 58, 5/jam, x1; L2 hold 116, 8,8/jam, x1,8): hold = 58 x level; boost = 1 + 0,8 x (level-1); kecepatan = 5 + 3,8 x (level-1)/jam; harian = kecepatan x 24. Level 0 bila saldo &lt; 58 VEIN.</p>
-    <button class="btn btn-dark" id="btnLevelsClose" style="margin-top:12px">Tutup</button>
+    <p class="small" data-i18n="levels_formula">Formula (interpolation from 2 LOOT points: L1 hold 58, 5/hr, x1; L2 hold 116, 8.8/hr, x1.8): hold = 58 × level; boost = 1 + 0.8 × (level − 1); speed = 5 + 3.8 × (level − 1)/hr; daily = speed × 24. Level 0 when balance &lt; 58 VEIN.</p>
+    <button class="btn btn-dark" id="btnLevelsClose" style="margin-top:12px" data-i18n="close_btn">Close</button>
   </div>
 </div>
 
@@ -290,22 +302,522 @@
     streak: Math.round(num("streak", 0)),
     refLink: str("ref_link", ""),
     poolUrl: str("pool_url", "https://app.ston.fi/pools/EQA5Q54Xr72pukRG3xQLNw0d49mTj-h8pn2-gZLXscQeDLwV"),
+    swapUrl: str("swap_url", "https://app.ston.fi/swap?ft=TON&tt=EQD4GE2ob4gJp02_Z29Vi5Qnx0B1pMvYAi-IyJteCl_98y9I"),
+    wdPending: Math.round(num("wd_pending", 0)),
+    wdPendingAmount: num("wd_pending_amount", 0),
     bot: str("bot", "VeinMinerBot")
   };
   var lastTapAt = 0;
+  // ---------- bahasa (EN default, ID/RU/AR) ----------
+  // Pilihan: param URL ?lang= -> localStorage "vein_lang" -> "en".
+  // Arab memakai layout RTL (dir="rtl" pada <html>).
+  var LANGS = ["en", "id", "ru", "ar"];
+  var LOCALES = { en: "en-US", id: "id-ID", ru: "ru-RU", ar: "ar-u-nu-latn" };
+  var I18N = {
+    en: {
+      demo_banner: "⚠️ Preview outside Telegram — open via the button in the @VeinMinerBot bot so actions (claim/tap/check-in) are actually saved.",
+      balance_label: "App Balance",
+      balance_note: "in-app points — claim to turn into real tokens in the Wallet tab",
+      active_mining: "⛏️ Active Mining",
+      rising: "rising +{x} VEIN/s",
+      per_hour: "/hr",
+      per_day: "/day",
+      per_hour_label: "Per Hour",
+      per_day_label: "Per Day",
+      league_heading: "🏆 League",
+      league_note: "Level comes from VEIN held (balance) — 500 levels, 5 leagues. On-chain hold from your TON wallet arrives in Phase 2",
+      levels_btn: "📊 500-Level System",
+      cap_warn: "⏸️ 8-hour cap reached — claim first so mining runs again.",
+      claim_btn: "💰 Collect Mined VEIN",
+      tap_btn: "⛏️ Tap +1",
+      refresh_btn: "🔄 Refresh",
+      energy_line: "⚡ Energy: {e}/{m} · regen 1/min",
+      next_level_heading: "🎯 Next Level",
+      next_lvl_name: "Lvl {n} (rate {r}{u})",
+      next_remaining: "need {x} more VEIN held",
+      max_level: "Max level reached 🎉 (Lvl {n})",
+      max_boost: "max multiplier {x}",
+      stat_held: "💰 VEIN held (balance)",
+      stat_total: "📊 Total claimed",
+      stat_today: "📅 Estimated today",
+      progress_to: "{pct} to Lvl {n} (need {x} VEIN held)",
+      progress_max: "100% — Max level (Lvl {n})",
+      league_active: "{league} League · Lvl {n}",
+      inactive: "🔒 Inactive (Paused) · Level 0/500",
+      paused_status: "⏸️ Paused — hold 58 VEIN to activate",
+      running: "Running",
+      shop_soon_title: "COMING SOON (Phase 2)",
+      shop_desc1: "Plan: buy Rate Boost & Energy with VEIN points.",
+      shop_desc2: "Meanwhile, real VEIN can be bought on STON.fi:",
+      shop_buy: "🔗 Buy VEIN on STON.fi",
+      menu_checkin: "✅ Daily Check-in",
+      menu_streak: "🔥 Check-in streak",
+      menu_mission: "📋 Mission: Invite 3 friends",
+      checkin_done: "✅ Checked in today",
+      checkin_btn: "✅ Daily Check-in",
+      checkin_done_btn: "✅ Checked In Today",
+      mission_btn: "🎁 Claim Mission: Invite 3 Friends (+300 VEIN)",
+      mission_ready: "🎁 Claimable (3/3 friends)",
+      mission_wait: "⏳ {n}/3 friends",
+      days: "days",
+      rules_heading: "📜 Mining Rules",
+      rules_text: "18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (balance) — 500 levels like LOOT: Lvl 1 needs 58 VEIN (5/hr). Balance < 58 = Level 0, passive mining paused (tap/check-in still work). Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals arrive in Phase 2 (min 7,500 VEIN, 5% fee).",
+      rules_modal_text: "18+, fair play, 1 account = 1 person. Passive mining runs by itself — claim before 8 hours so it keeps accumulating. Tap +1 VEIN, energy 100, regen 1/min. Level comes from VEIN held (500 levels, Lvl 1 needs 58 VEIN, 5/hr; Lvl 500 needs 29,000 VEIN, 1,901.2/hr). Withdrawing lowers your balance — your level can drop. Your balance in the bot is in-app points. Real VEIN withdrawals arrive in Phase 2 (min 7,500 VEIN, 5% fee).",
+      friends_heading: "👥 Friends",
+      friends_link_label: "🔗 Your link:",
+      friends_active: "👥 Active friends",
+      friends_commission: "💸 Your total commission (5%)",
+      friends_new: "🎁 New friends",
+      friends_new_bonus: "+100 VEIN on first claim",
+      friends_copy: "📤 Copy Referral Link",
+      wallet_heading: "👛 Wallet",
+      wallet_balance_label: "💰 Point balance",
+      wallet_withdrawn: "💎 Total withdrawn",
+      wallet_withdraw_label: "💳 Withdraw real VEIN",
+      coming_soon: "COMING SOON (Phase 2)",
+      withdraw_note: "Minimum 7,500 VEIN · 5% fee · processed in 1–24 hours",
+      withdraw_note2: "(no hold requirement — unlike LOOT, which requires a 25% hold)",
+      wallet_pool: "🔗 View VEIN on STON.fi",
+      withdraw_title: "💸 Withdraw VEIN",
+      withdraw_amount_label: "Amount (VEIN)",
+      withdraw_address_label: "Destination TON wallet address",
+      withdraw_fee_label: "Fee (5%)",
+      withdraw_net_label: "You receive",
+      withdraw_submit: "💸 Request Withdrawal",
+      withdraw_note3: "Every request needs owner approval before payout — no automatic payouts. Processed in 1–24 hours after approval.",
+      wd_pending_line: "⏳ Withdrawal #{id} ({x} VEIN) — waiting for owner approval.",
+      toast_withdraw_sent: "✅ Withdrawal request sent — waiting for owner approval.",
+      toast_withdraw_min: "Minimum withdrawal is 7,500 VEIN.",
+      toast_withdraw_addr: "Enter a valid TON wallet address (EQ…/UQ…).",
+      tab_mine: "Mining",
+      tab_shop: "Shop",
+      tab_menu: "Menu",
+      tab_friends: "Friends",
+      tab_wallet: "Wallet",
+      audit_title: "🔍 Mining Audit",
+      audit_collected: "Collected",
+      audit_duration: "Mining duration",
+      audit_new_balance: "New balance",
+      audit_note: "✔️ Recorded — mining restarts from 0 after claiming.",
+      audit_confirm: "✅ Claim Now",
+      audit_cancel: "❌ Cancel",
+      close_btn: "Close",
+      levels_title: "📊 500-Level System",
+      levels_status: "Your Current Status",
+      status_level: "Level",
+      speed_label: "Speed",
+      boost_label: "Boost",
+      daily_label: "Daily earnings",
+      status_label: "Status",
+      status_inactive: "🔒 Inactive (Paused)",
+      status_active: "✅ Active",
+      levels_calc: "🧮 Calculate Level",
+      hold_label: "Hold required",
+      levels_list: "Level List",
+      levels_formula: "Formula (interpolation from 2 LOOT points: L1 hold 58, 5/hr, x1; L2 hold 116, 8.8/hr, x1.8): hold = 58 × level; boost = 1 + 0.8 × (level − 1); speed = 5 + 3.8 × (level − 1)/hr; daily = speed × 24. Level 0 when balance < 58 VEIN.",
+      hours: "h",
+      minutes: "m",
+      less_min: "less than 1 minute",
+      toast_open_bot: "Open via the Telegram bot to save it.",
+      toast_send_fail: "Failed to send — try again.",
+      toast_nothing: "Nothing to claim yet.",
+      toast_claimed: "✅ Collected! Check the bot chat for details.",
+      toast_no_energy: "⚡ Out of energy — wait for regen (1/min).",
+      toast_sync: "Requesting fresh data — check the bot chat.",
+      toast_checkin_sent: "✅ Check-in sent!",
+      toast_need_friends: "You need 3 friends first.",
+      toast_mission_sent: "🎁 Mission claim sent!",
+      toast_ref_copied: "📤 Referral link copied."
+    },
+    id: {
+      demo_banner: "⚠️ Pratinjau di luar Telegram — buka lewat tombol di bot @VeinMinerBot supaya aksi (klaim/tap/check-in) benar-benar tersimpan.",
+      balance_label: "Saldo Aplikasi",
+      balance_note: "poin in-app — klaim jadi token asli di menu Wallet",
+      active_mining: "⛏️ Mining Aktif",
+      rising: "naik +{x} VEIN/detik",
+      per_hour: "/jam",
+      per_day: "/hari",
+      per_hour_label: "Per jam",
+      per_day_label: "Per hari",
+      league_heading: "🏆 Liga",
+      league_note: "Level dari VEIN yang ditahan (saldo) — 500 level, 5 liga. Hold on-chain dari dompet TON hadir di Fase 2",
+      levels_btn: "📊 Sistem 500 Level",
+      cap_warn: "⏸️ Cap 8 jam tercapai — klaim dulu biar mining jalan lagi.",
+      claim_btn: "💰 Klaim VEIN Hasil Mining",
+      tap_btn: "⛏️ Nambang +1",
+      refresh_btn: "🔄 Refresh",
+      energy_line: "⚡ Energi: {e}/{m} · pulih 1/menit",
+      next_level_heading: "🎯 Level Berikutnya",
+      next_lvl_name: "Lvl {n} (rate {r}{u})",
+      next_remaining: "butuh {x} VEIN ditahan lagi",
+      max_level: "Level maks tercapai 🎉 (Lvl {n})",
+      max_boost: "pengali maks {x}",
+      stat_held: "💰 VEIN ditahan (saldo)",
+      stat_total: "📊 Total klaim",
+      stat_today: "📅 Perkiraan hari ini",
+      progress_to: "{pct} ke Lvl {n} (butuh {x} VEIN ditahan)",
+      progress_max: "100% — Level maks (Lvl {n})",
+      league_active: "{league} League · Lvl {n}",
+      inactive: "🔒 Tidak Aktif (Jeda) · Level 0/500",
+      paused_status: "⏸️ Jeda — tahan 58 VEIN untuk aktif",
+      running: "Berjalan",
+      shop_soon_title: "SEGERA HADIR (Fase 2)",
+      shop_desc1: "Rencana: beli Boost Rate & Energi pakai VEIN poin.",
+      shop_desc2: "Sementara itu, VEIN asli bisa dibeli di STON.fi:",
+      shop_buy: "🔗 Beli VEIN di STON.fi",
+      menu_checkin: "✅ Check-in Harian",
+      menu_streak: "🔥 Streak check-in",
+      menu_mission: "📋 Misi: Undang 3 teman",
+      checkin_done: "✅ Sudah check-in hari ini",
+      checkin_btn: "✅ Check-in Harian",
+      checkin_done_btn: "✅ Sudah Check-in Hari Ini",
+      mission_btn: "🎁 Klaim Misi: Undang 3 Teman (+300 VEIN)",
+      mission_ready: "🎁 Bisa diklaim (3/3 teman)",
+      mission_wait: "⏳ {n}/3 teman",
+      days: "hari",
+      rules_heading: "📜 Aturan Mining",
+      rules_text: "18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (saldo) — 500 level ala LOOT: Lvl 1 butuh 58 VEIN (5/jam). Saldo < 58 = Level 0, mining pasif jeda (tap/check-in tetap jalan). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).",
+      rules_modal_text: "18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level dari VEIN yang ditahan (500 level, Lvl 1 butuh 58 VEIN, 5/jam; Lvl 500 butuh 29.000 VEIN, 1.901,2/jam). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).",
+      friends_heading: "👥 Teman",
+      friends_link_label: "🔗 Link kamu:",
+      friends_active: "👥 Teman aktif",
+      friends_commission: "💸 Total komisi kamu (5%)",
+      friends_new: "🎁 Teman baru",
+      friends_new_bonus: "+100 VEIN di klaim pertama",
+      friends_copy: "📤 Salin Link Referral",
+      wallet_heading: "👛 Dompet",
+      wallet_balance_label: "💰 Saldo poin",
+      wallet_withdrawn: "💎 Total ditarik",
+      wallet_withdraw_label: "💳 Withdraw VEIN asli",
+      coming_soon: "SEGERA HADIR (Fase 2)",
+      withdraw_note: "Minimal 7.500 VEIN · Fee 5% · Proses 1–24 jam",
+      withdraw_note2: "(tanpa syarat hold — beda dari LOOT yang mewajibkan hold 25%)",
+      wallet_pool: "🔗 Lihat VEIN di STON.fi",
+      withdraw_title: "💸 Withdraw VEIN",
+      withdraw_amount_label: "Jumlah (VEIN)",
+      withdraw_address_label: "Alamat dompet TON tujuan",
+      withdraw_fee_label: "Fee (5%)",
+      withdraw_net_label: "Kamu terima",
+      withdraw_submit: "💸 Minta Withdraw",
+      withdraw_note3: "Setiap permintaan butuh approve owner sebelum dibayar — tidak ada payout otomatis. Diproses 1–24 jam setelah disetujui.",
+      wd_pending_line: "⏳ Withdraw #{id} ({x} VEIN) — menunggu approve owner.",
+      toast_withdraw_sent: "✅ Permintaan withdraw terkirim — menunggu approve owner.",
+      toast_withdraw_min: "Minimal withdraw 7.500 VEIN.",
+      toast_withdraw_addr: "Masukkan alamat dompet TON yang valid (EQ…/UQ…).",
+      tab_mine: "Mining",
+      tab_shop: "Shop",
+      tab_menu: "Menu",
+      tab_friends: "Teman",
+      tab_wallet: "Dompet",
+      audit_title: "🔍 Audit Hasil Mining",
+      audit_collected: "Yang terkumpul",
+      audit_duration: "Durasi mining",
+      audit_new_balance: "Saldo baru",
+      audit_note: "✔️ Tercatat — mining mulai lagi dari 0 setelah klaim.",
+      audit_confirm: "✅ Klaim Sekarang",
+      audit_cancel: "❌ Batal",
+      close_btn: "Tutup",
+      levels_title: "📊 Sistem 500 Level",
+      levels_status: "Status Anda Saat Ini",
+      status_level: "Level",
+      speed_label: "Kecepatan",
+      boost_label: "Boost",
+      daily_label: "Pendapatan harian",
+      status_label: "Status",
+      status_inactive: "🔒 Tidak Aktif (Jeda)",
+      status_active: "✅ Aktif",
+      levels_calc: "🧮 Hitung Level",
+      hold_label: "Hold yang dibutuhkan",
+      levels_list: "Daftar Level",
+      levels_formula: "Rumus (interpolasi 2 titik LOOT: L1 hold 58, 5/jam, x1; L2 hold 116, 8,8/jam, x1,8): hold = 58 x level; boost = 1 + 0,8 x (level-1); kecepatan = 5 + 3,8 x (level-1)/jam; harian = kecepatan x 24. Level 0 bila saldo < 58 VEIN.",
+      hours: "jam",
+      minutes: "menit",
+      less_min: "kurang dari 1 menit",
+      toast_open_bot: "Buka lewat bot Telegram supaya tersimpan.",
+      toast_send_fail: "Gagal mengirim — coba lagi.",
+      toast_nothing: "Belum ada yang bisa diklaim.",
+      toast_claimed: "✅ Terkumpul! Cek chat bot untuk rinciannya.",
+      toast_no_energy: "⚡ Energi habis — tunggu pulih 1/menit.",
+      toast_sync: "Meminta data terbaru — cek chat bot.",
+      toast_checkin_sent: "✅ Check-in terkirim!",
+      toast_need_friends: "Butuh 3 teman dulu.",
+      toast_mission_sent: "🎁 Klaim misi terkirim!",
+      toast_ref_copied: "📤 Link referral disalin."
+    },
+    ru: {
+      demo_banner: "⚠️ Предпросмотр вне Telegram — откройте через кнопку в боте @VeinMinerBot, чтобы действия (клейм/тап/чек-ин) действительно сохранялись.",
+      balance_label: "Баланс приложения",
+      balance_note: "очки в приложении — заберите, чтобы получить настоящие токены во вкладке «Кошелёк»",
+      active_mining: "⛏️ Активный майнинг",
+      rising: "растёт +{x} VEIN/сек",
+      per_hour: "/ч",
+      per_day: "/день",
+      per_hour_label: "В час",
+      per_day_label: "В день",
+      league_heading: "🏆 Лига",
+      league_note: "Уровень зависит от удерживаемых VEIN (баланс) — 500 уровней, 5 лиг. Ончейн-холд из кошелька TON появится во Фазе 2",
+      levels_btn: "📊 Система 500 уровней",
+      cap_warn: "⏸️ Достигнут лимит 8 часов — сначала заберите, чтобы майнинг продолжился.",
+      claim_btn: "💰 Забрать добытые VEIN",
+      tap_btn: "⛏️ Тап +1",
+      refresh_btn: "🔄 Обновить",
+      energy_line: "⚡ Энергия: {e}/{m} · +1/мин",
+      next_level_heading: "🎯 Следующий уровень",
+      next_lvl_name: "Ур. {n} (скорость {r}{u})",
+      next_remaining: "нужно ещё {x} VEIN",
+      max_level: "Максимальный уровень достигнут 🎉 (ур. {n})",
+      max_boost: "максимальный множитель {x}",
+      stat_held: "💰 Удерживаемые VEIN (баланс)",
+      stat_total: "📊 Всего получено",
+      stat_today: "📅 Прогноз на сегодня",
+      progress_to: "{pct} до ур. {n} (нужно {x} VEIN)",
+      progress_max: "100% — Максимальный уровень (ур. {n})",
+      league_active: "{league} Лига · Ур. {n}",
+      inactive: "🔒 Неактивен (Пауза) · Уровень 0/500",
+      paused_status: "⏸️ Пауза — держите 58 VEIN для активации",
+      running: "Работает",
+      shop_soon_title: "СКОРО (Фаза 2)",
+      shop_desc1: "План: покупка буста скорости и энергии за очки VEIN.",
+      shop_desc2: "А пока настоящий VEIN можно купить на STON.fi:",
+      shop_buy: "🔗 Купить VEIN на STON.fi",
+      menu_checkin: "✅ Ежедневный чек-ин",
+      menu_streak: "🔥 Серия чек-инов",
+      menu_mission: "📋 Задание: пригласите 3 друзей",
+      checkin_done: "✅ Чек-ин сегодня выполнен",
+      checkin_btn: "✅ Ежедневный чек-ин",
+      checkin_done_btn: "✅ Чек-ин сегодня выполнен",
+      mission_btn: "🎁 Забрать задание: пригласите 3 друзей (+300 VEIN)",
+      mission_ready: "🎁 Можно забрать (3/3 друга)",
+      mission_wait: "⏳ {n}/3 друга",
+      days: "дн.",
+      rules_heading: "📜 Правила майнинга",
+      rules_text: "18+, честная игра, 1 аккаунт = 1 человек. Пассивный майнинг идёт сам — забирайте до 8 часов, чтобы он не останавливался. Тап +1 VEIN, энергия 100, +1/мин. Уровень зависит от удерживаемых VEIN (баланс) — 500 уровней как в LOOT: ур. 1 требует 58 VEIN (5/ч). Баланс < 58 = уровень 0, пассивный майнинг на паузе (тап и чек-ин работают). Вывод снижает баланс — уровень может упасть. Баланс в боте — это очки в приложении. Вывод настоящего VEIN появится во Фазе 2 (мин. 7 500 VEIN, комиссия 5%).",
+      rules_modal_text: "18+, честная игра, 1 аккаунт = 1 человек. Пассивный майнинг идёт сам — забирайте до 8 часов, чтобы он не останавливался. Тап +1 VEIN, энергия 100, +1/мин. Уровень зависит от удерживаемых VEIN (500 уровней: ур. 1 требует 58 VEIN, 5/ч; ур. 500 требует 29 000 VEIN, 1 901,2/ч). Вывод снижает баланс — уровень может упасть. Баланс в боте — это очки в приложении. Вывод настоящего VEIN появится во Фазе 2 (мин. 7 500 VEIN, комиссия 5%).",
+      friends_heading: "👥 Друзья",
+      friends_link_label: "🔗 Ваша ссылка:",
+      friends_active: "👥 Активные друзья",
+      friends_commission: "💸 Ваша общая комиссия (5%)",
+      friends_new: "🎁 Новые друзья",
+      friends_new_bonus: "+100 VEIN за первый клейм",
+      friends_copy: "📤 Скопировать реферальную ссылку",
+      wallet_heading: "👛 Кошелёк",
+      wallet_balance_label: "💰 Баланс очков",
+      wallet_withdrawn: "💎 Всего выведено",
+      wallet_withdraw_label: "💳 Вывод настоящего VEIN",
+      coming_soon: "СКОРО (Фаза 2)",
+      withdraw_note: "Минимум 7 500 VEIN · комиссия 5% · обработка 1–24 часа",
+      withdraw_note2: "(без требования холда — в отличие от LOOT, где требуется холд 25%)",
+      wallet_pool: "🔗 Смотреть VEIN на STON.fi",
+      withdraw_title: "💸 Вывод VEIN",
+      withdraw_amount_label: "Сумма (VEIN)",
+      withdraw_address_label: "Адрес кошелька TON получателя",
+      withdraw_fee_label: "Комиссия (5%)",
+      withdraw_net_label: "Вы получите",
+      withdraw_submit: "💸 Запросить вывод",
+      withdraw_note3: "Каждый запрос требует одобрения владельца перед выплатой — автоматических выплат нет. Обработка 1–24 часа после одобрения.",
+      wd_pending_line: "⏳ Вывод #{id} ({x} VEIN) — ждёт одобрения владельца.",
+      toast_withdraw_sent: "✅ Запрос на вывод отправлен — ждёт одобрения владельца.",
+      toast_withdraw_min: "Минимальный вывод — 7 500 VEIN.",
+      toast_withdraw_addr: "Введите корректный адрес кошелька TON (EQ…/UQ…).",
+      tab_mine: "Майнинг",
+      tab_shop: "Магазин",
+      tab_menu: "Меню",
+      tab_friends: "Друзья",
+      tab_wallet: "Кошелёк",
+      audit_title: "🔍 Аудит майнинга",
+      audit_collected: "Добыто",
+      audit_duration: "Длительность майнинга",
+      audit_new_balance: "Новый баланс",
+      audit_note: "✔️ Записано — майнинг начнётся с 0 после получения.",
+      audit_confirm: "✅ Забрать сейчас",
+      audit_cancel: "❌ Отмена",
+      close_btn: "Закрыть",
+      levels_title: "📊 Система 500 уровней",
+      levels_status: "Ваш текущий статус",
+      status_level: "Уровень",
+      speed_label: "Скорость",
+      boost_label: "Буст",
+      daily_label: "Дневной доход",
+      status_label: "Статус",
+      status_inactive: "🔒 Неактивен (Пауза)",
+      status_active: "✅ Активен",
+      levels_calc: "🧮 Рассчитать уровень",
+      hold_label: "Требуемый холд",
+      levels_list: "Список уровней",
+      levels_formula: "Формула (интерполяция по 2 точкам LOOT: ур. 1 — холд 58, 5/ч, x1; ур. 2 — холд 116, 8,8/ч, x1,8): холд = 58 × уровень; буст = 1 + 0,8 × (уровень − 1); скорость = 5 + 3,8 × (уровень − 1)/ч; дневной доход = скорость × 24. Уровень 0, когда баланс < 58 VEIN.",
+      hours: "ч",
+      minutes: "мин",
+      less_min: "меньше 1 минуты",
+      toast_open_bot: "Откройте через Telegram-бота, чтобы сохранить.",
+      toast_send_fail: "Не удалось отправить — попробуйте снова.",
+      toast_nothing: "Пока нечего забирать.",
+      toast_claimed: "✅ Получено! Подробности — в чате бота.",
+      toast_no_energy: "⚡ Нет энергии — подождите восстановления (1/мин).",
+      toast_sync: "Запрашиваю свежие данные — проверьте чат бота.",
+      toast_checkin_sent: "✅ Чек-ин отправлен!",
+      toast_need_friends: "Сначала нужны 3 друга.",
+      toast_mission_sent: "🎁 Клейм задания отправлен!",
+      toast_ref_copied: "📤 Реферальная ссылка скопирована."
+    },
+    ar: {
+      demo_banner: "⚠️ معاينة خارج تيليجرام — افتح عبر الزر في بوت @VeinMinerBot حتى تُحفظ الإجراءات (المطالبة/النقر/تسجيل الدخول) فعلياً.",
+      balance_label: "رصيد التطبيق",
+      balance_note: "نقاط داخل التطبيق — اطلبها لتحويلها إلى رموز حقيقية في تبويب المحفظة",
+      active_mining: "⛏️ التعدين النشط",
+      rising: "يرتفع +{x} VEIN/ث",
+      per_hour: "/س",
+      per_day: "/يوم",
+      per_hour_label: "في الساعة",
+      per_day_label: "في اليوم",
+      league_heading: "🏆 الدوري",
+      league_note: "يعتمد المستوى على VEIN المحتفظ به (الرصيد) — 500 مستوى، 5 دوريات. الاحتفاظ على السلسلة من محفظة TON يأتي في المرحلة 2",
+      levels_btn: "📊 نظام 500 مستوى",
+      cap_warn: "⏸️ تم الوصول إلى حد 8 ساعات — اطلب أولاً ليستمر التعدين.",
+      claim_btn: "💰 اجمع VEIN المُعدَّنة",
+      tap_btn: "⛏️ انقر +1",
+      refresh_btn: "🔄 تحديث",
+      energy_line: "⚡ الطاقة: {e}/{m} · تجدد 1/دقيقة",
+      next_level_heading: "🎯 المستوى التالي",
+      next_lvl_name: "المستوى {n} (السرعة {r}{u})",
+      next_remaining: "تحتاج {x} VEIN إضافية",
+      max_level: "تم الوصول إلى أقصى مستوى 🎉 (المستوى {n})",
+      max_boost: "أقصى مضاعف {x}",
+      stat_held: "💰 VEIN المحتفظ به (الرصيد)",
+      stat_total: "📊 إجمالي المطالبات",
+      stat_today: "📅 التقدير اليوم",
+      progress_to: "{pct} إلى المستوى {n} (تحتاج {x} VEIN)",
+      progress_max: "100% — أقصى مستوى (المستوى {n})",
+      league_active: "{league} الدوري · المستوى {n}",
+      inactive: "🔒 غير نشط (متوقف) · المستوى 0/500",
+      paused_status: "⏸️ متوقف — احتفظ بـ 58 VEIN للتفعيل",
+      running: "يعمل",
+      shop_soon_title: "قريباً (المرحلة 2)",
+      shop_desc1: "الخطة: شراء تعزيز السرعة والطاقة بنقاط VEIN.",
+      shop_desc2: "في غضون ذلك، يمكن شراء VEIN الحقيقي على STON.fi:",
+      shop_buy: "🔗 اشترِ VEIN على STON.fi",
+      menu_checkin: "✅ تسجيل الدخول اليومي",
+      menu_streak: "🔥 سلسلة تسجيل الدخول",
+      menu_mission: "📋 المهمة: ادعُ 3 أصدقاء",
+      checkin_done: "✅ تم تسجيل الدخول اليوم",
+      checkin_btn: "✅ تسجيل الدخول اليومي",
+      checkin_done_btn: "✅ تم تسجيل الدخول اليوم",
+      mission_btn: "🎁 اطلب المهمة: ادعُ 3 أصدقاء (+300 VEIN)",
+      mission_ready: "🎁 قابل للمطالبة (3/3 أصدقاء)",
+      mission_wait: "⏳ {n}/3 أصدقاء",
+      days: "يوم",
+      rules_heading: "📜 قواعد التعدين",
+      rules_text: "18+، لعب عادل، حساب واحد = شخص واحد. التعدين السلبي يعمل تلقائياً — اطلب قبل 8 ساعات حتى يستمر في التراكم. النقر +1 VEIN، الطاقة 100، تجدد 1/دقيقة. يعتمد المستوى على VEIN المحتفظ به (الرصيد) — 500 مستوى مثل LOOT: المستوى 1 يحتاج 58 VEIN (5/س). الرصيد < 58 = المستوى 0، التعدين السلبي متوقف (النقر وتسجيل الدخول يعملان). السحب يخفض رصيدك — قد ينخفض مستواك. رصيدك في البوت نقاط داخل التطبيق. سحب VEIN الحقيقي يأتي في المرحلة 2 (الحد الأدنى 7,500 VEIN، رسوم 5%).",
+      rules_modal_text: "18+، لعب عادل، حساب واحد = شخص واحد. التعدين السلبي يعمل تلقائياً — اطلب قبل 8 ساعات حتى يستمر في التراكم. النقر +1 VEIN، الطاقة 100، تجدد 1/دقيقة. يعتمد المستوى على VEIN المحتفظ به (500 مستوى، المستوى 1 يحتاج 58 VEIN، 5/س؛ المستوى 500 يحتاج 29,000 VEIN، 1,901.2/س). السحب يخفض رصيدك — قد ينخفض مستواك. رصيدك في البوت نقاط داخل التطبيق. سحب VEIN الحقيقي يأتي في المرحلة 2 (الحد الأدنى 7,500 VEIN، رسوم 5%).",
+      friends_heading: "👥 الأصدقاء",
+      friends_link_label: "🔗 رابطك:",
+      friends_active: "👥 الأصدقاء النشطون",
+      friends_commission: "💸 إجمالي عمولتك (5%)",
+      friends_new: "🎁 الأصدقاء الجدد",
+      friends_new_bonus: "+100 VEIN عند أول مطالبة",
+      friends_copy: "📤 نسخ رابط الإحالة",
+      wallet_heading: "👛 المحفظة",
+      wallet_balance_label: "💰 رصيد النقاط",
+      wallet_withdrawn: "💎 إجمالي المسحوب",
+      wallet_withdraw_label: "💳 سحب VEIN الحقيقي",
+      coming_soon: "قريباً (المرحلة 2)",
+      withdraw_note: "الحد الأدنى 7,500 VEIN · رسوم 5% · تتم المعالجة خلال 1–24 ساعة",
+      withdraw_note2: "(بدون شرط الاحتفاظ — على عكس LOOT الذي يتطلب الاحتفاظ بنسبة 25%)",
+      wallet_pool: "🔗 عرض VEIN على STON.fi",
+      withdraw_title: "💸 سحب VEIN",
+      withdraw_amount_label: "المبلغ (VEIN)",
+      withdraw_address_label: "عنوان محفظة TON الوجهة",
+      withdraw_fee_label: "الرسوم (5%)",
+      withdraw_net_label: "ستستلم",
+      withdraw_submit: "💸 طلب السحب",
+      withdraw_note3: "كل طلب يحتاج إلى موافقة المالك قبل الدفع — لا توجد مدفوعات تلقائية. تتم المعالجة خلال 1–24 ساعة بعد الموافقة.",
+      wd_pending_line: "⏳ السحب #{id} ({x} VEIN) — بانتظار موافقة المالك.",
+      toast_withdraw_sent: "✅ تم إرسال طلب السحب — بانتظار موافقة المالك.",
+      toast_withdraw_min: "الحد الأدنى للسحب 7,500 VEIN.",
+      toast_withdraw_addr: "أدخل عنوان محفظة TON صالحاً (EQ…/UQ…).",
+      tab_mine: "التعدين",
+      tab_shop: "المتجر",
+      tab_menu: "القائمة",
+      tab_friends: "الأصدقاء",
+      tab_wallet: "المحفظة",
+      audit_title: "🔍 تدقيق التعدين",
+      audit_collected: "تم جمعه",
+      audit_duration: "مدة التعدين",
+      audit_new_balance: "الرصيد الجديد",
+      audit_note: "✔️ تم التسجيل — يبدأ التعدين من 0 بعد المطالبة.",
+      audit_confirm: "✅ اطلب الآن",
+      audit_cancel: "❌ إلغاء",
+      close_btn: "إغلاق",
+      levels_title: "📊 نظام 500 مستوى",
+      levels_status: "حالتك الحالية",
+      status_level: "المستوى",
+      speed_label: "السرعة",
+      boost_label: "التعزيز",
+      daily_label: "الأرباح اليومية",
+      status_label: "الحالة",
+      status_inactive: "🔒 غير نشط (متوقف)",
+      status_active: "✅ نشط",
+      levels_calc: "🧮 حساب المستوى",
+      hold_label: "الاحتفاظ المطلوب",
+      levels_list: "قائمة المستويات",
+      levels_formula: "المعادلة (استيفاء من نقطتي LOOT: المستوى 1 — الاحتفاظ 58، 5/س، x1؛ المستوى 2 — الاحتفاظ 116، 8.8/س، x1.8): الاحتفاظ = 58 × المستوى؛ التعزيز = 1 + 0.8 × (المستوى − 1)؛ السرعة = 5 + 3.8 × (المستوى − 1)/س؛ الأرباح اليومية = السرعة × 24. المستوى 0 عندما يكون الرصيد < 58 VEIN.",
+      hours: "س",
+      minutes: "د",
+      less_min: "أقل من دقيقة",
+      toast_open_bot: "افتح عبر بوت تيليجرام لحفظه.",
+      toast_send_fail: "فشل الإرسال — حاول مرة أخرى.",
+      toast_nothing: "لا يوجد شيء للمطالبة به بعد.",
+      toast_claimed: "✅ تم الجمع! تحقق من محادثة البوت للتفاصيل.",
+      toast_no_energy: "⚡ نفدت الطاقة — انتظر التجدد (1/دقيقة).",
+      toast_sync: "جارٍ طلب بيانات جديدة — تحقق من محادثة البوت.",
+      toast_checkin_sent: "✅ تم إرسال تسجيل الدخول!",
+      toast_need_friends: "تحتاج إلى 3 أصدقاء أولاً.",
+      toast_mission_sent: "🎁 تم إرسال مطالبة المهمة!",
+      toast_ref_copied: "📤 تم نسخ رابط الإحالة."
+    }
+  };
+  var LANG = (function () {
+    var p = (q.get("lang") || "").toLowerCase();
+    if (LANGS.indexOf(p) >= 0) return p;
+    try {
+      var s = localStorage.getItem("vein_lang");
+      if (LANGS.indexOf(s) >= 0) return s;
+    } catch (e) {}
+    return "en";
+  })();
+  function loc() { return LOCALES[LANG] || "en-US"; }
+  function t(key) {
+    var d = I18N[LANG] && I18N[LANG][key];
+    if (d === undefined) d = I18N.en[key];
+    return d === undefined ? key : d;
+  }
+  function applyLang() {
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function (elm) {
+      elm.textContent = t(elm.getAttribute("data-i18n"));
+    });
+    var lb = el("btnLang");
+    if (lb) lb.textContent = "🌐 " + LANG.toUpperCase();
+    render();
+  }
+  function setLang(code) {
+    LANG = code;
+    try { localStorage.setItem("vein_lang", code); } catch (e) {}
+    applyLang();
+  }
 
-  // ---------- format angka gaya Indonesia ----------
+  // ---------- format angka mengikuti bahasa aktif ----------
   function fmt4(n) {
-    return n.toLocaleString("id-ID", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+    return n.toLocaleString(loc(), { minimumFractionDigits: 4, maximumFractionDigits: 4 });
   }
   function fmtInt(n) {
-    return Math.round(n).toLocaleString("id-ID");
+    return Math.round(n).toLocaleString(loc());
   }
   function fmtDuration(hours) {
     var h = Math.floor(hours), m = Math.floor((hours - h) * 60);
-    if (h > 0) return h + " jam " + m + " menit";
-    if (m > 0) return m + " menit";
-    return "kurang dari 1 menit";
+    if (h > 0) return h + " " + t("hours") + " " + m + " " + t("minutes");
+    if (m > 0) return m + " " + t("minutes");
+    return t("less_min");
   }
 
   // ---------- elemen ----------
@@ -331,52 +843,59 @@
     el("hdrLvl").textContent = "Lvl " + S.level;
     el("balance").textContent = fmt4(S.balance);
     el("claimable").textContent = fmt4(S.claimable);
-    el("tickRate").textContent = "naik +" + fmt4(S.rate / 3600) + " VEIN/detik";
+    el("tickRate").textContent = t("rising").replace("{x}", fmt4(S.rate / 3600));
     el("barFill").style.width = pctTxt;
     el("barFill2").style.width = pctTxt;
     el("progressText").textContent = S.nextLevel > 0
-      ? pctTxt + " ke Lvl " + S.nextLevel + " (butuh " + fmtInt(S.nextThreshold) + " VEIN ditahan)"
-      : "100% — Level maks (Lvl " + S.level + ")";
+      ? t("progress_to").replace("{pct}", pctTxt).replace("{n}", S.nextLevel).replace("{x}", fmtInt(S.nextThreshold))
+      : t("progress_max").replace("{n}", S.level);
     if (S.nextLevel > 0) {
       var nextRate = Math.round((5 + 3.8 * (S.nextLevel - 1)) * 10) / 10;
-      el("nextLvlName").textContent = "Lvl " + S.nextLevel + " (rate " + nextRate.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "/jam)";
-      el("nextRemaining").textContent = "butuh " + fmtInt(Math.max(0, S.nextThreshold - S.balance)) + " VEIN ditahan lagi";
+      el("nextLvlName").textContent = t("next_lvl_name").replace("{n}", S.nextLevel).replace("{r}", nextRate.toLocaleString(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })).replace("{u}", t("per_hour"));
+      el("nextRemaining").textContent = t("next_remaining").replace("{x}", fmtInt(Math.max(0, S.nextThreshold - S.balance)));
     } else {
-      el("nextLvlName").textContent = "Level maks tercapai 🎉 (Lvl " + S.level + ")";
-      el("nextRemaining").textContent = "pengali maks x" + S.boost.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      el("nextLvlName").textContent = t("max_level").replace("{n}", S.level);
+      el("nextRemaining").textContent = t("max_boost").replace("{x}", S.boost.toLocaleString(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
     }
     el("statHeld").textContent = fmt4(S.balance) + " VEIN";
     el("statTotal").textContent = fmt4(S.totalClaimed) + " VEIN";
     el("statToday").textContent = "~" + fmtInt(S.daily) + " VEIN";
-    el("mRate").textContent = S.rate.toLocaleString("id-ID");
+    el("mRate").textContent = S.rate.toLocaleString(loc());
     el("mDaily").textContent = "~" + fmtInt(S.daily);
-    el("mBoost").textContent = "x" + S.boost.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    el("mBoost").textContent = "x" + S.boost.toLocaleString(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     var leagueName = S.league || (S.level >= 401 ? "401–500" : S.level >= 301 ? "Diamond" : S.level >= 201 ? "Gold" : S.level >= 101 ? "Silver" : S.level >= 1 ? "Bronze" : "");
     el("league").textContent = S.level === 0
-      ? "🔒 Tidak Aktif (Jeda) · Level 0/500"
-      : leagueName + " League Lvl " + S.level;
+      ? t("inactive")
+      : t("league_active").replace("{league}", leagueName).replace("{n}", S.level);
     var st = el("miningStatus");
     if (S.level === 0) {
       el("liveDot").style.display = "none";
-      el("miningStatusText").textContent = "⏸️ Jeda — tahan 58 VEIN untuk aktif";
+      el("miningStatusText").textContent = t("paused_status");
       st.style.color = "#f59e0b";
     } else {
       el("liveDot").style.display = "";
-      el("miningStatusText").textContent = "Berjalan";
+      el("miningStatusText").textContent = t("running");
       st.style.color = "";
     }
-    el("energy").textContent = displayedEnergy() + "/" + S.maxEnergy;
+    el("energyLine").textContent = t("energy_line").replace("{e}", displayedEnergy()).replace("{m}", S.maxEnergy);
     el("capWarn").style.display = S.accHours >= MAX_HOURS ? "block" : "none";
     el("btnClaim").disabled = S.claimable < 0.01;
     el("walletBalance").textContent = fmt4(S.balance);
+    var wdP = el("wdPending");
+    if (S.wdPending > 0) {
+      wdP.style.display = "block";
+      wdP.textContent = t("wd_pending_line").replace("{id}", S.wdPending).replace("{x}", fmt4(S.wdPendingAmount));
+    } else {
+      wdP.style.display = "none";
+    }
     el("refLink").textContent = S.refLink || ("https://t.me/" + S.bot);
     el("refCount").textContent = S.referrals;
     el("refCommission").textContent = fmt4(S.commission) + " VEIN";
-    el("streak").textContent = S.streak + " hari";
-    el("checkinState").textContent = S.checkinDone ? "✅ Sudah check-in hari ini" : "+50 VEIN";
+    el("streak").textContent = S.streak + " " + t("days");
+    el("checkinState").textContent = S.checkinDone ? t("checkin_done") : "+50 VEIN";
     el("btnCheckin").disabled = S.checkinDone;
-    el("btnCheckin").textContent = S.checkinDone ? "✅ Sudah Check-in Hari Ini" : "✅ Check-in Harian";
-    el("missionState").textContent = S.referrals >= 3 ? "🎁 Bisa diklaim (3/3 teman)" : "⏳ " + S.referrals + "/3 teman";
+    el("btnCheckin").textContent = S.checkinDone ? t("checkin_done_btn") : t("checkin_btn");
+    el("missionState").textContent = S.referrals >= 3 ? t("mission_ready") : t("mission_wait").replace("{n}", S.referrals);
     el("btnMission").disabled = S.referrals < 3;
   }
 
@@ -395,20 +914,26 @@
   // ---------- kirim aksi ke bot ----------
   function sendAction(action) {
     if (!inTelegram) {
-      toast("Buka lewat bot Telegram supaya tersimpan.");
+      toast(t("toast_open_bot"));
       return false;
     }
     try {
       tg.sendData(JSON.stringify({ action: action }));
       return true;
     } catch (e) {
-      toast("Gagal mengirim — coba lagi.");
+      toast(t("toast_send_fail"));
       return false;
     }
   }
   function haptic(kind) {
     try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(kind || "light"); } catch (e) {}
   }
+
+  // ---------- ganti bahasa (tombol 🌐 di header, EN -> ID -> RU -> AR) ----------
+  el("btnLang").addEventListener("click", function () {
+    var i = LANGS.indexOf(LANG);
+    setLang(LANGS[(i + 1) % LANGS.length]);
+  });
 
   // ---------- modal aturan (ikon buku di header) ----------
   el("btnRules").addEventListener("click", function () {
@@ -432,25 +957,25 @@
   function lvlBoost(l) { return Math.round((1 + 0.8 * (l - 1)) * 10) / 10; }
   function lvlRate(l) { return Math.round((5 + 3.8 * (l - 1)) * 10) / 10; }
   function lvlDaily(l) { return Math.round(lvlRate(l) * 24); }
-  function fmtBoost(n) { return "×" + n.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
-  function fmtRate(n) { return n.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "/jam"; }
+  function fmtBoost(n) { return "×" + n.toLocaleString(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  function fmtRate(n) { return n.toLocaleString(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + t("per_hour"); }
   function renderLevels() {
     el("myLevel").textContent = "Level " + S.level + "/500";
     el("myRate").textContent = fmtRate(S.rate);
     el("myBoost").textContent = fmtBoost(S.boost);
-    el("myDaily").textContent = fmtInt(S.daily) + "/hari";
-    el("myStatus").textContent = S.level === 0 ? "🔒 Tidak Aktif (Jeda)" : "✅ Aktif";
+    el("myDaily").textContent = fmtInt(S.daily) + t("per_day");
+    el("myStatus").textContent = S.level === 0 ? t("status_inactive") : t("status_active");
     var cl = Math.max(1, Math.min(500, Math.round(parseFloat(el("calcLevel").value) || 1)));
     el("calcHold").textContent = fmtInt(lvlHold(cl)) + " VEIN";
     el("calcRate").textContent = fmtRate(lvlRate(cl));
     el("calcBoost").textContent = fmtBoost(lvlBoost(cl));
-    el("calcDaily").textContent = fmtInt(lvlDaily(cl)) + "/hari";
+    el("calcDaily").textContent = fmtInt(lvlDaily(cl)) + t("per_day");
   }
   function renderLvlList(leagueIdx) {
     var lg = LEAGUES[leagueIdx];
     var html = "";
     for (var l = lg.lo; l <= lg.hi; l++) {
-      html += '<div class="lvl-row"><span>Lvl ' + l + '</span><span>' + fmtInt(lvlHold(l)) + ' VEIN</span><span>' + fmtRate(lvlRate(l)) + '</span><span>+' + fmtInt(lvlDaily(l)) + '/hari</span></div>';
+      html += '<div class="lvl-row"><span>Lvl ' + l + '</span><span>' + fmtInt(lvlHold(l)) + ' VEIN</span><span>' + fmtRate(lvlRate(l)) + '</span><span>+' + fmtInt(lvlDaily(l)) + t("per_day") + '</span></div>';
     }
     el("lvlList").innerHTML = html;
     var chips = el("leagueChips").querySelectorAll(".chip");
@@ -495,7 +1020,7 @@
 
   // ---------- klaim 2 langkah ----------
   el("btnClaim").addEventListener("click", function () {
-    if (S.claimable < 0.01) { toast("Belum ada yang bisa diklaim."); return; }
+    if (S.claimable < 0.01) { toast(t("toast_nothing")); return; }
     el("auditAmount").textContent = fmt4(S.claimable);
     el("auditDuration").textContent = fmtDuration(S.accHours);
     el("auditNewBalance").textContent = fmt4(S.balance + S.claimable);
@@ -512,7 +1037,7 @@
       S.claimable = 0;
       S.accHours = 0;
       render();
-      toast("✅ Terkumpul! Cek chat bot untuk rinciannya.");
+      toast(t("toast_claimed"));
       setTimeout(function () { try { tg.close(); } catch (e) {} }, 1200);
     }
   });
@@ -522,7 +1047,7 @@
     var now = Date.now();
     if (now - lastTapAt < 1000) return;
     lastTapAt = now;
-    if (displayedEnergy() <= 0) { toast("Energi habis! Tunggu regen 1/menit."); return; }
+    if (displayedEnergy() <= 0) { toast(t("toast_no_energy")); return; }
     haptic("light");
     S.energy = displayedEnergy() - 1;
     S.energyTs = Math.floor(Date.now() / 1000);
@@ -534,7 +1059,7 @@
 
   // ---------- refresh: minta state baru lewat bot ----------
   el("btnRefresh").addEventListener("click", function () {
-    if (sendAction("sync")) toast("Meminta data terbaru — cek chat bot.");
+    if (sendAction("sync")) toast(t("toast_sync"));
   });
 
   // ---------- check-in & misi ----------
@@ -543,22 +1068,53 @@
     if (sendAction("checkin")) {
       S.checkinDone = true;
       render();
-      toast("✅ Check-in terkirim!");
+      toast(t("toast_checkin_sent"));
       setTimeout(function () { try { tg.close(); } catch (e) {} }, 1200);
     }
   });
   el("btnMission").addEventListener("click", function () {
-    if (S.referrals < 3) { toast("Butuh 3 teman dulu."); return; }
+    if (S.referrals < 3) { toast(t("toast_need_friends")); return; }
     if (sendAction("mission_invite3")) {
-      toast("🎁 Klaim misi terkirim!");
+      toast(t("toast_mission_sent"));
       setTimeout(function () { try { tg.close(); } catch (e) {} }, 1200);
     }
   });
 
+  // ---------- withdraw (form di tab Wallet) ----------
+  // Kirim {action:"withdraw", amount, address} ke bot. Bot memvalidasi
+  // ulang (min 7.500, saldo, format alamat) lalu mencatat sebagai
+  // PENDING — payout HANYA setelah owner approve (/approve atau tombol
+  // di notifikasi owner). Tidak ada pengurangan saldo di sini.
+  function wdValidAddress(a) {
+    return /^(EQ|UQ)[A-Za-z0-9_-]{46}$/.test(a) || /^0:[0-9a-fA-F]{64}$/.test(a);
+  }
+  function wdRefreshQuote() {
+    var amt = parseFloat(el("wdAmount").value) || 0;
+    var fee = Math.round(amt * 0.05 * 10000) / 10000;
+    el("wdFee").textContent = fmt4(fee) + " VEIN";
+    el("wdNet").textContent = fmt4(Math.max(0, amt - fee)) + " VEIN";
+  }
+  el("wdAmount").addEventListener("input", wdRefreshQuote);
+  el("btnWithdraw").addEventListener("click", function () {
+    var amt = parseFloat(el("wdAmount").value) || 0;
+    var addr = (el("wdAddress").value || "").trim();
+    if (amt < 7500) { toast(t("toast_withdraw_min")); return; }
+    if (!wdValidAddress(addr)) { toast(t("toast_withdraw_addr")); return; }
+    if (!inTelegram) { toast(t("toast_open_bot")); return; }
+    try {
+      tg.sendData(JSON.stringify({ action: "withdraw", amount: amt, address: addr }));
+      toast(t("toast_withdraw_sent"));
+      setTimeout(function () { try { tg.close(); } catch (e) {} }, 1200);
+    } catch (e) {
+      toast(t("toast_send_fail"));
+    }
+  });
+  wdRefreshQuote();
+
   // ---------- referral & link luar ----------
   el("btnCopyRef").addEventListener("click", function () {
     var link = S.refLink || ("https://t.me/" + S.bot);
-    function done() { toast("📤 Link referral disalin."); }
+    function done() { toast(t("toast_ref_copied")); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(link).then(done, function () { toast(link); });
     } else {
@@ -569,7 +1125,7 @@
     if (tg && tg.openLink) { try { tg.openLink(url); return; } catch (e) {} }
     window.open(url, "_blank");
   }
-  el("btnBuyStonfi").addEventListener("click", function () { openLink(S.poolUrl); });
+  el("btnBuyStonfi").addEventListener("click", function () { openLink(S.swapUrl); });
   el("btnPoolStonfi").addEventListener("click", function () { openLink(S.poolUrl); });
 
   // ---------- init Telegram ----------
@@ -583,7 +1139,7 @@
   } else {
     el("demo").style.display = "block";
   }
-  render();
+  applyLang();
 })();
 </script>
 </body>
