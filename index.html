@@ -23,17 +23,29 @@
   .big { font-size: 32px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .big .unit { font-size: 15px; color: #9aa5b1; font-weight: 700; }
   .note { font-size: 12px; color: #9aa5b1; margin-top: 4px; }
-  .mining-num { color: #22c55e; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .mining-num { color: #22c55e; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; text-shadow: 0 0 14px rgba(34,197,94,.45); animation: miningPulse 2s ease-in-out infinite; }
+  @keyframes miningPulse { 0%,100% { text-shadow: 0 0 10px rgba(34,197,94,.30); } 50% { text-shadow: 0 0 20px rgba(34,197,94,.65); } }
+  .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 6px; animation: blinkDot 1.2s ease-in-out infinite; }
+  @keyframes blinkDot { 0%,100% { opacity: 1; box-shadow: 0 0 6px #22c55e; } 50% { opacity: .35; box-shadow: none; } }
   .status { color: #22c55e; font-weight: 700; font-size: 13px; }
-  .bar { height: 8px; background: #232a31; border-radius: 99px; overflow: hidden; margin: 10px 0 6px; }
-  .bar > div { height: 100%; background: linear-gradient(90deg, #f5c518, #ffd75e); border-radius: 99px; transition: width .5s; }
+  .bar { height: 14px; background: #232a31; border: 1px solid #2e3841; border-radius: 99px; overflow: hidden; margin: 10px 0 6px; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, #f5c518, #ffd75e); border-radius: 99px; transition: width .5s; box-shadow: 0 0 10px rgba(245,197,24,.55); }
+  .bar.thin { height: 10px; }
+  .balance-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .coin-img { width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 18px rgba(245,197,24,.45); animation: coinFloat 3s ease-in-out infinite; }
+  @keyframes coinFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .brand-logo { width: 26px; height: 26px; border-radius: 50%; }
+  .hdr-right { display: flex; align-items: center; gap: 10px; }
+  .icon-btn { background: #232a31; border: 1px solid #2e3841; color: #f2f2f2; font-size: 16px; width: 32px; height: 32px; border-radius: 9px; cursor: pointer; }
   .progress-text { font-size: 12px; color: #c8d0d8; }
   .metrics { display: flex; gap: 8px; margin-bottom: 12px; }
   .metric { flex: 1; background: #151a1f; border: 1px solid #232a31; border-radius: 12px; padding: 10px 6px; text-align: center; }
   .metric .label { font-size: 11px; color: #9aa5b1; text-transform: uppercase; letter-spacing: .5px; }
   .metric .val { font-size: 16px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
-  .btn { display: block; width: 100%; border: none; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 800; cursor: pointer; margin-bottom: 10px; }
-  .btn-gold { background: linear-gradient(90deg, #f5c518, #ffd75e); color: #111; }
+  .btn { display: block; width: 100%; border: none; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 800; cursor: pointer; margin-bottom: 10px; position: relative; overflow: hidden; }
+  .btn-gold { background: linear-gradient(135deg, #f5c518 0%, #ffd75e 45%, #e8a90c 100%); color: #111; box-shadow: 0 4px 18px rgba(245,197,24,.35); }
+  .btn-gold::after { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: shineSweep 3.5s ease-in-out infinite; }
+  @keyframes shineSweep { 0%, 60% { left: -80%; } 100% { left: 130%; } }
   .btn-green { background: #16a34a; color: #fff; }
   .btn-dark { background: #232a31; color: #f2f2f2; }
   .btn:disabled { opacity: .45; cursor: default; }
@@ -65,22 +77,28 @@
 <div class="demo" id="demo">⚠️ Pratinjau di luar Telegram — buka lewat tombol di bot @VeinMinerBot supaya aksi (klaim/tap/check-in) benar-benar tersimpan.</div>
 
 <header>
-  <div class="brand"><span class="logo">⛏️</span> VEIN Miner <span class="badge">OFFICIAL</span></div>
-  <div class="lvl" id="hdrLvl">Lvl 1</div>
+  <div class="brand"><img class="brand-logo" src="https://raw.githubusercontent.com/yasmeera/vein/main/vein-logo-256.png" alt="VEIN" onerror="this.style.display='none'"> VEIN Miner <span class="badge">OFFICIAL</span></div>
+  <div class="hdr-right"><button class="icon-btn" id="btnRules" title="Aturan">📜</button><div class="lvl" id="hdrLvl">Lvl 1</div></div>
 </header>
 
 <!-- ============ TAB: MINING ============ -->
 <section class="tab active" id="tab-mining">
   <div class="card">
     <h2>App Balance</h2>
-    <div class="big"><span id="balance">0,0000</span> <span class="unit">VEIN</span></div>
-    <div class="note">poin in-app — klaim jadi token asli di menu Wallet</div>
+    <div class="balance-row">
+      <div>
+        <div class="big"><span id="balance">0,0000</span> <span class="unit">VEIN</span></div>
+        <div class="note">poin in-app — klaim jadi token asli di menu Wallet</div>
+      </div>
+      <img class="coin-img" src="https://raw.githubusercontent.com/yasmeera/vein/main/vein-logo-256.png" alt="VEIN" onerror="this.style.display='none'">
+    </div>
   </div>
 
   <div class="card">
     <h2>⛏️ Active Mining</h2>
-    <div><span class="status">● Berjalan</span></div>
+    <div><span class="status"><span class="live-dot"></span>Berjalan</span></div>
     <div class="mining-num">+<span id="claimable">0,0000</span> VEIN</div>
+    <div class="note" id="tickRate">naik +0,0028 VEIN/detik</div>
     <div class="bar"><div id="barFill" style="width:0%"></div></div>
     <div class="progress-text" id="progressText">0% ke Lvl 2</div>
   </div>
@@ -104,6 +122,15 @@
     <button class="btn btn-dark" id="btnRefresh">🔄 Refresh</button>
   </div>
   <div class="energy">⚡ Energi: <b id="energy">100/100</b> · pulih 1/menit</div>
+
+  <div class="card">
+    <h2>🎯 Level Berikutnya</h2>
+    <div style="font-weight:700" id="nextLvlName">Lvl 2</div>
+    <div class="bar"><div id="barFill2" style="width:0%"></div></div>
+    <div class="progress-text" id="nextRemaining">butuh 200 total klaim lagi</div>
+    <div class="row" style="margin-top:8px"><span>📊 Total klaim kamu</span><b id="statTotal">0,0000 VEIN</b></div>
+    <div class="row"><span>📅 Perkiraan hari ini</span><b id="statToday">~240 VEIN</b></div>
+  </div>
 </section>
 
 <!-- ============ TAB: SHOP ============ -->
@@ -179,6 +206,16 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- Modal aturan singkat (ikon buku di header, ala LOOT) -->
+<div class="modal" id="rulesModal">
+  <div class="sheet">
+    <h3>📜 Aturan Mining</h3>
+    <p class="small">18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level naik dari total klaim (Lvl 1–10, pengali sampai x5,8). Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).</p>
+    <button class="btn btn-dark" id="btnRulesClose" style="margin-top:12px">Tutup</button>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
@@ -200,8 +237,8 @@
     level: Math.max(1, Math.round(num("level", 1))),
     league: str("league", "Bronze"),
     progress: Math.max(0, Math.min(1, num("progress", 0))),
-    nextLevel: num("next_level", 0),
-    nextThreshold: num("next_threshold", 0),
+    nextLevel: num("next_level", 2),
+    nextThreshold: num("next_threshold", 200),
     energy: Math.round(num("energy", 100)),
     maxEnergy: Math.round(num("max_energy", 100)),
     energyTs: Math.round(num("energy_ts", Date.now() / 1000)),
@@ -248,13 +285,27 @@
     return Math.min(S.maxEnergy, S.energy + Math.max(0, regen));
   }
   function render() {
+    // pct: 1 bila level maks (nextLevel 0) supaya label & bilah konsisten.
+    var pct = S.nextLevel > 0 ? S.progress : 1;
+    var pctTxt = Math.round(pct * 100) + "%";
     el("hdrLvl").textContent = "Lvl " + S.level;
     el("balance").textContent = fmt4(S.balance);
     el("claimable").textContent = fmt4(S.claimable);
-    el("barFill").style.width = (S.progress * 100).toFixed(0) + "%";
+    el("tickRate").textContent = "naik +" + fmt4(S.rate / 3600) + " VEIN/detik";
+    el("barFill").style.width = pctTxt;
+    el("barFill2").style.width = pctTxt;
     el("progressText").textContent = S.nextLevel > 0
-      ? Math.round(S.progress * 100) + "% ke Lvl " + S.nextLevel + " (butuh " + fmtInt(S.nextThreshold) + " total klaim)"
+      ? pctTxt + " ke Lvl " + S.nextLevel + " (butuh " + fmtInt(S.nextThreshold) + " total klaim)"
       : "100% — Level maks (Lvl " + S.level + ")";
+    if (S.nextLevel > 0) {
+      el("nextLvlName").textContent = "Lvl " + S.nextLevel + " (rate " + S.rate.toLocaleString("id-ID") + " → naik)";
+      el("nextRemaining").textContent = "butuh " + fmtInt(Math.max(0, S.nextThreshold - S.totalClaimed)) + " total klaim lagi";
+    } else {
+      el("nextLvlName").textContent = "Level maks tercapai 🎉 (Lvl " + S.level + ")";
+      el("nextRemaining").textContent = "pengali maks x" + S.boost.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+    el("statTotal").textContent = fmt4(S.totalClaimed) + " VEIN";
+    el("statToday").textContent = "~" + fmtInt(S.daily) + " VEIN";
     el("mRate").textContent = S.rate.toLocaleString("id-ID");
     el("mDaily").textContent = "~" + fmtInt(S.daily);
     el("mBoost").textContent = "x" + S.boost.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -276,12 +327,14 @@
 
   // ---------- live tick (saldo mining naik tiap detik, ala LOOT) ----------
   setInterval(function () {
-    if (S.accHours < MAX_HOURS) {
-      S.claimable += S.rate / 3600;
-      S.accHours += 1 / 3600;
-      if (S.accHours >= MAX_HOURS) { S.accHours = MAX_HOURS; }
-    }
-    render();
+    try {
+      if (S.accHours < MAX_HOURS) {
+        S.claimable += S.rate / 3600;
+        S.accHours += 1 / 3600;
+        if (S.accHours >= MAX_HOURS) { S.accHours = MAX_HOURS; }
+      }
+      render();
+    } catch (e) { /* jangan matikan tick bila satu render gagal */ }
   }, 1000);
 
   // ---------- kirim aksi ke bot ----------
@@ -301,6 +354,14 @@
   function haptic(kind) {
     try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(kind || "light"); } catch (e) {}
   }
+
+  // ---------- modal aturan (ikon buku di header) ----------
+  el("btnRules").addEventListener("click", function () {
+    el("rulesModal").classList.add("open");
+  });
+  el("btnRulesClose").addEventListener("click", function () {
+    el("rulesModal").classList.remove("open");
+  });
 
   // ---------- tab bawah ----------
   var navBtns = document.querySelectorAll("nav button");
