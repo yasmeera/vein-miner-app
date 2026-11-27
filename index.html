@@ -112,7 +112,7 @@
   <div class="card">
     <h2>🏆 League</h2>
     <div style="font-weight:700" id="league">Bronze League Lvl 1</div>
-    <div class="note">Wallet Hold: belum terhubung (Fase 2) — level dari total klaim</div>
+    <div class="note">Level dari VEIN yang ditahan (saldo) — hold on-chain dari dompet TON hadir di Fase 2</div>
   </div>
 
   <div class="cap-warn" id="capWarn">⏸️ Cap 8 jam tercapai — klaim dulu biar mining jalan lagi.</div>
@@ -127,8 +127,9 @@
     <h2>🎯 Level Berikutnya</h2>
     <div style="font-weight:700" id="nextLvlName">Lvl 2</div>
     <div class="bar"><div id="barFill2" style="width:0%"></div></div>
-    <div class="progress-text" id="nextRemaining">butuh 200 total klaim lagi</div>
-    <div class="row" style="margin-top:8px"><span>📊 Total klaim kamu</span><b id="statTotal">0,0000 VEIN</b></div>
+    <div class="progress-text" id="nextRemaining">butuh 200 VEIN ditahan lagi</div>
+    <div class="row" style="margin-top:8px"><span>💰 VEIN ditahan (saldo)</span><b id="statHeld">0,0000 VEIN</b></div>
+    <div class="row"><span>📊 Total klaim</span><b id="statTotal">0,0000 VEIN</b></div>
     <div class="row"><span>📅 Perkiraan hari ini</span><b id="statToday">~240 VEIN</b></div>
   </div>
 </section>
@@ -155,7 +156,7 @@
   <button class="btn btn-dark" id="btnMission">🎁 Klaim Misi: Undang 3 Teman (+300 VEIN)</button>
   <div class="card">
     <h2>📜 Aturan Mining</h2>
-    <p class="small">18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level naik dari total klaim. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).</p>
+    <p class="small">18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level naik dari VEIN yang ditahan (saldo). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).</p>
   </div>
 </section>
 
@@ -211,7 +212,7 @@
 <div class="modal" id="rulesModal">
   <div class="sheet">
     <h3>📜 Aturan Mining</h3>
-    <p class="small">18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level naik dari total klaim (Lvl 1–10, pengali sampai x5,8). Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).</p>
+    <p class="small">18+, fair play, 1 akun = 1 orang. Mining pasif berjalan sendiri — klaim sebelum 8 jam biar tidak berhenti bertambah. Tap +1 VEIN, energi 100, pulih 1/menit. Level naik dari VEIN yang ditahan (Lvl 1–10, pengali sampai x5,8). Withdraw menurunkan saldo — level bisa turun. Saldo di bot adalah poin in-app. Withdraw VEIN asli hadir di Fase 2 (min 7.500 VEIN, fee 5%).</p>
     <button class="btn btn-dark" id="btnRulesClose" style="margin-top:12px">Tutup</button>
   </div>
 </div>
@@ -295,15 +296,16 @@
     el("barFill").style.width = pctTxt;
     el("barFill2").style.width = pctTxt;
     el("progressText").textContent = S.nextLevel > 0
-      ? pctTxt + " ke Lvl " + S.nextLevel + " (butuh " + fmtInt(S.nextThreshold) + " total klaim)"
+      ? pctTxt + " ke Lvl " + S.nextLevel + " (butuh " + fmtInt(S.nextThreshold) + " VEIN ditahan)"
       : "100% — Level maks (Lvl " + S.level + ")";
     if (S.nextLevel > 0) {
       el("nextLvlName").textContent = "Lvl " + S.nextLevel + " (rate " + S.rate.toLocaleString("id-ID") + " → naik)";
-      el("nextRemaining").textContent = "butuh " + fmtInt(Math.max(0, S.nextThreshold - S.totalClaimed)) + " total klaim lagi";
+      el("nextRemaining").textContent = "butuh " + fmtInt(Math.max(0, S.nextThreshold - S.balance)) + " VEIN ditahan lagi";
     } else {
       el("nextLvlName").textContent = "Level maks tercapai 🎉 (Lvl " + S.level + ")";
       el("nextRemaining").textContent = "pengali maks x" + S.boost.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     }
+    el("statHeld").textContent = fmt4(S.balance) + " VEIN";
     el("statTotal").textContent = fmt4(S.totalClaimed) + " VEIN";
     el("statToday").textContent = "~" + fmtInt(S.daily) + " VEIN";
     el("mRate").textContent = S.rate.toLocaleString("id-ID");
